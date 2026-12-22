@@ -183,8 +183,8 @@
       <option value="always">Cada vez</option><option value="first">Solo al empezar</option><option value="never">Nunca</option></select></label>
     <label title="Volumen de la melodía mientras cantas. Se puede mover durante la toma.">Melodía al cantar
       <input type="range" id="guideVol" min="0" max="100" step="5"> <span id="guideV"></span></label>
-    <label title="Volumen de todo lo que suena. Por encima de 100 % amplifica.">Volumen
-      <input type="range" id="masterVol" min="50" max="400" step="10"> <span id="masterV"></span></label>
+    <label title="Volumen de todo lo que suena.">Volumen
+      <input type="range" id="masterVol" min="0" max="100" step="5"> <span id="masterV"></span></label>
     <label title="Volumen de los acordes y el acompañamiento.">Fondo
       <input type="range" id="backVol" min="0" max="100" step="5"> <span id="backV"></span></label>
   </div>
@@ -635,7 +635,7 @@ const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
 if (opts.backVol == null) opts.backVol = 80;
-if (opts.vol == null || !opts.volReset) { opts.vol = 100; opts.volReset = 1; }     // vuelve al 100 % (una vez) tras la prueba con 150 %
+if (!(opts.vol >= 0 && opts.vol <= 100)) opts.vol = 100;     // el volumen general solo atenúa: 100 % es el nivel normal, sin amplificar
 const save = () => store.set(opts);
 
 let song = SONGS.find(s => s.id === opts.song) || SONGS[0];
@@ -1457,7 +1457,7 @@ function syncSettings() {
   for (const k of ['startNote', 'click', 'anyOct', 'agc', 'autoLat']) $(k).checked = !!opts[k];
   $('guideVol').value = opts.guideVol; $('guideV').textContent = opts.guideVol ? opts.guideVol + ' %' : 'off';
   $('backVol').value = opts.backVol; $('backV').textContent = opts.backVol ? opts.backVol + ' %' : 'off';
-  $('masterVol').value = opts.vol; $('masterV').textContent = opts.vol + ' %';
+  $('masterVol').value = opts.vol; $('masterV').textContent = opts.vol ? opts.vol + ' %' : 'off';
   const gd = Math.round(db(opts.gain)), td = Math.round(db(opts.gate));
   $('gain').value = gd; $('gainV').textContent = (gd > 0 ? '+' : '') + gd + ' dB';
   $('gate').value = td; $('gateV').textContent = td + ' dB';
