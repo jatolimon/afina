@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="gl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Afina — prototipo de entonación</title>
+<title>Afina — prototipo de entoación</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f1218">
 <link rel="icon" href="icon-192.png">
@@ -115,46 +115,46 @@
 <main>
   <header>
     <h1>Afina <small>prototipo</small></h1>
-    <button class="mic" id="micBtn" title="Probar y calibrar el micro"><span class="dot" id="micDot"></span><span id="micLabel">Probar micro</span>
+    <button class="mic" id="micBtn" title="Probar e calibrar o micro"><span class="dot" id="micDot"></span><span id="micLabel">Probar o micro</span>
       <span class="meter"><i id="meterBar"></i></span></button>
   </header>
 
   <section id="micPanel" hidden>
-    <h2>Probar micro</h2>
+    <h2>Probar o micro</h2>
     <div class="row">
-      <label>Micrófono <select id="dev"><option value="">Por defecto</option></select></label>
+      <label>Micrófono <select id="dev"><option value="">Predeterminado</option></select></label>
       <span class="lbl" id="micInfo"></span>
     </div>
-    <div class="vu"><i id="vuBar"></i><i id="vuPeak"></i><i id="vuGate" title="Umbral de detección"></i></div>
+    <div class="vu"><i id="vuBar"></i><i id="vuPeak"></i><i id="vuGate" title="Limiar de detección"></i></div>
     <div class="vu-scale"><span>−60</span><span>−48</span><span>−36</span><span>−24</span><span>−12</span><span>0 dB</span></div>
     <div class="vu-read"><span id="vuTxt">—</span><span class="clip" id="clip">SATURA</span></div>
     <p id="micVerdict"></p>
     <div class="grid">
       <label>Ganancia: <span id="gainV"></span><input type="range" id="gain" min="-12" max="30" step="1">
-        <span>Sube el nivel de un micro flojo. Al cantar, la barra debería moverse por la zona verde.</span></label>
-      <label>Umbral de detección: <span id="gateV"></span><input type="range" id="gate" min="-70" max="-20" step="1">
-        <span>La raya discontinua. Lo que queda por debajo se trata como silencio; debe estar por encima del ruido de fondo.</span></label>
-      <label class="chk"><input type="checkbox" id="agc"> Ganancia automática del navegador (pruébala si el micro es muy flojo)</label>
+        <span>Sobe o nivel dun micro frouxo. Ao cantar, a barra debería moverse pola zona verde.</span></label>
+      <label>Limiar de detección: <span id="gateV"></span><input type="range" id="gate" min="-70" max="-20" step="1">
+        <span>A raia descontinua. O que queda por debaixo trátase como silencio; debe estar por riba do ruído de fondo.</span></label>
+      <label class="chk"><input type="checkbox" id="agc"> Ganancia automática do navegador (próbaa se o micro é moi frouxo)</label>
     </div>
-    <div class="row"><button id="calBtn">Calibrar automáticamente</button><span id="calTxt">Mide el silencio, cuánto fondo se cuela por el micro y tu voz, y ajusta ganancia y umbral.</span></div>
+    <div class="row"><button id="calBtn">Calibrar automaticamente</button><span id="calTxt">Mide o silencio, canto fondo se coa polo micro e a túa voz, e axusta a ganancia e o limiar.</span></div>
   </section>
 
   <div class="row">
     <label>Canción <select id="song"></select></label>
-    <button id="impBtn" title="Importar una canción desde un archivo MIDI (.mid, .kar) o UltraStar (.txt)">Importar…</button>
+    <button id="impBtn" title="Importar unha canción desde un ficheiro MIDI (.mid, .kar) ou UltraStar (.txt)">Importar…</button>
     <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
     <button id="delSong" hidden>Eliminar</button>
-    <span class="lbl">Tono</span>
-    <span><button class="sq" id="tDown" title="Bajar un semitono">−</button><output id="tVal">0</output><button class="sq" id="tUp" title="Subir un semitono">+</button></span>
+    <span class="lbl">Ton</span>
+    <span><button class="sq" id="tDown" title="Baixar un semitón">−</button><output id="tVal">0</output><button class="sq" id="tUp" title="Subir un semitón">+</button></span>
     <span class="lbl" id="rangeTxt"></span>
-    <button id="fit">Ajustar a mi voz</button>
+    <button id="fit">Axustar á miña voz</button>
   </div>
 
   <div class="row">
     <span class="lbl">Tramo</span>
     <div class="chips" id="phrases"></div>
     <span class="lbl">Frases</span>
-    <span><button class="sq" id="lenDown" title="Acortar el tramo">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Alargar el tramo">+</button></span>
+    <span><button class="sq" id="lenDown" title="Acurtar o tramo">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Alongar o tramo">+</button></span>
     <button id="lenAll">Toda</button>
   </div>
 
@@ -163,29 +163,29 @@
     <canvas id="roll"></canvas>
     <div class="legend">
       <span><i style="background:var(--accent)"></i>melodía</span>
-      <span><i style="background:var(--ok)"></i>tu voz, afinada</span>
-      <span><i style="background:var(--warn)"></i>cerca</span>
-      <span><i style="background:var(--bad)"></i>lejos</span>
+      <span><i style="background:var(--ok)"></i>a túa voz, afinada</span>
+      <span><i style="background:var(--warn)"></i>preto</span>
+      <span><i style="background:var(--bad)"></i>lonxe</span>
     </div>
   </div>
 
   <div class="controls">
-    <button class="primary" id="go">▶ Escuchar y cantar</button>
-    <button id="listen">Solo escuchar</button>
-    <button id="sing">Solo cantar</button>
+    <button class="primary" id="go">▶ Escoitar e cantar</button>
+    <button id="listen">Só escoitar</button>
+    <button id="sing">Só cantar</button>
     <button id="stop" disabled>■ Parar</button>
   </div>
   <div class="row">
-    <span class="lbl">Velocidad</span><div class="seg" id="speeds"></div>
-    <button id="loop" class="toggle" title="Repetir el tramo hasta que pulses Parar">∞ Bucle</button>
-    <button id="trainer" class="toggle" title="Repite el tramo empezando despacio y sube de velocidad cada vez que aciertas el 80 %">Entrenador</button>
-    <label>Cuenta atrás <select id="countIn">
-      <option value="always">Cada vez</option><option value="first">Solo al empezar</option><option value="never">Nunca</option></select></label>
-    <label title="Volumen de la melodía mientras cantas. Se puede mover durante la toma.">Melodía al cantar
+    <span class="lbl">Velocidade</span><div class="seg" id="speeds"></div>
+    <button id="loop" class="toggle" title="Repetir o tramo ata que premas Parar">∞ Bucle</button>
+    <button id="trainer" class="toggle" title="Repite o tramo comezando amodo e sobe de velocidade cada vez que acertas o 80 %">Adestrador</button>
+    <label>Conta atrás <select id="countIn">
+      <option value="always">Cada vez</option><option value="first">Só ao comezar</option><option value="never">Nunca</option></select></label>
+    <label title="Volume da melodía mentres cantas. Pódese mover durante a toma.">Melodía ao cantar
       <input type="range" id="guideVol" min="0" max="100" step="5"> <span id="guideV"></span></label>
-    <label title="Volumen de todo lo que suena. Por encima de 100 % amplifica.">Volumen
+    <label title="Volume de todo o que soa. Por riba do 100 % amplifica.">Volume
       <input type="range" id="masterVol" min="50" max="400" step="10"> <span id="masterV"></span></label>
-    <label title="Volumen de los acordes y el acompañamiento.">Fondo
+    <label title="Volume dos acordes e do acompañamento.">Fondo
       <input type="range" id="backVol" min="0" max="100" step="5"> <span id="backV"></span></label>
   </div>
   <div id="msg"></div>
@@ -198,34 +198,34 @@
   </details>
 
   <details>
-    <summary>Ajustes</summary>
+    <summary>Axustes</summary>
     <div class="grid">
       <label>Tolerancia de afinación: <span id="tolV"></span><input type="range" id="tol" min="20" max="100" step="5"></label>
       <label>Compensación de latencia: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
-        <span>Si tu línea sale desplazada a la derecha de las notas, súbela. Se aplica a la última toma al instante.</span></label>
-      <label class="chk"><input type="checkbox" id="autoLat"> Ajustar la latencia automáticamente tras cada toma</label>
-      <label class="chk"><input type="checkbox" id="startNote"> Dar la primera nota antes de cantar</label>
-      <label class="chk"><input type="checkbox" id="click"> Metrónomo durante el tramo</label>
-      <label class="chk"><input type="checkbox" id="anyOct"> Aceptar cualquier octava</label>
-      <label>Sonido <select id="sound"><option value="real">Instrumentos reales (piano, bajo, batería)</option><option value="synth">Sintetizador</option></select>
+        <span>Se a túa liña sae desprazada á dereita das notas, sóbea. Aplícase á última toma ao instante.</span></label>
+      <label class="chk"><input type="checkbox" id="autoLat"> Axustar a latencia automaticamente despois de cada toma</label>
+      <label class="chk"><input type="checkbox" id="startNote"> Dar a primeira nota antes de cantar</label>
+      <label class="chk"><input type="checkbox" id="click"> Metrónomo durante o tramo</label>
+      <label class="chk"><input type="checkbox" id="anyOct"> Aceptar calquera oitava</label>
+      <label>Son <select id="sound"><option value="real">Instrumentos reais (piano, baixo, batería)</option><option value="synth">Sintetizador</option></select>
         <span id="bankTxt"></span></label>
     </div>
   </details>
 
-  <p class="hint">Usa auriculares: si los acordes suenan por el altavoz, el micro los capta y la detección falla.
-    Mejor con cable; con Bluetooth el sonido llega con retraso, que la app compensa sola tras cada toma.
-    Si no te detecta bien, pulsa «Probar micro» arriba a la derecha. Barra espaciadora: empezar / parar.</p>
+  <p class="hint">Usa auriculares: se os acordes soan polo altofalante, o micro cáptaos e a detección falla.
+    Mellor con cable; con Bluetooth o son chega con atraso, que a app compensa soa despois de cada toma.
+    Se non te detecta ben, preme «Probar o micro» arriba á dereita. Barra espazadora: comezar / parar.</p>
 </main>
 
 <div class="overlay" id="imp" hidden>
   <div class="dlg">
     <h2 id="impTitle">Importar MIDI</h2>
     <p class="hint" id="impInfo" style="margin-top:0"></p>
-    <p class="hint">Marca en «Melodía» la pista que vas a cantar y en «Fondo» las que quieres oír de acompañamiento. ▶ reproduce un trozo de cada pista.</p>
-    <div class="row"><button id="impAll">Marcar todo el fondo</button><button id="impNone">Quitar todo el fondo</button></div>
+    <p class="hint">Marca en «Melodía» a pista que vas cantar e en «Fondo» as que queres oír de acompañamento. ▶ reproduce un anaco de cada pista.</p>
+    <div class="row"><button id="impAll">Marcar todo o fondo</button><button id="impNone">Quitar todo o fondo</button></div>
     <div id="impList"></div>
     <div class="row">
-      <label>Nombre <input type="text" id="impName"></label>
+      <label>Nome <input type="text" id="impName"></label>
       <button class="primary" id="impOk">Importar</button><button id="impCancel">Cancelar</button>
       <span id="impMsg" style="color:var(--warn);font-size:13px"></span>
     </div>
@@ -239,28 +239,28 @@
 // melody: "Nota/duración" en pulsos (duración 1 si se omite), "-" es silencio. chords: desde el pulso 0.
 // phrases: número de notas de cada frase. start: pulso en que empieza la melodía (anacrusa).
 const SONG_DEFS = [
-  { id: 'warm', title: 'Calentamiento · 5 notas', bpm: 84, bpb: 4, start: 0,
+  { id: 'warm', title: 'Quecemento · 5 notas', bpm: 84, bpb: 4, start: 0,
     melody: 'C4 D4 E4 F4 G4/2 -/2 | G4 F4 E4 D4 C4/2 -/2',
     chords: 'C/4 C/4 G7/4 C/4', phrases: [5, 5] },
-  { id: 'twinkle', title: 'Campanita del lugar (Twinkle, Twinkle)', bpm: 92, bpb: 4, start: 0,
+  { id: 'twinkle', title: 'Twinkle, Twinkle, Little Star', bpm: 92, bpb: 4, start: 0,
     melody: 'C4 C4 G4 G4 A4 A4 G4/2 | F4 F4 E4 E4 D4 D4 C4/2 | G4 G4 F4 F4 E4 E4 D4/2 | ' +
             'G4 G4 F4 F4 E4 E4 D4/2 | C4 C4 G4 G4 A4 A4 G4/2 | F4 F4 E4 E4 D4 D4 C4/2',
     chords: 'C/4 F/2 C/2 F/2 C/2 G/2 C/2 | C/2 F/2 C/2 G/2 C/2 F/2 C/2 G/2 | C/4 F/2 C/2 F/2 C/2 G/2 C/2',
     phrases: [7, 7, 7, 7, 7, 7] },
-  { id: 'ode', title: 'Himno de la alegría (Beethoven)', bpm: 100, bpb: 4, start: 0,
+  { id: 'ode', title: 'Himno da alegría (Beethoven)', bpm: 100, bpb: 4, start: 0,
     melody: 'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 E4/1.5 D4/.5 D4/2 | ' +
             'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 D4/1.5 C4/.5 C4/2 | ' +
             'D4 D4 E4 C4 D4 E4/.5 F4/.5 E4 C4 | D4 E4/.5 F4/.5 E4 D4 C4 D4 G3/2 | ' +
             'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 D4/1.5 C4/.5 C4/2',
     chords: 'C/4 G7/4 C/4 C/2 G/2 | C/4 G7/4 C/4 G/2 C/2 | G/2 C/2 G/2 C/2 G/1 C/2 G/1 C/1 D7/1 G/2 | C/4 G7/4 C/4 G/2 C/2',
     phrases: [8, 7, 8, 7, 9, 8, 8, 7] },
-  { id: 'bday', title: 'Cumpleaños feliz', bpm: 96, bpb: 3, start: 2,
+  { id: 'bday', title: 'Aniversario feliz', bpm: 96, bpb: 3, start: 2,
     melody: 'G3/.5 G3/.5 A3 G3 C4 B3/2 | G3/.5 G3/.5 A3 G3 D4 C4/2 | ' +
             'G3/.5 G3/.5 G4 E4 C4 B3 A3 | F4/.5 F4/.5 E4 C4 D4 C4/3',
     chords: 'C/3 C/3 G/3 G/3 C/3 C/3 F/3 C/2 G/1 C/3', phrases: [6, 6, 7, 6] },
   /* Desactivada: la variante tradicional no convenció. Para recuperarla, quitar este comentario.
   // Melodía tradicional irlandesa (dominio público), también conocida como «Kilgary Mountain». Sin letra.
-  { id: 'whiskey', title: 'Whiskey in the Jar (tradicional irlandesa)', group: 'Tradicionales', bpm: 108, bpb: 4, start: 3.5,
+  { id: 'whiskey', title: 'Whiskey in the Jar (tradicional irlandesa)', group: 'Tradicionais', bpm: 108, bpb: 4, start: 3.5,
     melody: 'G4/.5 | G4 G4/.5 A4/.5 G4/.5 E4/.5 E4/.5 G4/.5 | A4 A4/.5 B4/.5 A4/.5 E4 A4/.5 | ' +
             'A4/.5 A4/.5 A4/.5 B4/.5 C5/.5 C5/.5 B4/.5 A4/.5 | G4/.5 G4/.5 C5/.5 B4/.5 A4/.5 E4 G4/.5 | ' +
             'G4 G4/.5 A4/.5 G4/.5 E4/.5 E4/.5 G4/.5 | A4/.5 A4/.5 A4/.5 B4/.5 A4/.5 E4/.5 E4/.5 E4/.5 | ' +
@@ -272,63 +272,63 @@ const SONG_DEFS = [
   */
   // Las siguientes son melodías de dominio público (tradicionales o de autores muertos hace más de un siglo), sin letra,
   // convertidas desde partituras abiertas. Duraciones «a:b» = fracción de pulso (en 6/8 el pulso es la negra con puntillo).
-  { id: 'grace', title: 'Amazing Grace', group: 'Tradicionales', bpm: 84, bpb: 3, start: 2,
+  { id: 'grace', title: 'Amazing Grace', group: 'Tradicionais', bpm: 84, bpb: 3, start: 2,
     melody: 'C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | F4/2 D4 | C4/2 C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | C5/2 A4 | C5/1.5 A4/.5 C5/.5 A4/.5 | F4/2 C4 | D4/1.5 F4/.5 F4/.5 D4/.5 | C4/2 C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | F4/3',
     chords: 'F/9 Bb/3 F/9 C/3 F/6 Bb/3 F/8 C7/1 F/3',
     phrases: [9, 7, 6, 6, 7] },
-  { id: 'auld', title: 'Auld Lang Syne', group: 'Tradicionales', bpm: 96, bpb: 4, start: 3,
+  { id: 'auld', title: 'Auld Lang Syne', group: 'Tradicionais', bpm: 96, bpb: 4, start: 3,
     melody: 'C4 | F4/1.5 F4/.5 F4 A4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 F4/.5 A4 C5 | D5/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 D4/.5 D4 C4 | F4/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 D5 | C5/1.5 A4/.5 A4 C5 | D5/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 D4/.5 D4 C4 | F4/3',
     chords: 'F/8 C/4 F/4 Bb/4 F/4 C/4 Bb/3 C/1 F/8 C/4 F/4 Bb/4 F/4 C/4 Bb/3 C/1 F/4',
     phrases: [8, 6, 8, 6, 8, 6, 8, 6] },
-  { id: 'scarborough', title: 'Scarborough Fair (tradicional inglesa)', group: 'Tradicionales', bpm: 108, bpb: 3, start: 0,
+  { id: 'scarborough', title: 'Scarborough Fair (tradicional inglesa)', group: 'Tradicionais', bpm: 108, bpb: 3, start: 0,
     melody: 'D4/2 D4 | A4/.5 A4/1.5 A4 | E4/1.5 F4/.5 E4 | D4/3 | -/1 A4 C5 | D5/2 C5 | A4 B4 G4 | A4/2 D5 | D5/2 D5 | C5/2 A4 | A4 G4 F4 | E4/3 | D4/2 A4 | G4/2 F4 | E4 D4 C4 | D4/3',
     chords: 'Dm/6 C/3 Dm/3 F/3 Dm/3 G/3 Dm/6 F/6 C/3 Dm/3 C/6 Dm/3',
     phrases: [9, 9, 8, 8] },
-  { id: 'greensleeves', title: 'Greensleeves', group: 'Tradicionales', bpm: 56, bpb: 2, start: 1.666667,
+  { id: 'greensleeves', title: 'Greensleeves', group: 'Tradicionais', bpm: 56, bpb: 2, start: 1.666667,
     melody: 'D4/1:3 | F4/2:3 G4/1:3 A4/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/2:3 D4/1:3 D4/1:3 C4/1:3 D4/1:3 | E4/2:3 C4/1:3 A3/2:3 D4/1:3 | F4/2:3 G4/1:3 A4/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/.5 E4/1:6 D4/1:3 C#4/1:3 B3/1:3 C#4/1:3 | D4/2:3 D4/1:3 D4 | C5 C5/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/2:3 D4/1:3 D4/.5 C4/1:6 D4/1:3 | E4/2:3 C4/1:3 A3 | C5 C5/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/.5 E4/1:6 D4/1:3 C#4/.5 B3/1:6 C#4/1:3 | D4 D4',
     chords: 'Dm/4 C/2 Dm/2 Am/2 Dm/2 C/2 Dm/1 A/1 Dm/2 F/2 C/2 Dm/2 Am/2 F/2 C/2 Dm/1 A/1 Dm/2',
     phrases: [10, 9, 10, 10, 8, 9, 8, 9] },
-  { id: 'rising', title: 'The House of the Rising Sun (tradicional)', group: 'Tradicionales', bpm: 126, bpb: 3, start: 2,
+  { id: 'rising', title: 'The House of the Rising Sun (tradicional)', group: 'Tradicionais', bpm: 126, bpb: 3, start: 2,
     melody: 'A4 | D4/2 E4/.5 D4/.5 | F4/2 G4/.5 Ab4/.5 | A4/2 F4/.5 E4/.5 | D4/2 A4 | D5/2 A4 | C5/2 A4/.5 G4/.5 | A4/4 -/1 A4/.5 A4/.5 | D5/2 D4 | F4/2 G4 | A4/.5 A4/1.5 F4/.5 E4/.5 | D4/2 A4 | A4/2 A4 | A4/.5 A3/1.5 F4/.5 E4/.5 | D4/5',
     chords: 'Dm/9 A7/3 Dm/6 C7/3 F/3 A7/3 Dm/9 Bb7/3 Dm/3 A7/3 Dm/6',
     phrases: [11, 7, 11, 8] },
-  { id: 'drunken', title: 'Drunken Sailor (saloma tradicional)', group: 'Tradicionales', bpm: 108, bpb: 4, start: 0,
+  { id: 'drunken', title: 'Drunken Sailor (saloma tradicional)', group: 'Tradicionais', bpm: 108, bpb: 4, start: 0,
     melody: 'A4 A4/.5 A4/.5 A4 A4/.5 A4/.5 | A4 D4 F4 A4 | G4 G4/.5 G4/.5 G4 G4/.5 G4/.5 | G4 C4 E4 G4 | A4 A4/.5 A4/.5 A4 A4/.5 A4/.5 | A4 B4 C5 D5 | C5 A4 G4 E4 | D4/2 D4/2',
     chords: 'Dm/8 C/8 Dm/8 C/4 Dm/4',
     phrases: [10, 10, 10, 6] },
-  { id: 'saints', title: 'When the Saints Go Marching In', group: 'Tradicionales', bpm: 120, bpb: 4, start: 1,
+  { id: 'saints', title: 'When the Saints Go Marching In', group: 'Tradicionais', bpm: 120, bpb: 4, start: 1,
     melody: 'D4 F#4 G4 | A4/4 | -/1 D4 F#4 G4 | A4/4 | -/1 D4 F#4 G4 | A4/2 F#4/2 | D4/2 F#4/2 | E4/4 | -/1 F#4 F#4 E4 | D4/4 | F#4/2 A4/2 | A4 G4/3 | -/2 F#4 G4 | A4/2 F#4/2 | D4/2 E4/2 | D4/4',
     chords: 'D/28 A/8 D/8 G/8 D/6 A7/2 D/4',
     phrases: [4, 4, 8, 4, 4, 7] },
-  { id: 'lomond', title: 'Loch Lomond (tradicional escocesa)', group: 'Tradicionales', bpm: 84, bpb: 4, start: 3,
+  { id: 'lomond', title: 'Loch Lomond (tradicional escocesa)', group: 'Tradicionais', bpm: 84, bpb: 4, start: 3,
     melody: 'C4/.5 E4/.5 | F4 F4/.75 G4/.25 A4 G4/.5 F4/.5 | G4 G4/.75 F4/.25 D4 C4/.5 E4/.5 | F4 F4 F4 A4/.5 C5/.5 | D5/2 C5/1.5 C5/.5 | D5 D5/.5 C5/.5 A4 A4/.5 C5/.5 | Bb4/.5 A4/.5 G4/.5 F4/.5 D4 C4/.5 E4/.5 | F4/.25 F4/.75 A4/.25 C5/.75 D5 C5/.5 A4/.5 | G4/2 F4 C4 | F4 F4/.75 G4/.25 A4 A4/.75 G4/.25 | F4 F4/.75 D4/.25 C4 C4/.75 E4/.25 | F4 F4/.5 F4/.5 F4 A4/.5 C5/.5 | D5/2 C5/1.5 C5/.5 | D5 D5/.5 C5/.5 A4 A4/.5 C5/.5 | Bb4/.5 A4/.5 G4/.5 F4/.5 D4 C4/.5 E4/.5 | F4/.25 F4/.75 A4/.25 C5/.75 D5 C5/.5 A4/.5 | G4/2 F4',
     chords: 'F/8 C7/2 Bb/2 F/4 Bb/2 F/2 Bb/2 F/2 Gm/2 Bb/2 F/2 Bb/2 C/2 F/6 Bb/2 F/4 Dm7/2 Bb/2 F/2 Bb/2 F/2 Gm/2 Bb/2 F/2 Bb/2 C7/2 F/2',
     phrases: [12, 9, 12, 11, 11, 10, 12, 11] },
-  { id: 'molly', title: 'Molly Malone (Cockles and Mussels)', group: 'Tradicionales', bpm: 120, bpb: 3, start: 2,
+  { id: 'molly', title: 'Molly Malone (Cockles and Mussels)', group: 'Tradicionais', bpm: 120, bpb: 3, start: 2,
     melody: 'C4 | F4 F4/1.5 F4/.5 | F4/.5 A4/1.5 F4 | G4 G4/1.5 G4/.5 | G4/.5 Bb4/1.5 G4 | A4/1.5 G4/.5 F4 | C5/1.5 Bb4/.5 A4 | A4/.5 G4/1.5 F4 | G4/2 C4/.5 C4/.5 | F4 F4/1.5 F4/.5 | F4/.5 A4/1.5 F4 | G4 G4/1.5 G4/.5 | G4/.5 Bb4/1.5 G4/.5 G4/.5 | A4/.5 C5/1.5 Bb4 | A4/.5 C5/1.5 Bb4 | A4/1.5 F4/.5 G4 | F4/2 C4 | F4/1.5 F4/.5 F4 | F4/.5 A4/1.5 F4 | G4/1.5 G4/.5 G4 | G4/.5 Bb4/1.5 G4/.5 G4/.5 | A4/.5 C5/1.5 Bb4 | A4/.5 C5/1.5 Bb4 | A4/1.5 F4/.5 G4 | F4/2',
     chords: 'F/6 Dm/3 Gm/3 C7/3 F/3 D7/3 G7/3 C7/3 F/3 Dm/3 Gm/3 C7/3 F/2 Bb/1 F/2 Bb/1 F/2 C7/1 F/6 Dm/3 Gm/3 C7/3 F/2 Bb/1 F/2 Bb/1 F/2 C7/1 F/3',
     phrases: [6, 6, 6, 5, 7, 6, 7, 5, 6, 6, 7, 5] },
-  { id: 'danny', title: 'Danny Boy (Londonderry Air)', group: 'Tradicionales', bpm: 66, bpb: 4, start: 2.5,
+  { id: 'danny', title: 'Danny Boy (Londonderry Air)', group: 'Tradicionais', bpm: 66, bpb: 4, start: 2.5,
     melody: 'B3/.5 C4/.5 D4/.5 | E4/1.5 D4/.5 E4/.5 A4/.5 G4/.5 E4/.5 | D4/.5 C4/.5 A3 -/.5 C4/.5 E4/.5 F4/.5 | G4/1.5 A4/.5 G4/.5 E4/.5 C4/.5 E4/.5 | D4/2 -/.5 B3/.5 C4/.5 D4/.5 | E4/1.5 D4/.5 E4/.5 A4/.5 G4/.5 E4/.5 | D4/.5 C4/.5 A3/.5 Ab3/.5 A3/.5 B3/.5 C4/.5 D4/.5 | E4/1.5 F4/.5 E4/.5 D4/.5 C4/.5 D4/.5 | C4/2 -/.5 G4/.5 A4/.5 B4/.5 | C5/1.5 B4/.5 B4/.5 A4/.5 G4/.5 E4/.5 | G4/.5 E4/.5 C4 -/.5 G4/.5 A4/.5 B4/.5 | C5/1.5 B4/.5 B4/.5 A4/.5 G4/.5 E4/.5 | D4/2 -/.5 G4/.5 G4/.5 G4/.5 | E5/1.5 D5/.5 D5/.5 C5/.5 A4/.5 C5/.5 | G4/.5 E4/.5 C4 -/.5 B3/.5 C4/.5 D4/.5 | E4/.5 A4/.5 G4/.5 E4/.5 D4/.5 C4/.5 A3/.5 B3/.5 | C4/2.5',
     chords: 'C/8 F/4 C/4 G7/4 C/4 F/4 C/2 G7/2 C/6 Am/2 C/6 Am/2 G7/4 C/2 F/2 C/5 Am/1 Dm7/1 G7/1 C/4',
     phrases: [12, 10, 14, 10, 12, 10, 12, 12] },
-  { id: 'bellaciao', title: 'Bella ciao (tradicional italiana)', group: 'Tradicionales', bpm: 112, bpb: 4, start: 2.5,
+  { id: 'bellaciao', title: 'Bella ciao (tradicional italiana)', group: 'Tradicionais', bpm: 112, bpb: 4, start: 2.5,
     melody: 'B3/.5 E4/.5 F#4/.5 | G4/.5 E4/2 B3/.5 E4/.5 F#4/.5 | G4/.5 E4/2 B3/.5 E4/.5 F#4/.5 | G4 F#4/.5 E4/.5 G4 F#4/.5 E4/.5 | B4 B4 B4/.5 B4/.5 A4/.5 B4/.5 | C5/.5 C5/2 C5/.5 B4/.5 A4/.5 | C5/.5 B4/2 B4/.5 A4/.5 G4/.5 | F#4 B4 G4 F#4 | E4/2',
     chords: 'Em/20 Am/4 Em/4 B7/4 Em/4',
     phrases: [10, 12, 10, 8] },
-  { id: 'cucaracha', title: 'La cucaracha (tradicional mexicana)', group: 'Tradicionales', bpm: 132, bpb: 3, start: 1.5,
+  { id: 'cucaracha', title: 'La cucaracha (tradicional mexicana)', group: 'Tradicionais', bpm: 132, bpb: 3, start: 1.5,
     melody: 'C4/.5 C4/.5 C4/.5 | F4 A4/.5 C4/.5 C4/.5 C4/.5 | F4 A4/2 | F4/.5 F4/.5 E4/.5 E4/.5 D4/.5 D4/.5 | C4/1.5 C4/.5 C4/.5 C4/.5 | E4 G4/.5 C4/.5 C4/.5 C4/.5 | E4 G4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 G4/.5 | F4/3 | C4/.5 C4/.5 F4/.5 F4/.5 A4/.5 A4/.5 | C5 A4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 C5/.5 | Bb4 G4/2 | C4/.5 C4/.5 E4/.5 E4/.5 G4/.5 G4/.5 | Bb4 G4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 G4/.5 | A4 F4/2',
     chords: 'F/12 C7/12 F/12 C7/12 F/3',
     phrases: [10, 7, 10, 7, 8, 8, 8, 8] },
-  { id: 'silent', title: 'Noche de paz (Gruber)', group: 'Villancicos y clásicas', bpm: 46, bpb: 2, start: 0,
+  { id: 'silent', title: 'Noite de paz (Gruber)', group: 'Panxoliñas e clásicas', bpm: 46, bpb: 2, start: 0,
     melody: 'E4/.5 F#4/1:6 E4/1:3 C#4 | E4/.5 F#4/1:6 E4/1:3 C#4 | B4/2:3 B4/1:3 Ab4 | A4/2:3 A4/1:3 E4 | F#4/2:3 F#4/1:3 A4/.5 Ab4/1:6 F#4/1:3 | E4/.5 F#4/1:6 E4/1:3 C#4 | F#4/2:3 F#4/1:3 A4/.5 Ab4/1:6 F#4/1:3 | E4/.5 F#4/1:6 E4/1:3 C#4 | B4/2:3 B4/1:3 D5/.5 B4/1:6 Ab4/1:3 | A4 C#5/2:3 -/1:3 A4/.5 E4/1:6 C#4/1:3 E4/.5 D4/1:6 B3/1:3 | A3/5:3',
     chords: 'A/4 E7/2 A/2 D/2 A/2 D/2 A/2 E7/2 A/3 E7/1 A/2',
     phrases: [8, 6, 9, 9, 7, 7] },
-  { id: 'adeste', title: 'Adeste fideles', group: 'Villancicos y clásicas', bpm: 100, bpb: 4, start: 3,
+  { id: 'adeste', title: 'Adeste fideles', group: 'Panxoliñas e clásicas', bpm: 100, bpb: 4, start: 3,
     melody: 'F4 | F4/2 C4 F4 | G4/2 C4/2 | A4 G4 A4 Bb4 | A4/2 G4 F4 | F4/2 E4 D4 | E4 F4 G4 A4 | E4/2 D4/1.5 C4/.5 | C4/4 | C5/2 Bb4 A4 | Bb4/2 A4/2 | G4 A4 F4 G4 | E4/2 C4 F4 | F4 E4 F4 G4 | F4/2 C4 A4 | A4 G4 A4 Bb4 | A4/2 G4 A4 | Bb4 A4 G4 F4 | E4/2 F4 Bb4 | A4/2 G4/1.5 F4/.5 | F4/4',
     chords: 'F/8 C/4 F/1 C/1 F/1 Bb/1 F/2 C/1 Dm/3 C/1 G7/1 C/1 F/1 C/1 F/1 C/2 G7/2 C/4 F/2 C7/1 F/1 Bb/2 F/2 C/1 F/1 Bb/1 C/5 F/1 C/1 F/1 C/1 F/5 C/1 F/1 Bb/1 F/2 C/1 F/1 Bb/1 F/1 C/1 F/1 C/2 F/1 Bb/1 F/2 C7/2 F/4',
     phrases: [6, 6, 7, 5, 5, 6, 7, 7, 7, 5] },
-  { id: 'brahms', title: 'Canción de cuna (Brahms)', group: 'Villancicos y clásicas', bpm: 76, bpb: 3, start: 2,
+  { id: 'brahms', title: 'Canción de berce (Brahms)', group: 'Panxoliñas e clásicas', bpm: 76, bpb: 3, start: 2,
     melody: 'E4/.5 E4/.5 | G4/1.5 E4/.5 E4 | G4 -/1 E4/.5 G4/.5 | C5 B4/1.5 A4/.5 | A4 G4 D4/.5 E4/.5 | F4 D4 D4/.5 E4/.5 | F4 -/1 D4/.5 F4/.5 | B4/.5 A4/.5 G4 B4 | C5 -/1 C4/.5 C4/.5 | C5/2 A4/.5 F4/.5 | G4/2 E4/.5 C4/.5 | F4 G4 A4 | G4/2 C4/.5 C4/.5 | C5/2 A4/.5 F4/.5 | G4/2 E4/.5 C4/.5 | F4 E4 D4 | C4/2',
     chords: 'C/12 G7/12 C/3 F/3 C/3 G7/3 C/3 F/3 C/3 G7/3 C/3',
     phrases: [6, 7, 7, 7, 6, 6, 6, 6] },
@@ -365,7 +365,7 @@ function parseSong(def) {
   }
   const phrases = []; let i = 0;
   for (const n of def.phrases) { phrases.push({ start: notes[i].t, end: notes[i + n - 1].t + notes[i + n - 1].d, i0: i, i1: i + n }); i += n; }
-  console.assert(i === notes.length, 'frases no cuadran en ' + def.id);
+  console.assert(i === notes.length, 'as frases non cadran en ' + def.id);
   const mean = notes.reduce((s, n) => s + n.midi * n.d, 0) / notes.reduce((s, n) => s + n.d, 0);
   return { ...def, notes, chords, phrases, mean,
     lo: Math.min(...notes.map(n => n.midi)), hi: Math.max(...notes.map(n => n.midi)) };
@@ -373,8 +373,8 @@ function parseSong(def) {
 const SONGS = SONG_DEFS.map(parseSong);
 
 // ---------- Canciones importadas (MIDI) ----------
-const FAMILIES = ['Piano', 'Percusión afinada', 'Órgano', 'Guitarra', 'Bajo', 'Cuerdas', 'Conjunto / coros', 'Metales',
-  'Saxos y lengüetas', 'Flautas', 'Sinte solista', 'Sinte de fondo', 'Efectos de sinte', 'Étnico', 'Percusivo', 'Efectos'];
+const FAMILIES = ['Piano', 'Percusión afinada', 'Órgano', 'Guitarra', 'Baixo', 'Cordas', 'Conxunto / coros', 'Metais',
+  'Saxos e linguetas', 'Flautas', 'Sinte solista', 'Sinte de fondo', 'Efectos de sinte', 'Étnico', 'Percusivo', 'Efectos'];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function parseMidi(buffer) {
@@ -382,9 +382,9 @@ function parseMidi(buffer) {
   const tag = () => { let t = ''; for (let i = 0; i < 4; i++) t += String.fromCharCode(d.getUint8(p++)); return t; };
   const u32 = () => { const v = d.getUint32(p); p += 4; return v; };
   const vlen = () => { let v = 0, b; do { b = d.getUint8(p++); v = (v << 7) | (b & 0x7f); } while (b & 0x80); return v; };
-  if (d.byteLength < 14 || tag() !== 'MThd') throw new Error('No es un archivo MIDI.');
+  if (d.byteLength < 14 || tag() !== 'MThd') throw new Error('Non é un ficheiro MIDI.');
   const hl = u32(); const ntr = d.getUint16(p + 2), div = d.getUint16(p + 4); p += hl;
-  if (div & 0x8000) throw new Error('Este MIDI usa tiempo SMPTE, que no está soportado.');
+  if (div & 0x8000) throw new Error('Este MIDI usa tempo SMPTE, que non está soportado.');
   const notes = [], tempos = [], sigs = [], names = {}, words = [];
   for (let tr = 0; tr < ntr && p + 8 <= d.byteLength; tr++) {
     const id = tag(), end = Math.min(d.byteLength, u32() + p);
@@ -413,7 +413,7 @@ function parseMidi(buffer) {
     }
     p = end;
   }
-  if (!notes.length) throw new Error('El archivo no contiene notas.');
+  if (!notes.length) throw new Error('O ficheiro non contén notas.');
   return { div, notes, tempos, sigs, names, words };
 }
 
@@ -548,7 +548,7 @@ function parseUltraStar(text, file) {
     if ((/^P\s*2/.test(line) && raw.length) || line[0] === 'E') break;        // en los dúos, solo la primera voz
   }
   let bpm = parseFloat((head.BPM || '').replace(',', '.')), div = 4;          // una unidad del archivo = un cuarto de pulso
-  if (!raw.length || !(bpm > 0)) throw new Error('No parece un archivo UltraStar (falta #BPM o no tiene notas).');
+  if (!raw.length || !(bpm > 0)) throw new Error('Non parece un ficheiro UltraStar (falta #BPM ou non ten notas).');
   while (bpm > 200) { bpm /= 2; div *= 2; }
   const shift = Math.floor(raw[0].t / div / 4) * 4;
   const notes = raw.map(n => ({ t: n.t / div - shift, d: Math.max(n.d / div, 0.05), midi: n.midi, w: n.w }));
@@ -635,11 +635,11 @@ const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
 if (opts.backVol == null) opts.backVol = 80;
-if (opts.vol == null) opts.vol = 150;
+if (opts.vol == null || !opts.volReset) { opts.vol = 100; opts.volReset = 1; }     // vuelve al 100 % (una vez) tras la prueba con 150 %
 const save = () => store.set(opts);
 
 let song = SONGS.find(s => s.id === opts.song) || SONGS[0];
-let sel = { i: 0, len: 1 };
+let sel = { i: 0, len: 999 };                 // por defecto, la canción entera (buildSection lo ajusta al número de frases)
 let sec = null;            // tramo actual
 let ctx = null, master = null, hp = null, analyser = null, buf = null, micStream = null, micSrc = null, micOn = false;
 let run = null;            // reproducción en curso
@@ -705,14 +705,14 @@ async function mic() {
   if (micOn && (FAKE || (micStream && micStream.active))) return true;
   if (FAKE) { micOn = true; setMicUI('Voz simulada'); return true; }
   if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    say('El micro solo funciona abriendo la página desde localhost o https.'); return false;
+    say('O micro só funciona abrindo a páxina desde localhost ou https.'); return false;
   }
   const want = dev => ({ audio: { deviceId: dev ? { exact: dev } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: !!opts.agc } });
   try {
     try { micStream = await navigator.mediaDevices.getUserMedia(want(opts.dev)); }
     catch (e) { if (!opts.dev) throw e; opts.dev = ''; micStream = await navigator.mediaDevices.getUserMedia(want('')); }
   } catch (e) {
-    say(e.name === 'NotAllowedError' ? 'Permiso de micro denegado. Actívalo en el navegador y vuelve a intentarlo.' : 'No se pudo abrir el micro: ' + e.message);
+    say(e.name === 'NotAllowedError' ? 'Permiso de micro denegado. Actívao no navegador e téntao de novo.' : 'Non se puido abrir o micro: ' + e.message);
     return false;
   }
   if (micSrc) micSrc.disconnect();
@@ -723,10 +723,10 @@ async function mic() {
   const st = track && track.getSettings ? track.getSettings() : {}, rate = st.sampleRate || 0;
   $('micInfo').textContent = [rate ? (rate / 1000) + ' kHz' : '', st.channelCount ? (st.channelCount === 1 ? 'mono' : st.channelCount + ' canales') : ''].filter(Boolean).join(' · ');
   if ((rate && rate <= 16000) || /bluetooth|hands-?free|headset|bluez/i.test(track ? track.label : ''))
-    say('Parece un micro Bluetooth: suena peor y añade retraso. Si puedes, elige el micro del dispositivo en «Probar micro».');
+    say('Parece un micro Bluetooth: soa peor e engade atraso. Se podes, escolle o micro do dispositivo en «Probar o micro».');
   try {
     const list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
-    $('dev').innerHTML = '<option value="">Por defecto</option>' + list.map(d => `<option value="${d.deviceId}">${(d.label || 'Micrófono').replace(/</g, '&lt;')}</option>`).join('');
+    $('dev').innerHTML = '<option value="">Predeterminado</option>' + list.map(d => `<option value="${d.deviceId}">${(d.label || 'Micrófono').replace(/</g, '&lt;')}</option>`).join('');
     $('dev').value = opts.dev || '';
   } catch {}
   return true;
@@ -753,8 +753,8 @@ const bank = { piano: { dir: 'acoustic_grand_piano-mp3', lo: 36, hi: 96, gain: 1
                drums: { files: ['kick', 'snare', 'hihat', 'tom1', 'tom2', 'tom3'], bufs: {} } };
 let bankState = 'idle';      // idle | loading | ready | failed
 function showBank() {
-  $('bankTxt').textContent = opts.sound !== 'real' ? '' : { idle: 'Se cargan al reproducir por primera vez.', loading: 'Descargando instrumentos…',
-    ready: 'Instrumentos cargados.', failed: 'No se pudieron descargar (¿sin conexión?): suena el sintetizador.' }[bankState];
+  $('bankTxt').textContent = opts.sound !== 'real' ? '' : { idle: 'Cárganse ao reproducir por primeira vez.', loading: 'Descargando instrumentos…',
+    ready: 'Instrumentos cargados.', failed: 'Non se puideron descargar (sen conexión?): soa o sintetizador.' }[bankState];
 }
 async function loadBank() {
   if (bankState === 'loading' || bankState === 'ready') return;
@@ -975,7 +975,7 @@ async function reopenMic() {
 async function startCal() {
   if (!(await mic())) return;
   stop();
-  cal = { phase: 'quiet', until: ctx.currentTime + 3, rms: [], peak: 0, clip: false, msg: 'Silencio, no cantes todavía…' };
+  cal = { phase: 'quiet', until: ctx.currentTime + 3, rms: [], peak: 0, clip: false, msg: 'Silencio, non cantes aínda…' };
   if (FAKE) fakeTone(0.0008);
 }
 function calBacking(dur) {      // unos acordes de prueba, al volumen real del fondo
@@ -992,21 +992,21 @@ function calStep(now) {
   const pct = (a, q) => [...a].sort((x, y) => x - y)[Math.floor(a.length * q)] || 0;
   if (cal.phase === 'quiet') {
     cal.noise = median(cal.rms);
-    Object.assign(cal, { phase: 'leak', until: now + 3, rms: [], msg: 'Sigue en silencio: suena el fondo para ver cuánto lo capta el micro…' });
+    Object.assign(cal, { phase: 'leak', until: now + 3, rms: [], msg: 'Segue en silencio: soa o fondo para ver canto o capta o micro…' });
     calBacking(3); if (FAKE) fakeTone(0.004);
     return;
   }
   if (cal.phase === 'leak') {
     cal.leak = pct(cal.rms.slice(Math.floor(cal.rms.length * 0.15)), 0.8);
     const o = cal.out; o.gain.setTargetAtTime(0, now, 0.02); setTimeout(() => o.disconnect(), 300);
-    Object.assign(cal, { phase: 'loud', until: now + 4, rms: [], peak: 0, msg: 'Ahora canta «aaa» con fuerza, como cantarías de verdad…' });
+    Object.assign(cal, { phase: 'loud', until: now + 4, rms: [], peak: 0, msg: 'Agora canta «aaa» con forza, como cantarías de verdade…' });
     if (FAKE) fakeTone(0.05);
     return;
   }
   const c = cal; cal = null;
   const voice = pct(c.rms, 0.8), f = v => db(v).toFixed(0) + ' dB';
   if (voice < c.noise * 2 || voice < 1e-4) {
-    $('calTxt').textContent = `No distingo tu voz del ruido de fondo (voz ${f(voice)}, ruido ${f(c.noise)}). Comprueba que es el micro correcto y sube su volumen de entrada en el sistema.`;
+    $('calTxt').textContent = `Non distingo a túa voz do ruído de fondo (voz ${f(voice)}, ruído ${f(c.noise)}). Comproba que é o micro correcto e sobe o seu volume de entrada no sistema.`;
     return;
   }
   const gdb = clamp(Math.round(db(0.5 / c.peak)), -12, 30);            // picos de la voz hacia −6 dB
@@ -1015,11 +1015,11 @@ function calStep(now) {
   const gate = Math.min(Math.max(db(c.noise * g) + 10, leaks ? db(c.leak * g) + 6 : -99), db(voice * g) - 8);
   opts.gate = undb(clamp(Math.round(gate), -70, -20)); save(); syncSettings();
   const margin = db(voice) - db(c.noise), over = db(voice) - db(c.leak);
-  $('calTxt').textContent = `Hecho. Ruido ${f(c.noise)}, tu voz ${f(voice)}, margen ${margin.toFixed(0)} dB. Ganancia ${gdb > 0 ? '+' : ''}${gdb} dB.` +
-    (!leaks ? ' El micro no capta el fondo.' : over >= 15 ? ` El micro capta algo de fondo (${f(c.leak)}), pero tu voz lo supera de sobra.`
-      : ` Ojo: el micro capta mucho el fondo (${f(c.leak)}, solo ${over.toFixed(0)} dB por debajo de tu voz) y eso confunde la detección. Baja «Volumen» o «Fondo», canta más fuerte o usa auriculares cerrados.`) +
-    (margin < 15 ? ' El margen sobre el ruido es justo: acércate al micro o busca un sitio más silencioso.' : '') +
-    (c.clip ? ' Ha saturado al cantar fuerte: baja el volumen de entrada del micro en el sistema.' : '');
+  $('calTxt').textContent = `Feito. Ruído ${f(c.noise)}, a túa voz ${f(voice)}, marxe ${margin.toFixed(0)} dB. Ganancia ${gdb > 0 ? '+' : ''}${gdb} dB.` +
+    (!leaks ? ' O micro non capta o fondo.' : over >= 15 ? ` O micro capta algo de fondo (${f(c.leak)}), pero a túa voz supérao de sobra.`
+      : ` Ollo: o micro capta moito o fondo (${f(c.leak)}, só ${over.toFixed(0)} dB por debaixo da túa voz) e iso confunde a detección. Baixa «Volume» ou «Fondo», canta máis forte ou usa auriculares pechados.`) +
+    (margin < 15 ? ' A marxe sobre o ruído é xusta: achégate ao micro ou busca un sitio máis silencioso.' : '') +
+    (c.clip ? ' Saturou ao cantar forte: baixa o volume de entrada do micro no sistema.' : '');
 }
 function updateMicPanel(now) {
   if ($('micPanel').hidden || !micOn) return;
@@ -1032,13 +1032,13 @@ function updateMicPanel(now) {
   if (now - lastVerdict < 0.25) return;
   lastVerdict = now;
   const voiced = cur && cur.midi != null && now - cur.tc < 0.2;
-  $('vuTxt').textContent = `Nivel ${db(level).toFixed(0)} dB · pico ${peakHold.toFixed(0)} dB` + (voiced ? ` · nota ${noteName(cur.midi)} · claridad ${Math.round(clar * 100)} %` : '');
+  $('vuTxt').textContent = `Nivel ${db(level).toFixed(0)} dB · pico ${peakHold.toFixed(0)} dB` + (voiced ? ` · nota ${noteName(cur.midi)} · claridade ${Math.round(clar * 100)} %` : '');
   let v, cls = 'warn';
-  if (clipping) { cls = 'bad'; v = clipRaw ? 'Satura en origen: baja el volumen de entrada del micro en el sistema (aquí no se puede arreglar).' : 'Demasiada ganancia: bájala hasta que los picos no lleguen al final de la barra.'; }
-  else if (now - lastSignal > 1.5) { cls = 'bad'; v = 'No llega ninguna señal: el micro está silenciado o no es el dispositivo correcto.'; }
-  else if (voiced) { cls = 'ok'; v = 'Bien: te oigo y reconozco la nota.'; }
-  else if (level >= opts.gate) v = 'Hay sonido pero no reconozco una nota clara (ruido, o un micro que distorsiona).';
-  else { cls = ''; v = 'Silencio. Canta una nota: la barra debería pasar la raya y entrar en la zona verde.'; }
+  if (clipping) { cls = 'bad'; v = clipRaw ? 'Satura na orixe: baixa o volume de entrada do micro no sistema (aquí non se pode arranxar).' : 'Demasiada ganancia: báixaa ata que os picos non cheguen ao final da barra.'; }
+  else if (now - lastSignal > 1.5) { cls = 'bad'; v = 'Non chega ningún sinal: o micro está silenciado ou non é o dispositivo correcto.'; }
+  else if (voiced) { cls = 'ok'; v = 'Ben: óiote e recoñezo a nota.'; }
+  else if (level >= opts.gate) v = 'Hai son pero non recoñezo unha nota clara (ruído, ou un micro que distorsiona).';
+  else { cls = ''; v = 'Silencio. Canta unha nota: a barra debería pasar a raia e entrar na zona verde.'; }
   $('micVerdict').textContent = v; $('micVerdict').style.color = cls ? COL[cls] : COL.muted;
 }
 
@@ -1047,12 +1047,12 @@ function importFile(buffer, fileName) {
   const b = new Uint8Array(buffer);
   if (b.length > 4 && b[0] === 0x4D && b[1] === 0x54 && b[2] === 0x68 && b[3] === 0x64) return openImport(buffer, fileName);   // "MThd": es MIDI
   let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { text = new TextDecoder('windows-1252').decode(b); }
-  let s; try { s = parseUltraStar(text, fileName); } catch (e) { say('No se pudo importar: ' + e.message); return; }
+  let s; try { s = parseUltraStar(text, fileName); } catch (e) { say('Non se puido importar: ' + e.message); return; }
   stop(); SONGS.push(s); const kept = saveUserSongs(); selectSong(s.id);
-  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}. Los acordes son automáticos y aproximados` + (kept ? '.' : '; no cabe en la memoria del navegador y se perderá al cerrar.'));
+  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}. Os acordes son automáticos e aproximados` + (kept ? '.' : '; non cabe na memoria do navegador e perderase ao pechar.'));
 }
 async function openImport(buffer, fileName) {
-  try { imp = analyseMidi(buffer, fileName); } catch (e) { say('No se pudo leer el MIDI: ' + e.message); return; }
+  try { imp = analyseMidi(buffer, fileName); } catch (e) { say('Non se puido ler o MIDI: ' + e.message); return; }
   stop(); say('');
   $('impName').value = fileName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
   $('impMsg').textContent = ''; $('imp').hidden = false;
@@ -1062,14 +1062,14 @@ function renderImport() {
   const a = imp;
   $('impTitle').textContent = `Importar «${a.file}»`;
   $('impInfo').textContent = `${a.bpm} bpm · compás ${a.sig} · ${Math.ceil(a.beats / a.bpb)} compases · ${a.insts.length} pistas.` +
-    (a.tempoChanges ? ' El archivo cambia de tempo por el camino; se usa el primero.' : '');
+    (a.tempoChanges ? ' O ficheiro cambia de tempo polo camiño; úsase o primeiro.' : '');
   $('impList').innerHTML = a.insts.map(g => {
     const mel = g.key === a.melody, on = mel || a.back.has(g.key);
     return `<div class="irow ${mel ? 'mel' : on ? '' : 'off'}" data-k="${g.key}">
       <label><input type="radio" name="impMel" ${mel ? 'checked' : ''} ${g.perc ? 'disabled' : ''}> Melodía</label>
       <label><input type="checkbox" ${!mel && a.back.has(g.key) ? 'checked' : ''} ${mel ? 'disabled' : ''}> Fondo</label>
       <div class="iname"><b>${esc(g.name || g.fam)}</b><span>${esc(g.fam)} · ${g.notes.length} notas${g.perc ? '' : ` · ${noteName(g.lo)}–${noteName(g.hi)}`}${!g.perc && g.poly > 0.15 ? ' · con acordes' : ''}</span></div>
-      <button class="sq ipv" title="Oír un trozo de esta pista">${pv && pv.key === g.key ? '■' : '▶'}</button>
+      <button class="sq ipv" title="Oír un anaco desta pista">${pv && pv.key === g.key ? '■' : '▶'}</button>
       <canvas></canvas></div>`;
   }).join('');
   const dpr = window.devicePixelRatio || 1;
@@ -1102,14 +1102,14 @@ async function preview(g) {
 }
 function closeImport() { stopPreview(); imp = null; $('imp').hidden = true; $('impFile').value = ''; }
 function confirmImport() {
-  if (!imp.melody) { $('impMsg').textContent = 'Elige qué pista es la melodía.'; return; }
+  if (!imp.melody) { $('impMsg').textContent = 'Escolle que pista é a melodía.'; return; }
   const s = makeMidiSong(imp, $('impName').value.trim() || imp.file);
-  if (s.notes.length < 2) { $('impMsg').textContent = 'Esa pista no tiene una melodía que se pueda cantar.'; return; }
+  if (s.notes.length < 2) { $('impMsg').textContent = 'Esa pista non ten unha melodía que se poida cantar.'; return; }
   SONGS.push(s);
   const kept = saveUserSongs();
   closeImport(); selectSong(s.id);
-  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}.` + (s.autoChords ? ' Sin pistas de fondo: he puesto acordes automáticos, aproximados.' : '') +
-    (kept ? '' : ' No cabe en la memoria del navegador: se perderá al cerrar la página.'));
+  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}.` + (s.autoChords ? ' Sen pistas de fondo: puxen acordes automáticos, aproximados.' : '') +
+    (kept ? '' : ' Non cabe na memoria do navegador: perderase ao pechar a páxina.'));
 }
 
 // ---------- Entrenador de velocidad ----------
@@ -1120,10 +1120,10 @@ function trainerStep(r) {
   const i = SPEEDS.indexOf(opts.tempo);
   if (r.pct >= 80) {
     run.fails = 0;
-    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Entrenador: superado, subo a ${opts.tempo / 100}×.`; }
-    else { trainNote = 'Entrenador: ¡tramo superado a velocidad real!'; stop(); }
+    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Adestrador: superado, subo a ${opts.tempo / 100}×.`; }
+    else { trainNote = 'Adestrador: tramo superado a velocidade real!'; stop(); }
   } else if (r.pct >= 50) run.fails = 0;
-  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Entrenador: bajo a ${opts.tempo / 100}× para asentarlo.`; }
+  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Adestrador: baixo a ${opts.tempo / 100}× para asentalo.`; }
   save(); syncSettings();
 }
 
@@ -1138,26 +1138,26 @@ function logTake(r, tk) {
 }
 function renderProgress() {
   const h = journal.get(), day = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), today = day(Date.now());
-  if (!h.length) { $('progBody').innerHTML = '<p class="hint">Aún no hay tomas guardadas. Cada vez que cantes un tramo se apunta aquí.</p>'; return; }
+  if (!h.length) { $('progBody').innerHTML = '<p class="hint">Aínda non hai tomas gardadas. Cada vez que cantes un tramo apúntase aquí.</p>'; return; }
   const avg = a => Math.round(a.reduce((x, e) => x + e[4], 0) / a.length), mine = h.filter(e => e[1] === song.id);
   const tod = h.filter(e => day(e[0]) === today), ndays = new Set(h.map(e => day(e[0]))).size;
   let bars = '';
   for (let d = today - 13; d <= today; d++) {
     const a = h.filter(e => day(e[0]) === d), dt = new Date(d * 864e5);
-    bars += `<div class="${a.length ? '' : 'none'}" title="${a.length ? `${a.length} tomas, ${avg(a)} % de media` : 'sin práctica'}"><i style="height:${a.length ? Math.max(4, avg(a) * 0.6) : 2}px"></i>${dt.getUTCDate()}</div>`;
+    bars += `<div class="${a.length ? '' : 'none'}" title="${a.length ? `${a.length} tomas, ${avg(a)} % de media` : 'sen práctica'}"><i style="height:${a.length ? Math.max(4, avg(a) * 0.6) : 2}px"></i>${dt.getUTCDate()}</div>`;
   }
   const groups = new Map();
   for (const e of mine) { const k = e[2] + ':' + e[3]; (groups.get(k) || groups.set(k, []).get(k)).push(e); }
   const rows = [...groups.entries()].sort((a, b) => a[1][0][3] - b[1][0][3] || a[1][0][2] - b[1][0][2]).map(([k, a]) => {
     const [i, len] = k.split(':').map(Number), last = a[a.length - 1], full = Math.max(0, ...a.filter(e => e[5] >= 100).map(e => e[4]));
-    return `<tr><td>${len > 1 ? `Frases ${i + 1}–${i + len}` : `Frase ${i + 1}`}</td><td>${a.length}</td><td>${Math.max(...a.map(e => e[4]))} %</td><td>${full ? full + ' %' : '—'}</td><td>${last[4]} % a ${last[5] / 100}×</td><td>${new Date(last[0]).toLocaleDateString()}</td></tr>`;
+    return `<tr><td>${len > 1 ? `Frases ${i + 1}–${i + len}` : `Frase ${i + 1}`}</td><td>${a.length}</td><td>${Math.max(...a.map(e => e[4]))} %</td><td>${full ? full + ' %' : '—'}</td><td>${last[4]} % a ${last[5] / 100}×</td><td>${new Date(last[0]).toLocaleDateString('gl-ES')}</td></tr>`;
   }).join('');
-  $('progBody').innerHTML = `<p style="margin:10px 0 0">Hoy: <b>${tod.length}</b> tomas${tod.length ? `, ${avg(tod)} % de media` : ''}. En total: ${h.length} tomas en ${ndays} día${ndays > 1 ? 's' : ''}.</p>
-    <div class="days">${bars}</div><p class="hint" style="margin:0">Últimos 14 días: la altura es el porcentaje medio de aciertos de cada día.</p>
-    ${rows ? `<table class="prog"><tr><th>${esc(song.title)}</th><th>Tomas</th><th>Mejor</th><th>Mejor a 1×</th><th>Última</th><th>Fecha</th></tr>${rows}</table>` : `<p class="hint">Todavía no has practicado «${esc(song.title)}».</p>`}
+  $('progBody').innerHTML = `<p style="margin:10px 0 0">Hoxe: <b>${tod.length}</b> tomas${tod.length ? `, ${avg(tod)} % de media` : ''}. En total: ${h.length} tomas en ${ndays} día${ndays > 1 ? 's' : ''}.</p>
+    <div class="days">${bars}</div><p class="hint" style="margin:0">Últimos 14 días: a altura é a porcentaxe media de acertos de cada día.</p>
+    ${rows ? `<table class="prog"><tr><th>${esc(song.title)}</th><th>Tomas</th><th>Mellor</th><th>Mellor a 1×</th><th>Última</th><th>Data</th></tr>${rows}</table>` : `<p class="hint">Aínda non practicaches «${esc(song.title)}».</p>`}
     <div class="row"><button id="histClear">Borrar historial</button></div>`;
   $('histClear').onclick = e => {
-    const b = e.target; if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '¿Borrar todo? Pulsa otra vez'; return; }
+    const b = e.target; if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Borrar todo? Preme outra vez'; return; }
     journal.set([]); renderProgress();
   };
 }
@@ -1192,7 +1192,7 @@ function autoLatency(tk) {
   const est = estimateLag(tk); if (est == null) return;
   opts.latHist = [...(opts.latHist || []), est].slice(-5);
   const want = Math.round(median(opts.latHist) / 5) * 5;
-  if (Math.abs(want - (opts.lat || 0)) >= 25) { opts.lat = want; latNote = `He ajustado la latencia a ${want} ms para alinear tu voz con las notas.`; syncSettings(); }
+  if (Math.abs(want - (opts.lat || 0)) >= 25) { opts.lat = want; latNote = `Axustei a latencia a ${want} ms para aliñar a túa voz coas notas.`; syncSettings(); }
   save();
 }
 
@@ -1229,27 +1229,27 @@ function renderResult() {
   const r = result;
   if (r.pct > (opts.best[r.key] || 0)) { opts.best[r.key] = r.pct; save(); }
   let tip;
-  if (r.sung < r.total / 2) tip = 'Apenas he detectado tu voz. Mira la barra de nivel del micro y canta con una vocal abierta («aaa» o «la»).';
-  else if (r.pct >= 80) tip = '¡Bien! Pasa al siguiente tramo o añade más frases.';
-  else if (r.bias > 0.25) tip = 'Tiendes a ir alto: relaja y apunta un poco más abajo.';
-  else if (r.bias < -0.25) tip = 'Tiendes a quedarte bajo: apunta un poco más arriba.';
-  else tip = 'Fíjate en las notas marcadas con ↑ (vas alto) o ↓ (vas bajo), escucha el tramo otra vez y repite.';
+  if (r.sung < r.total / 2) tip = 'Case non detectei a túa voz. Mira a barra de nivel do micro e canta cunha vogal aberta («aaa» ou «la»).';
+  else if (r.pct >= 80) tip = 'Ben! Pasa ao seguinte tramo ou engade máis frases.';
+  else if (r.bias > 0.25) tip = 'Tendes a ir alto: relaxa e apunta un pouco máis abaixo.';
+  else if (r.bias < -0.25) tip = 'Tendes a quedar baixo: apunta un pouco máis arriba.';
+  else tip = 'Fíxate nas notas marcadas con ↑ (vas alto) ou ↓ (vas baixo), escoita o tramo outra vez e repite.';
   if (latNote) tip += ' ' + latNote;
   if (trainNote) tip = trainNote + ' ' + tip;
-  if (r.oct && opts.anyOct && r.sung) tip += ` Estás cantando ${Math.abs(r.oct)} octava${Math.abs(r.oct) > 1 ? 's' : ''} por ${r.oct > 0 ? 'debajo' : 'encima'} de la melodía; no pasa nada, pero puedes cambiar el tono ${r.oct > 0 ? '−' : '+'}12 para verla en tu octava real.`;
+  if (r.oct && opts.anyOct && r.sung) tip += ` Estás a cantar ${Math.abs(r.oct)} oitava${Math.abs(r.oct) > 1 ? 's' : ''} por ${r.oct > 0 ? 'debaixo' : 'riba'} da melodía; non pasa nada, pero podes cambiar o ton ${r.oct > 0 ? '−' : '+'}12 para vela na túa oitava real.`;
   const chips = r.per.map(p => {
     const nm = ES[mod(p.target, 12)];
     if (p.state === 'miss') return `<span class="miss">${nm} —</span>`;
     if (p.state === 'ok') return `<span class="ok">${nm} ✓</span>`;
-    const far = Math.abs(p.med) >= 11 ? (p.med > 0 ? 'octava arriba' : 'octava abajo') : cents(p.med);
+    const far = Math.abs(p.med) >= 11 ? (p.med > 0 ? 'oitava arriba' : 'oitava abaixo') : cents(p.med);
     return `<span class="${p.state}">${nm} ${p.state === 'high' ? '↑' : '↓'} ${far}</span>`;
   }).join('');
   const last = sel.i + sel.len >= song.phrases.length;
   el.innerHTML = `<h2>Resultado</h2>
     <div><span class="big">${r.ok}/${r.total}</span> notas afinadas${r.meanAbs != null ? ` · desviación media ${r.meanAbs} cents` : ''}</div>
     <div class="nres">${chips}</div><p class="tip">${tip}</p>
-    <div class="row"><button id="again">↻ Repetir</button><button id="hear">Escuchar otra vez</button>
-    <button id="next" ${last && sel.len >= song.phrases.length ? 'disabled' : ''}>${last ? 'Alargar tramo' : 'Siguiente tramo →'}</button></div>`;
+    <div class="row"><button id="again">↻ Repetir</button><button id="hear">Escoitar outra vez</button>
+    <button id="next" ${last && sel.len >= song.phrases.length ? 'disabled' : ''}>${last ? 'Alongar o tramo' : 'Seguinte tramo →'}</button></div>`;
   el.hidden = false;
   $('again').onclick = () => start('sing');
   $('hear').onclick = () => start('listen');
@@ -1264,14 +1264,14 @@ function renderResult() {
 async function startFit() {
   if (!(await mic())) return;
   stop(); fit = { until: ctx.currentTime + 3.2, vals: [] };
-  $('phase').textContent = 'Canta un «aaa» cómodo y mantenlo 3 segundos…'; $('phase').className = 'sing';
+  $('phase').textContent = 'Canta un «aaa» cómodo e manteno 3 segundos…'; $('phase').className = 'sing';
 }
 function finishFit() {
   const v = fit.vals; fit = null;
-  if (v.length < 25) { say('No te he oído bien. Comprueba el micro e inténtalo otra vez.'); return; }
+  if (v.length < 25) { say('Non te oín ben. Comproba o micro e téntao outra vez.'); return; }
   const m = median(v);
   opts.tr[song.id] = clamp(Math.round(m - song.mean), -24, 24); save();
-  say(`Tu nota cómoda: ${noteName(m)}. He centrado la canción ahí.`);
+  say(`A túa nota cómoda: ${noteName(m)}. Centrei a canción aí.`);
   buildSection(); renderHeader();
 }
 
@@ -1404,9 +1404,9 @@ function updateStatus(now, pb, fresh) {
   const ph = $('phase');
   if (run) {
     const left = Math.ceil(run.sec.start - pb);
-    if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Prepárate para cantar… ' : 'Escucha… ') + clamp(left, 1, 9); ph.className = run.phase; }
-    else { ph.textContent = run.phase === 'sing' ? '● Canta' : '♪ Escucha'; ph.className = run.phase; }
-  } else if (!fit) { ph.textContent = result ? 'Toma terminada' : 'Listo'; ph.className = ''; }
+    if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Prepárate para cantar… ' : 'Escoita… ') + clamp(left, 1, 9); ph.className = run.phase; }
+    else { ph.textContent = run.phase === 'sing' ? '● Canta' : '♪ Escoita'; ph.className = run.phase; }
+  } else if (!fit) { ph.textContent = result ? 'Toma rematada' : 'Listo'; ph.className = ''; }
   let html = '';
   if (fresh) {
     html = `<b>${noteName(cur.midi)}</b>`;
@@ -1415,7 +1415,7 @@ function updateStatus(now, pb, fresh) {
       if (tg != null) {
         const d = shown(cur.midi, tg, tg) - tg, tol = opts.tol / 100;
         html += Math.abs(d) <= tol ? ' <span class="ok">afinado</span>' :
-          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ alto' : '↓ bajo'} ${cents(d)}</span>`;
+          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ alto' : '↓ baixo'} ${cents(d)}</span>`;
       }
     }
   } else if (micOn) html = '—';
@@ -1426,7 +1426,7 @@ function updateStatus(now, pb, fresh) {
 function say(t) { $('msg').textContent = t; }
 function renderHeader() {
   $('tVal').textContent = (tr() > 0 ? '+' : '') + tr();
-  $('rangeTxt').textContent = `Rango: ${noteName(song.lo + tr())} – ${noteName(song.hi + tr())}`;
+  $('rangeTxt').textContent = `Tesitura: ${noteName(song.lo + tr())} – ${noteName(song.hi + tr())}`;
 }
 function renderChips() {
   const n = song.phrases.length;
@@ -1438,14 +1438,14 @@ function renderChips() {
 }
 function renderSongs() {
   const opt = s => `<option value="${s.id}">${esc(s.title)}</option>`, groups = new Map();
-  for (const s of SONGS) { const g = s.user ? 'Importadas' : s.group || 'Para empezar'; (groups.get(g) || groups.set(g, []).get(g)).push(s); }
+  for (const s of SONGS) { const g = s.user ? 'Importadas' : s.group || 'Para comezar'; (groups.get(g) || groups.set(g, []).get(g)).push(s); }
   $('song').innerHTML = [...groups].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(opt).join('')}</optgroup>`).join('');
   $('song').value = song.id;
   $('delSong').hidden = !song.user; $('delSong').classList.remove('arm'); $('delSong').textContent = 'Eliminar';
 }
 function selectSong(id) {
   stop(); song = SONGS.find(s => s.id === id) || SONGS[0]; opts.song = song.id; save();
-  sel = { i: 0, len: 1 }; buildSection(); renderSongs(); renderHeader(); renderChips();
+  sel = { i: 0, len: song.phrases.length }; buildSection(); renderSongs(); renderHeader(); renderChips();
   if ($('prog').open) renderProgress();
 }
 function syncSettings() {
@@ -1469,7 +1469,7 @@ function init() {
   $('impFile').onchange = async e => { const f = e.target.files[0]; if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
   $('delSong').onclick = () => {          // dos pulsaciones: la primera solo avisa
     const b = $('delSong');
-    if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '¿Eliminar? Pulsa otra vez'; return; }
+    if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Eliminar? Preme outra vez'; return; }
     SONGS.splice(SONGS.indexOf(song), 1); saveUserSongs(); selectSong(SONGS[0].id);
   };
   $('impCancel').onclick = closeImport; $('impOk').onclick = confirmImport;
@@ -1528,7 +1528,7 @@ function init() {
   cv.onpointermove = e => { if (drag) idleScroll = clamp(drag.s - (e.clientX - drag.x), 0, view.maxScroll); };
   cv.onpointerup = cv.onpointercancel = () => { drag = null; };
   buildSection(); renderHeader(); renderChips(); syncSettings(); showBank();
-  if (FAKE) say('Modo de prueba: voz simulada (una octava abajo y con errores a propósito).');
+  if (FAKE) say('Modo de proba: voz simulada (unha oitava abaixo e con erros a propósito).');
   setInterval(() => { if (run) advance(ctx.currentTime); }, 250);   // por si la pestaña queda en segundo plano
   (function tick() {
     requestAnimationFrame(tick);
