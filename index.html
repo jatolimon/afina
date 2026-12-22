@@ -241,23 +241,27 @@
 const SONG_DEFS = [
   { id: 'warm', title: 'Quecemento · 5 notas', bpm: 84, bpb: 4, start: 0,
     melody: 'C4 D4 E4 F4 G4/2 -/2 | G4 F4 E4 D4 C4/2 -/2',
-    chords: 'C/4 C/4 G7/4 C/4', phrases: [5, 5] },
+    chords: 'C/4 C/4 G7/4 C/4', phrases: [5, 5],
+    lyrics: 'Do Re Mi Fa Sol | Sol Fa Mi Re Do' },
   { id: 'twinkle', title: 'Twinkle, Twinkle, Little Star', bpm: 92, bpb: 4, start: 0,
     melody: 'C4 C4 G4 G4 A4 A4 G4/2 | F4 F4 E4 E4 D4 D4 C4/2 | G4 G4 F4 F4 E4 E4 D4/2 | ' +
             'G4 G4 F4 F4 E4 E4 D4/2 | C4 C4 G4 G4 A4 A4 G4/2 | F4 F4 E4 E4 D4 D4 C4/2',
     chords: 'C/4 F/2 C/2 F/2 C/2 G/2 C/2 | C/2 F/2 C/2 G/2 C/2 F/2 C/2 G/2 | C/4 F/2 C/2 F/2 C/2 G/2 C/2',
-    phrases: [7, 7, 7, 7, 7, 7] },
+    phrases: [7, 7, 7, 7, 7, 7],
+    lyrics: 'Twin- kle twin- kle lit- tle star | How I won- der what you are | Up a- bove the world so high | Like a dia- mond in the sky | Twin- kle twin- kle lit- tle star | How I won- der what you are' },
   { id: 'ode', title: 'Himno da alegría (Beethoven)', bpm: 100, bpb: 4, start: 0,
     melody: 'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 E4/1.5 D4/.5 D4/2 | ' +
             'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 D4/1.5 C4/.5 C4/2 | ' +
             'D4 D4 E4 C4 D4 E4/.5 F4/.5 E4 C4 | D4 E4/.5 F4/.5 E4 D4 C4 D4 G3/2 | ' +
             'E4 E4 F4 G4 G4 F4 E4 D4 | C4 C4 D4 E4 D4/1.5 C4/.5 C4/2',
     chords: 'C/4 G7/4 C/4 C/2 G/2 | C/4 G7/4 C/4 G/2 C/2 | G/2 C/2 G/2 C/2 G/1 C/2 G/1 C/1 D7/1 G/2 | C/4 G7/4 C/4 G/2 C/2',
-    phrases: [8, 7, 8, 7, 9, 8, 8, 7] },
+    phrases: [8, 7, 8, 7, 9, 8, 8, 7],
+    lyrics: 'Freu- de schö- ner Göt- ter- fun- ken | Toch- ter aus E- ly- si- um | Wir be- tre- ten feu- er- trun- ken | Himm- li- sche dein Hei- lig- tum | Dei- ne Zau- ber bin- den _ wie- der | Was die _ Mo- de streng ge- teilt | Al- le Men- schen wer- den Brü- der | Wo dein sanf- ter Flü- gel weilt' },
   { id: 'bday', title: 'Aniversario feliz', bpm: 96, bpb: 3, start: 2,
     melody: 'G3/.5 G3/.5 A3 G3 C4 B3/2 | G3/.5 G3/.5 A3 G3 D4 C4/2 | ' +
             'G3/.5 G3/.5 G4 E4 C4 B3 A3 | F4/.5 F4/.5 E4 C4 D4 C4/3',
-    chords: 'C/3 C/3 G/3 G/3 C/3 C/3 F/3 C/2 G/1 C/3', phrases: [6, 6, 7, 6] },
+    chords: 'C/3 C/3 G/3 G/3 C/3 C/3 F/3 C/2 G/1 C/3', phrases: [6, 6, 7, 6],
+    lyrics: 'Hap- py birth- day to you | Hap- py birth- day to you | Hap- py birth- day dear ··· ··· | Hap- py birth- day to you' },
   /* Desactivada: la variante tradicional no convenció. Para recuperarla, quitar este comentario.
   // Melodía tradicional irlandesa (dominio público), también conocida como «Kilgary Mountain». Sin letra.
   { id: 'whiskey', title: 'Whiskey in the Jar (tradicional irlandesa)', group: 'Tradicionais', bpm: 108, bpb: 4, start: 3.5,
@@ -275,19 +279,23 @@ const SONG_DEFS = [
   { id: 'grace', title: 'Amazing Grace', group: 'Tradicionais', bpm: 84, bpb: 3, start: 2,
     melody: 'C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | F4/2 D4 | C4/2 C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | C5/2 A4 | C5/1.5 A4/.5 C5/.5 A4/.5 | F4/2 C4 | D4/1.5 F4/.5 F4/.5 D4/.5 | C4/2 C4 | F4/2 A4/.5 F4/.5 | A4/2 G4 | F4/3',
     chords: 'F/9 Bb/3 F/9 C/3 F/6 Bb/3 F/8 C7/1 F/3',
-    phrases: [9, 7, 6, 6, 7] },
+    phrases: [9, 7, 6, 6, 7],
+    lyrics: 'A- ma- zing _ grace how sweet the sound | That saved a _ wretch like me | I once _ was _ lost | but now _ am _ found | Was blind but _ now I see' },
   { id: 'auld', title: 'Auld Lang Syne', group: 'Tradicionais', bpm: 96, bpb: 4, start: 3,
     melody: 'C4 | F4/1.5 F4/.5 F4 A4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 F4/.5 A4 C5 | D5/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 D4/.5 D4 C4 | F4/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 D5 | C5/1.5 A4/.5 A4 C5 | D5/3 D5 | C5/1.5 A4/.5 A4 F4 | G4/1.5 F4/.5 G4 A4 | F4/1.5 D4/.5 D4 C4 | F4/3',
     chords: 'F/8 C/4 F/4 Bb/4 F/4 C/4 Bb/3 C/1 F/8 C/4 F/4 Bb/4 F/4 C/4 Bb/3 C/1 F/4',
-    phrases: [8, 6, 8, 6, 8, 6, 8, 6] },
+    phrases: [8, 6, 8, 6, 8, 6, 8, 6],
+    lyrics: 'Should auld ac- quain- tance be for- got | and ne- ver brought to mind | Should auld ac- quain- tance be for- got | and days of auld lang syne | For auld _ lang syne my _ dear | for auld _ lang _ syne | We’ll tak a cup o’ kind- ness yet | for auld _ lang _ syne' },
   { id: 'scarborough', title: 'Scarborough Fair (tradicional inglesa)', group: 'Tradicionais', bpm: 108, bpb: 3, start: 0,
     melody: 'D4/2 D4 | A4/.5 A4/1.5 A4 | E4/1.5 F4/.5 E4 | D4/3 | -/1 A4 C5 | D5/2 C5 | A4 B4 G4 | A4/2 D5 | D5/2 D5 | C5/2 A4 | A4 G4 F4 | E4/3 | D4/2 A4 | G4/2 F4 | E4 D4 C4 | D4/3',
     chords: 'Dm/6 C/3 Dm/3 F/3 Dm/3 G/3 Dm/6 F/6 C/3 Dm/3 C/6 Dm/3',
-    phrases: [9, 9, 8, 8] },
+    phrases: [9, 9, 8, 8],
+    lyrics: 'Are you go- ing to Scar- bo- rough Fair | Pars- ley sage rose- ma- ry and thyme Re- | mem- ber me to one who lives there | She once was a true love of mine' },
   { id: 'greensleeves', title: 'Greensleeves', group: 'Tradicionais', bpm: 56, bpb: 2, start: 1.666667,
     melody: 'D4/1:3 | F4/2:3 G4/1:3 A4/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/2:3 D4/1:3 D4/1:3 C4/1:3 D4/1:3 | E4/2:3 C4/1:3 A3/2:3 D4/1:3 | F4/2:3 G4/1:3 A4/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/.5 E4/1:6 D4/1:3 C#4/1:3 B3/1:3 C#4/1:3 | D4/2:3 D4/1:3 D4 | C5 C5/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/2:3 D4/1:3 D4/.5 C4/1:6 D4/1:3 | E4/2:3 C4/1:3 A3 | C5 C5/.5 B4/1:6 A4/1:3 | G4/2:3 E4/1:3 C4/.5 D4/1:6 E4/1:3 | F4/.5 E4/1:6 D4/1:3 C#4/.5 B3/1:6 C#4/1:3 | D4 D4',
     chords: 'Dm/4 C/2 Dm/2 Am/2 Dm/2 C/2 Dm/1 A/1 Dm/2 F/2 C/2 Dm/2 Am/2 F/2 C/2 Dm/1 A/1 Dm/2',
-    phrases: [10, 9, 10, 10, 8, 9, 8, 9] },
+    phrases: [10, 9, 10, 10, 8, 9, 8, 9],
+    lyrics: 'A- las my love _ you do me wrong _ | to cast me off _ dis- cour- teous- ly | For I have loved _ you well and long _ | de- light- _ ing in _ your com- pa- ny | Green- sleeves _ _ was all my _ | joy Green- sleeves was _ my de- light _ | Green- sleeves _ _ was my heart of | gold and who but my la- dy Green- sleeves' },
   { id: 'rising', title: 'The House of the Rising Sun (tradicional)', group: 'Tradicionais', bpm: 126, bpb: 3, start: 2,
     melody: 'A4 | D4/2 E4/.5 D4/.5 | F4/2 G4/.5 Ab4/.5 | A4/2 F4/.5 E4/.5 | D4/2 A4 | D5/2 A4 | C5/2 A4/.5 G4/.5 | A4/4 -/1 A4/.5 A4/.5 | D5/2 D4 | F4/2 G4 | A4/.5 A4/1.5 F4/.5 E4/.5 | D4/2 A4 | A4/2 A4 | A4/.5 A3/1.5 F4/.5 E4/.5 | D4/5',
     chords: 'Dm/9 A7/3 Dm/6 C7/3 F/3 A7/3 Dm/9 Bb7/3 Dm/3 A7/3 Dm/6',
@@ -295,23 +303,28 @@ const SONG_DEFS = [
   { id: 'drunken', title: 'Drunken Sailor (saloma tradicional)', group: 'Tradicionais', bpm: 108, bpb: 4, start: 0,
     melody: 'A4 A4/.5 A4/.5 A4 A4/.5 A4/.5 | A4 D4 F4 A4 | G4 G4/.5 G4/.5 G4 G4/.5 G4/.5 | G4 C4 E4 G4 | A4 A4/.5 A4/.5 A4 A4/.5 A4/.5 | A4 B4 C5 D5 | C5 A4 G4 E4 | D4/2 D4/2',
     chords: 'Dm/8 C/8 Dm/8 C/4 Dm/4',
-    phrases: [10, 10, 10, 6] },
+    phrases: [10, 10, 10, 6],
+    lyrics: 'What shall we do with the drunk- en sai- lor | What shall we do with the drunk- en sai- lor | What shall we do with the drunk- en sai- lor | Ear- ly in the mor- ning' },
   { id: 'saints', title: 'When the Saints Go Marching In', group: 'Tradicionais', bpm: 120, bpb: 4, start: 1,
     melody: 'D4 F#4 G4 | A4/4 | -/1 D4 F#4 G4 | A4/4 | -/1 D4 F#4 G4 | A4/2 F#4/2 | D4/2 F#4/2 | E4/4 | -/1 F#4 F#4 E4 | D4/4 | F#4/2 A4/2 | A4 G4/3 | -/2 F#4 G4 | A4/2 F#4/2 | D4/2 E4/2 | D4/4',
     chords: 'D/28 A/8 D/8 G/8 D/6 A7/2 D/4',
-    phrases: [4, 4, 8, 4, 4, 7] },
+    phrases: [4, 4, 8, 4, 4, 7],
+    lyrics: 'Oh when the saints | go mar- ching in | Oh when the saints go mar- ching in | Oh Lord I want | to be in+that num-ber | when the saints go mar- ching in' },
   { id: 'lomond', title: 'Loch Lomond (tradicional escocesa)', group: 'Tradicionais', bpm: 84, bpb: 4, start: 3,
     melody: 'C4/.5 E4/.5 | F4 F4/.75 G4/.25 A4 G4/.5 F4/.5 | G4 G4/.75 F4/.25 D4 C4/.5 E4/.5 | F4 F4 F4 A4/.5 C5/.5 | D5/2 C5/1.5 C5/.5 | D5 D5/.5 C5/.5 A4 A4/.5 C5/.5 | Bb4/.5 A4/.5 G4/.5 F4/.5 D4 C4/.5 E4/.5 | F4/.25 F4/.75 A4/.25 C5/.75 D5 C5/.5 A4/.5 | G4/2 F4 C4 | F4 F4/.75 G4/.25 A4 A4/.75 G4/.25 | F4 F4/.75 D4/.25 C4 C4/.75 E4/.25 | F4 F4/.5 F4/.5 F4 A4/.5 C5/.5 | D5/2 C5/1.5 C5/.5 | D5 D5/.5 C5/.5 A4 A4/.5 C5/.5 | Bb4/.5 A4/.5 G4/.5 F4/.5 D4 C4/.5 E4/.5 | F4/.25 F4/.75 A4/.25 C5/.75 D5 C5/.5 A4/.5 | G4/2 F4',
     chords: 'F/8 C7/2 Bb/2 F/4 Bb/2 F/2 Bb/2 F/2 Gm/2 Bb/2 F/2 Bb/2 C/2 F/6 Bb/2 F/4 Dm7/2 Bb/2 F/2 Bb/2 F/2 Gm/2 Bb/2 F/2 Bb/2 C7/2 F/2',
-    phrases: [12, 9, 12, 11, 11, 10, 12, 11] },
+    phrases: [12, 9, 12, 11, 11, 10, 12, 11],
+    lyrics: 'By _ yon bon- nie banks and by yon bon- nie braes | where the sun shines bright on Loch Lo- mond | where me and my true love were e- ver wont to gae | on the bon- nie bon- nie banks o’ Loch Lo- mond | Oh ye’ll tak’ the high road and I’ll tak’ the low | road and I’ll be in Scot- land a- fore ye | but me and my true love will ne- ver meet a- gain | on the bon- nie bon- nie banks o’ Loch Lo- mond' },
   { id: 'molly', title: 'Molly Malone (Cockles and Mussels)', group: 'Tradicionais', bpm: 120, bpb: 3, start: 2,
     melody: 'C4 | F4 F4/1.5 F4/.5 | F4/.5 A4/1.5 F4 | G4 G4/1.5 G4/.5 | G4/.5 Bb4/1.5 G4 | A4/1.5 G4/.5 F4 | C5/1.5 Bb4/.5 A4 | A4/.5 G4/1.5 F4 | G4/2 C4/.5 C4/.5 | F4 F4/1.5 F4/.5 | F4/.5 A4/1.5 F4 | G4 G4/1.5 G4/.5 | G4/.5 Bb4/1.5 G4/.5 G4/.5 | A4/.5 C5/1.5 Bb4 | A4/.5 C5/1.5 Bb4 | A4/1.5 F4/.5 G4 | F4/2 C4 | F4/1.5 F4/.5 F4 | F4/.5 A4/1.5 F4 | G4/1.5 G4/.5 G4 | G4/.5 Bb4/1.5 G4/.5 G4/.5 | A4/.5 C5/1.5 Bb4 | A4/.5 C5/1.5 Bb4 | A4/1.5 F4/.5 G4 | F4/2',
     chords: 'F/6 Dm/3 Gm/3 C7/3 F/3 D7/3 G7/3 C7/3 F/3 Dm/3 Gm/3 C7/3 F/2 Bb/1 F/2 Bb/1 F/2 C7/1 F/6 Dm/3 Gm/3 C7/3 F/2 Bb/1 F/2 Bb/1 F/2 C7/1 F/3',
-    phrases: [6, 6, 6, 5, 7, 6, 7, 5, 6, 6, 7, 5] },
+    phrases: [6, 6, 6, 5, 7, 6, 7, 5, 6, 6, 7, 5],
+    lyrics: 'In Dub- lin’s fair ci- ty | where the girls are so pret- | ty,+I first set my eyes on | sweet Mol- ly Ma- lone | As she wheeled her wheel- bar- row | through streets broad and nar- row | cry- ing coc- kles and mus- sels | a- live a- live oh | A- live a- live oh _ | a- live a- live oh _ | cry- ing coc- kles and mus- sels | a- live a- live oh' },
   { id: 'danny', title: 'Danny Boy (Londonderry Air)', group: 'Tradicionais', bpm: 66, bpb: 4, start: 2.5,
     melody: 'B3/.5 C4/.5 D4/.5 | E4/1.5 D4/.5 E4/.5 A4/.5 G4/.5 E4/.5 | D4/.5 C4/.5 A3 -/.5 C4/.5 E4/.5 F4/.5 | G4/1.5 A4/.5 G4/.5 E4/.5 C4/.5 E4/.5 | D4/2 -/.5 B3/.5 C4/.5 D4/.5 | E4/1.5 D4/.5 E4/.5 A4/.5 G4/.5 E4/.5 | D4/.5 C4/.5 A3/.5 Ab3/.5 A3/.5 B3/.5 C4/.5 D4/.5 | E4/1.5 F4/.5 E4/.5 D4/.5 C4/.5 D4/.5 | C4/2 -/.5 G4/.5 A4/.5 B4/.5 | C5/1.5 B4/.5 B4/.5 A4/.5 G4/.5 E4/.5 | G4/.5 E4/.5 C4 -/.5 G4/.5 A4/.5 B4/.5 | C5/1.5 B4/.5 B4/.5 A4/.5 G4/.5 E4/.5 | D4/2 -/.5 G4/.5 G4/.5 G4/.5 | E5/1.5 D5/.5 D5/.5 C5/.5 A4/.5 C5/.5 | G4/.5 E4/.5 C4 -/.5 B3/.5 C4/.5 D4/.5 | E4/.5 A4/.5 G4/.5 E4/.5 D4/.5 C4/.5 A3/.5 B3/.5 | C4/2.5',
     chords: 'C/8 F/4 C/4 G7/4 C/4 F/4 C/2 G7/2 C/6 Am/2 C/6 Am/2 G7/4 C/2 F/2 C/5 Am/1 Dm7/1 G7/1 C/4',
-    phrases: [12, 10, 14, 10, 12, 10, 12, 12] },
+    phrases: [12, 10, 14, 10, 12, 10, 12, 12],
+    lyrics: 'Oh Dan- ny boy the pipes the pipes are call- _ ing | from glen to glen and down the moun- tain side | The sum- mer’s gone and all the ro- ses fal- _ ling ’tis you | ’tis you must go and I _ must _ bide | But come ye back when sum- mer’s in the mea- _ dow | or when the val- ley’s hushed and white with snow | ’tis I’ll be here in sun- shine or in sha- _ dow | Oh Dan- ny boy oh Dan- ny boy I love you so' },
   { id: 'bellaciao', title: 'Bella ciao (tradicional italiana)', group: 'Tradicionais', bpm: 112, bpb: 4, start: 2.5,
     melody: 'B3/.5 E4/.5 F#4/.5 | G4/.5 E4/2 B3/.5 E4/.5 F#4/.5 | G4/.5 E4/2 B3/.5 E4/.5 F#4/.5 | G4 F#4/.5 E4/.5 G4 F#4/.5 E4/.5 | B4 B4 B4/.5 B4/.5 A4/.5 B4/.5 | C5/.5 C5/2 C5/.5 B4/.5 A4/.5 | C5/.5 B4/2 B4/.5 A4/.5 G4/.5 | F#4 B4 G4 F#4 | E4/2',
     chords: 'Em/20 Am/4 Em/4 B7/4 Em/4',
@@ -319,19 +332,23 @@ const SONG_DEFS = [
   { id: 'cucaracha', title: 'La cucaracha (tradicional mexicana)', group: 'Tradicionais', bpm: 132, bpb: 3, start: 1.5,
     melody: 'C4/.5 C4/.5 C4/.5 | F4 A4/.5 C4/.5 C4/.5 C4/.5 | F4 A4/2 | F4/.5 F4/.5 E4/.5 E4/.5 D4/.5 D4/.5 | C4/1.5 C4/.5 C4/.5 C4/.5 | E4 G4/.5 C4/.5 C4/.5 C4/.5 | E4 G4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 G4/.5 | F4/3 | C4/.5 C4/.5 F4/.5 F4/.5 A4/.5 A4/.5 | C5 A4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 C5/.5 | Bb4 G4/2 | C4/.5 C4/.5 E4/.5 E4/.5 G4/.5 G4/.5 | Bb4 G4/2 | C5/.5 D5/.5 C5/.5 Bb4/.5 A4/.5 G4/.5 | A4 F4/2',
     chords: 'F/12 C7/12 F/12 C7/12 F/3',
-    phrases: [10, 7, 10, 7, 8, 8, 8, 8] },
+    phrases: [10, 7, 10, 7, 8, 8, 8, 8],
+    lyrics: 'La cu- ca- ra- cha la cu- ca- ra- cha | ya no pue- de ca- mi- nar | por- que no tie- ne por- que le fal- ta | di- ne- ro pa- ra gas- tar | U- na co- sa me da ri- sa | Pan- cho Vi- lla sin ca- mi- sa | ya se van los ca- rran- cis- tas | por- que vie- nen los vi- llis- tas' },
   { id: 'silent', title: 'Noite de paz (Gruber)', group: 'Panxoliñas e clásicas', bpm: 46, bpb: 2, start: 0,
     melody: 'E4/.5 F#4/1:6 E4/1:3 C#4 | E4/.5 F#4/1:6 E4/1:3 C#4 | B4/2:3 B4/1:3 Ab4 | A4/2:3 A4/1:3 E4 | F#4/2:3 F#4/1:3 A4/.5 Ab4/1:6 F#4/1:3 | E4/.5 F#4/1:6 E4/1:3 C#4 | F#4/2:3 F#4/1:3 A4/.5 Ab4/1:6 F#4/1:3 | E4/.5 F#4/1:6 E4/1:3 C#4 | B4/2:3 B4/1:3 D5/.5 B4/1:6 Ab4/1:3 | A4 C#5/2:3 -/1:3 A4/.5 E4/1:6 C#4/1:3 E4/.5 D4/1:6 B3/1:3 | A3/5:3',
     chords: 'A/4 E7/2 A/2 D/2 A/2 D/2 A/2 E7/2 A/3 E7/1 A/2',
-    phrases: [8, 6, 9, 9, 7, 7] },
+    phrases: [8, 6, 9, 9, 7, 7],
+    lyrics: 'Stil- _ le Nacht hei- li- ge Nacht | Al- les schläft ein- sam wacht | nur das trau- te hoch- hei- li- ge Paar | hol- der Kna- be im lo- cki- gen Haar | schlaf in himm- li- scher Ruh _ | schlaf _ in himm- li- scher Ruh' },
   { id: 'adeste', title: 'Adeste fideles', group: 'Panxoliñas e clásicas', bpm: 100, bpb: 4, start: 3,
     melody: 'F4 | F4/2 C4 F4 | G4/2 C4/2 | A4 G4 A4 Bb4 | A4/2 G4 F4 | F4/2 E4 D4 | E4 F4 G4 A4 | E4/2 D4/1.5 C4/.5 | C4/4 | C5/2 Bb4 A4 | Bb4/2 A4/2 | G4 A4 F4 G4 | E4/2 C4 F4 | F4 E4 F4 G4 | F4/2 C4 A4 | A4 G4 A4 Bb4 | A4/2 G4 A4 | Bb4 A4 G4 F4 | E4/2 F4 Bb4 | A4/2 G4/1.5 F4/.5 | F4/4',
     chords: 'F/8 C/4 F/1 C/1 F/1 Bb/1 F/2 C/1 Dm/3 C/1 G7/1 C/1 F/1 C/1 F/1 C/2 G7/2 C/4 F/2 C7/1 F/1 Bb/2 F/2 C/1 F/1 Bb/1 C/5 F/1 C/1 F/1 C/1 F/5 C/1 F/1 Bb/1 F/2 C/1 F/1 Bb/1 F/1 C/1 F/1 C/2 F/1 Bb/1 F/2 C7/2 F/4',
-    phrases: [6, 6, 7, 5, 5, 6, 7, 7, 7, 5] },
+    phrases: [6, 6, 7, 5, 5, 6, 7, 7, 7, 5],
+    lyrics: 'A- des- te fi- de- les | lae- ti tri- um- phan- tes | ve- ni- te ve- ni- _ te | in Beth- le- hem _ | Na- tum vi- de- te | Re- gem an- ge- lo- rum | Ve- ni- te a- do- re- mus | ve- ni- te a- do- re- mus | ve- ni- te a- do- re- mus | Do- mi- num _ _' },
   { id: 'brahms', title: 'Canción de berce (Brahms)', group: 'Panxoliñas e clásicas', bpm: 76, bpb: 3, start: 2,
     melody: 'E4/.5 E4/.5 | G4/1.5 E4/.5 E4 | G4 -/1 E4/.5 G4/.5 | C5 B4/1.5 A4/.5 | A4 G4 D4/.5 E4/.5 | F4 D4 D4/.5 E4/.5 | F4 -/1 D4/.5 F4/.5 | B4/.5 A4/.5 G4 B4 | C5 -/1 C4/.5 C4/.5 | C5/2 A4/.5 F4/.5 | G4/2 E4/.5 C4/.5 | F4 G4 A4 | G4/2 C4/.5 C4/.5 | C5/2 A4/.5 F4/.5 | G4/2 E4/.5 C4/.5 | F4 E4 D4 | C4/2',
     chords: 'C/12 G7/12 C/3 F/3 C/3 G7/3 C/3 F/3 C/3 G7/3 C/3',
-    phrases: [6, 7, 7, 7, 6, 6, 6, 6] },
+    phrases: [6, 7, 7, 7, 6, 6, 6, 6],
+    lyrics: 'Gu- ten A- bend gut’ Nacht | mit _ Ro- sen be- dacht _ | mit _ Näg- lein be- _ steckt | schlupf _ un- _ ter die Deck’ | Mor- gen früh wenn Gott will | wirst du wie- der ge- weckt | Mor- gen früh wenn Gott will | wirst du wie- der ge- weckt' },
 ];
 
 const ES = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
@@ -366,8 +383,13 @@ function parseSong(def) {
   const phrases = []; let i = 0;
   for (const n of def.phrases) { phrases.push({ start: notes[i].t, end: notes[i + n - 1].t + notes[i + n - 1].d, i0: i, i1: i + n }); i += n; }
   console.assert(i === notes.length, 'as frases non cadran en ' + def.id);
+  if (def.lyrics) {                                  // una sílaba por nota; «_» = la nota sigue con la sílaba anterior; «+» = espacio
+    const w = def.lyrics.split(/\s+/).filter(x => x && x !== '|');
+    console.assert(w.length === notes.length, 'a letra non cadra en ' + def.id + ': ' + w.length + ' sílabas, ' + notes.length + ' notas');
+    notes.forEach((n, k) => { if (w[k] && w[k] !== '_') n.w = w[k].replace(/\+/g, ' '); });
+  }
   const mean = notes.reduce((s, n) => s + n.midi * n.d, 0) / notes.reduce((s, n) => s + n.d, 0);
-  return { ...def, notes, chords, phrases, mean,
+  return { ...def, notes, chords, phrases, mean, words: !!def.lyrics,
     lo: Math.min(...notes.map(n => n.midi)), hi: Math.max(...notes.map(n => n.midi)) };
 }
 const SONGS = SONG_DEFS.map(parseSong);
@@ -498,7 +520,7 @@ function attachWords(notes, words) {
 // se estima la tonalidad y, compás a compás, se elige el acorde de la tonalidad que mejor encaja con las notas.
 const KR_MAJ = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
 const KR_MIN = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
-function autoChords(notes, bpb) {
+function autoChords(notes, bpb, anchors) {       // anchors: si no hay compás fiable, las ventanas empiezan con cada frase
   const hist = new Array(12).fill(0); for (const n of notes) hist[mod(n.midi, 12)] += n.d;
   const corr = (a, b) => { const ma = a.reduce((x, y) => x + y) / 12, mb = b.reduce((x, y) => x + y) / 12; let n = 0, da = 0, dbb = 0;
     for (let i = 0; i < 12; i++) { n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; dbb += (b[i] - mb) ** 2; } return n / Math.sqrt(da * dbb || 1); };
@@ -511,8 +533,14 @@ function autoChords(notes, bpb) {
                       : [[0, '', .2], [2, 'm', 0], [4, 'm', 0], [5, '', .12], [7, '', .12], [9, 'm', .06]]).map(([iv, q, prior]) => ({ root: mod(key + iv, 12), q, prior }));
   const end = notes[notes.length - 1].t + notes[notes.length - 1].d, chords = [];
   let prev = cand[0];
-  for (let bar = 0; bar * bpb < end; bar++) {
-    const a = bar * bpb, b = a + bpb, w = new Array(12).fill(0); let total = 0, first = true;
+  const segs = [];
+  if (anchors) {
+    const st = [0, ...anchors.filter(t => t > 0.01)];
+    st.forEach((a, i) => { const z = i + 1 < st.length ? st[i + 1] : end;
+      for (let x = a; x < z - 0.01; x += bpb) { if (z - x < bpb / 2 && x > a) segs[segs.length - 1][1] = z; else segs.push([x, Math.min(x + bpb, z)]); } });
+  } else for (let bar = 0; bar * bpb < end; bar++) segs.push([bar * bpb, bar * bpb + bpb]);
+  for (const [a, b] of segs) {
+    const w = new Array(12).fill(0); let total = 0, first = true;
     for (const n of notes) {
       const ov = Math.min(b, n.t + n.d) - Math.max(a, n.t); if (ov <= 0) continue;
       const x = ov * (first && n.t >= a - 0.01 ? 1.5 : 1); first = false; w[mod(n.midi, 12)] += x; total += x;
@@ -527,7 +555,7 @@ function autoChords(notes, bpb) {
       }
     }
     const last = chords[chords.length - 1];
-    if (last && last.root === pick.root && last.q === pick.q) last.d += bpb; else chords.push({ t: a, d: bpb, root: pick.root, q: pick.q });
+    if (!anchors && last && last.root === pick.root && last.q === pick.q) last.d += b - a; else chords.push({ t: a, d: b - a, root: pick.root, q: pick.q });
     prev = pick;
   }
   return chords;
@@ -549,13 +577,54 @@ function parseUltraStar(text, file) {
   }
   let bpm = parseFloat((head.BPM || '').replace(',', '.')), div = 4;          // una unidad del archivo = un cuarto de pulso
   if (!raw.length || !(bpm > 0)) throw new Error('Non parece un ficheiro UltraStar (falta #BPM ou non ten notas).');
-  while (bpm > 200) { bpm /= 2; div *= 2; }
-  const shift = Math.floor(raw[0].t / div / 4) * 4;
-  const notes = raw.map(n => ({ t: n.t / div - shift, d: Math.max(n.d / div, 0.05), midi: n.midi, w: n.w }));
+  while (bpm > 140) { bpm /= 2; div *= 2; }                                   // un pulso entre 70 y 140 por minuto
+  const fit = findBeat(raw, cuts, div);                                       // ¿el pulso del archivo cuadra con las notas?
+  let notes;
+  if (fit && fit.P) {
+    bpm *= div / fit.P;
+    const b0 = (raw[0].t - fit.ph) / fit.P, shift = Math.floor(b0 / 4) * 4, r = v => Math.round(v * 960) / 960;
+    notes = raw.map(n => ({ t: r((n.t - fit.ph) / fit.P - shift), d: Math.max(r(n.d / fit.P), 0.05), midi: n.midi, w: n.w }));
+  } else {
+    const shift = Math.floor(raw[0].t / div / 4) * 4;
+    notes = raw.map(n => ({ t: n.t / div - shift, d: Math.max(n.d / div, 0.05), midi: n.midi, w: n.w }));
+  }
+  // La octava de estos archivos no es fiable (al puntuar no cuenta): si la melodía queda fuera de lo cantable, se lleva al centro.
+  if (Math.min(...notes.map(n => n.midi)) < 41 || Math.max(...notes.map(n => n.midi)) > 84) {
+    const mean = notes.reduce((a, n) => a + n.midi * n.d, 0) / notes.reduce((a, n) => a + n.d, 0), k = Math.round((60 - mean) / 12);
+    for (const n of notes) n.midi += 12 * k;
+  }
   notes.forEach((n, i) => { const nx = notes[i + 1]; if (nx && n.t + n.d > nx.t) n.d = Math.max(0.05, nx.t - n.t); });
+  const loose = !!(fit && fit.loose);
   const title = head.TITLE ? head.TITLE + (head.ARTIST ? ' – ' + head.ARTIST : '') : file.replace(/\.[^.]+$/, '');
   return finishSong({ id: 'us' + Date.now(), title, bpm: Math.round(bpm * 10) / 10, bpb: 4, start: 0, user: true, notes,
-    chords: autoChords(notes, 4), autoChords: true, backing: [], cuts: cuts.filter(c => c < notes.length) });
+    chords: autoChords(notes, 4, loose ? cuts.filter(c => c < notes.length).map(c => notes[c].t) : null), autoChords: true,
+    beatGuess: !!(fit && fit.P), loose, backing: [], cuts: cuts.filter(c => c < notes.length) });
+}
+// Muchos archivos UltraStar (sobre todo los sacados de SingStar) llevan un #BPM arbitrario: sus unidades miden bien el tiempo,
+// pero el pulso que se deduce de ellas no es el de la canción, y el metrónomo y los acordes irían a destiempo.
+// Aquí se busca en los comienzos de las notas el pulso que mejor las ordena (y sus corcheas); solo se usa si gana con claridad al del archivo.
+// Devuelve { P: unidades por pulso, ph: unidad en la que cae un primer tiempo de compás }; null si el pulso del archivo vale;
+// o { loose: true } si no hay ningún pulso claro (grabaciones que cambian de tempo): entonces el fondo no marca ritmo.
+function findBeat(raw, cuts, P0) {
+  const N = raw.length, t0 = raw[0].t, L = raw[N - 1].t - t0;
+  if (N < 24 || L < 32 * P0) return null;
+  const sc = (P, ph = null) => { let a = 0, b = 0, c = 0, d = 0;
+    for (const n of raw) { const x = 2 * Math.PI * (n.t - (ph ?? t0)) / P; a += Math.cos(x); b += Math.sin(x); c += Math.cos(2 * x); d += Math.sin(2 * x); }
+    return ph == null ? (Math.hypot(a, b) + 0.5 * Math.hypot(c, d)) / N : a + 0.5 * c; };
+  let best = 0, P = P0;
+  for (let q = P0 * 0.72; q < P0 * 1.4; q += 0.04 * q * q / L) { const v = sc(q); if (v > best) { best = v; P = q; } }
+  const nominal = sc(P0), need = Math.max(0.2, 3.3 / Math.sqrt(N));
+  if (Math.abs(P / P0 - 1) < 0.01 || best < need || best < 1.6 * nominal) return nominal < need ? { loose: true } : null;
+  let ph = t0, top = -1e9;
+  for (let k = 0; k < 96; k++) { const v = sc(P, t0 + k * P / 96); if (v > top) { top = v; ph = t0 + k * P / 96; } }
+  // primer tiempo del compás: las frases suelen empezar en él o en la anacrusa que lo precede
+  const starts = cuts.filter(i => i < N).map(i => raw[i]); let bar = 0; top = -1;
+  for (let k = 0; k < 4; k++) {
+    const pos = n => mod((n.t - ph) / P - k + 1.05, 4) - 1.05;
+    const v = starts.length >= 4 ? starts.filter(n => pos(n) <= 0.3).length : raw.reduce((a, n) => a + (Math.abs(pos(n)) < 0.25 ? n.d : 0), 0);
+    if (v > top) { top = v; bar = k; }
+  }
+  return { P, ph: ph + bar * P };
 }
 function finishSong(s) {
   s.phrases = s.cuts ? s.cuts.map((i0, k) => { const i1 = k + 1 < s.cuts.length ? s.cuts[k + 1] : s.notes.length;
@@ -579,7 +648,7 @@ const r3 = v => Math.round(v * 1000) / 1000;
 function saveUserSongs() {
   const data = SONGS.filter(s => s.user).map(s => ({ id: s.id, title: s.title, bpm: s.bpm, bpb: s.bpb, auto: !!s.autoChords,
     n: s.notes.flatMap(n => [r3(n.t), r3(n.d), n.midi]), b: s.backing.flatMap(n => [r3(n.t), r3(n.d), n.midi, n.vel, n.k]),
-    c: s.chords.flatMap(c => [c.t, c.d, c.root, c.q]), p: s.phrases.map(p => p.i0), w: s.words ? s.notes.map(n => n.w || '') : undefined }));
+    c: s.chords.flatMap(c => [c.t, c.d, c.root, c.q]), p: s.phrases.map(p => p.i0), w: s.words ? s.notes.map(n => n.w || '') : undefined, l: s.loose ? 1 : undefined }));
   try { localStorage.setItem('afina.songs', JSON.stringify(data)); return true; } catch { return false; }
 }
 (function loadUserSongs() {
@@ -591,7 +660,7 @@ function saveUserSongs() {
     for (let i = 0; u.c && i + 3 < u.c.length; i += 4) chords.push({ t: u.c[i], d: u.c[i + 1], root: u.c[i + 2], q: u.c[i + 3] });
     if (u.w) notes.forEach((n, i) => { if (u.w[i]) n.w = u.w[i]; });
     if (notes.length) SONGS.push(finishSong({ id: u.id, title: u.title, bpm: u.bpm, bpb: u.bpb, start: 0, user: true, notes, chords, backing,
-      autoChords: u.auto, cuts: u.p && u.p.length && u.p.every(i => i < notes.length) ? u.p : null }));
+      autoChords: u.auto, loose: !!u.l, cuts: u.p && u.p.length && u.p.every(i => i < notes.length) ? u.p : null }));
   }
 })();
 
@@ -861,7 +930,9 @@ function beginPhase(phase, tStart, cin) {
   const bt = b => run.t0 + (b - s.start) * spb;
   for (let k = 0; k < cin; k++) { const b = s.start - cin + k; clickAt(bt(b), mod(b, song.bpb) === 0); }
   if (opts.click) for (let b = Math.ceil(s.start); b < s.end; b++) clickAt(bt(b), mod(b, song.bpb) === 0, 0.5);
-  if (song.chords.length) for (let b = Math.ceil(s.start - cin); b < s.end; b++) {
+  if (song.loose) for (const c of song.chords) {          // sin pulso fiable: un acorde largo por ventana, sin marcar tiempos
+    const a = Math.max(c.t, s.start - cin), z = Math.min(c.t + c.d, s.end); if (z > a + 0.05) chordStab(c, bt(a), (z - a) * spb * 0.98, true);
+  } else if (song.chords.length) for (let b = Math.ceil(s.start - cin); b < s.end; b++) {
     const c = chordAt(b); chordStab(c, bt(b), spb * 0.95, b === c.t || mod(b, song.bpb) === 0);
   }
   if (song.backing) {          // pistas importadas: se encolan y se van lanzando poco a poco (pueden ser miles de notas)
@@ -1049,7 +1120,8 @@ function importFile(buffer, fileName) {
   let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { text = new TextDecoder('windows-1252').decode(b); }
   let s; try { s = parseUltraStar(text, fileName); } catch (e) { say('Non se puido importar: ' + e.message); return; }
   stop(); SONGS.push(s); const kept = saveUserSongs(); selectSong(s.id);
-  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}. Os acordes son automáticos e aproximados` + (kept ? '.' : '; non cabe na memoria do navegador e perderase ao pechar.'));
+  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}. Os acordes son automáticos e aproximados` + (kept ? '.' : '; non cabe na memoria do navegador e perderase ao pechar.') +
+    (s.beatGuess ? ' O tempo do ficheiro non cadraba coas notas: estimeino a partir delas.' : s.loose ? ' Non atopei un pulso claro nas notas: o fondo son acordes longos, sen marcar o ritmo.' : ''));
 }
 async function openImport(buffer, fileName) {
   try { imp = analyseMidi(buffer, fileName); } catch (e) { say('Non se puido ler o MIDI: ' + e.message); return; }
@@ -1368,6 +1440,7 @@ function draw(now) {
     for (const n of s.notes) {
       const txt = (n.w || '').trim(); if (!txt) continue;
       const x = Math.max(X(n.t) + 1, endX + 4);
+      if (!run && x > X(n.t) + 19) continue;             // en reposo, con la vista alejada: mejor saltarse una sílaba que descolocarlas todas
       g.fillStyle = run && pb >= n.t && pb < n.t + n.d ? '#fff' : COL.muted;
       g.fillText(txt, x, h - BOT / 2); endX = x + g.measureText(txt).width;
     }
