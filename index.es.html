@@ -155,7 +155,7 @@
     <div class="chips" id="phrases"></div>
     <span class="lbl">Frases</span>
     <span><button class="sq" id="lenDown" title="Acortar el tramo">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Alargar el tramo">+</button></span>
-    <button id="lenAll">Toda</button>
+    <button id="lenAll" title="Toda la canción. Si ya está toda marcada, vuelve al tramo de antes (o a una sola frase)">Toda</button>
   </div>
 
   <div class="stage">
@@ -710,6 +710,7 @@ const save = () => store.set(opts);
 if (!opts.defSong) { if (opts.song === 'warm') opts.song = 'twinkle'; opts.defSong = 1; }   // la canción inicial pasó a ser Twinkle (se aplica una vez)
 let song = SONGS.find(s => s.id === opts.song) || SONGS[0];
 let sel = { i: 0, len: 999 };                 // por defecto, la canción entera (buildSection lo ajusta al número de frases)
+let part = null;           // último tramo parcial, para volver a él al desmarcar «Toda»
 let sec = null;            // tramo actual
 let ctx = null, master = null, hp = null, analyser = null, buf = null, micStream = null, micSrc = null, micOn = false;
 let run = null;            // reproducción en curso
@@ -1519,7 +1520,7 @@ function renderSongs() {
 }
 function selectSong(id) {
   stop(); song = SONGS.find(s => s.id === id) || SONGS[0]; opts.song = song.id; save();
-  sel = { i: 0, len: song.phrases.length }; buildSection(); renderSongs(); renderHeader(); renderChips();
+  sel = { i: 0, len: song.phrases.length }; part = null; buildSection(); renderSongs(); renderHeader(); renderChips();
   if ($('prog').open) renderProgress();
 }
 function syncSettings() {
@@ -1566,10 +1567,16 @@ function init() {
   const shift = d => { stop(); opts.tr[song.id] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
   $('fit').onclick = startFit;
-  $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop(); sel.i = +c.dataset.i; buildSection(); renderChips(); };
+  $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop();
+    if (sel.len >= song.phrases.length) sel.len = 1;      // con la canción entera marcada, tocar una frase deja solo esa
+    sel.i = +c.dataset.i; buildSection(); renderChips(); };
   const setLen = n => { stop(); sel.len = clamp(n, 1, song.phrases.length); buildSection(); renderChips(); };
   $('lenDown').onclick = () => setLen(sel.len - 1); $('lenUp').onclick = () => setLen(sel.len + 1);
-  $('lenAll').onclick = () => { sel.i = 0; setLen(song.phrases.length); };
+  $('lenAll').onclick = () => {                 // conmuta: canción entera ↔ tramo de antes (o la primera frase)
+    const n = song.phrases.length;
+    if (sel.len < n) { part = { ...sel }; sel.i = 0; setLen(n); }
+    else { sel.i = part ? part.i : 0; setLen(part ? part.len : 1); }
+  };
   $('speeds').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tempo = +b.dataset.v; save(); syncSettings(); };
   $('loop').onclick = () => { opts.loop = !opts.loop; save(); syncSettings(); };
   $('trainer').onclick = () => {
