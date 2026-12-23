@@ -281,6 +281,7 @@
     <label class="opt">Metrónomo <input type="checkbox" id="click"></label>
     <h3>Voz y micro</h3>
     <div class="opt"><span>Tono <small id="rangeTxt"></small></span><span class="step"><button class="sq" id="tDown" aria-label="Bajar un semitono">−</button><output id="tVal">0</output><button class="sq" id="tUp" aria-label="Subir un semitono">+</button></span></div>
+    <div class="opt"><span>Octava de la melodía</span><span class="step"><button class="sq" id="oDown" aria-label="Bajar la melodía una octava">−</button><output id="oVal">0</output><button class="sq" id="oUp" aria-label="Subir la melodía una octava">+</button></span></div>
     <button class="opt" id="fit">Ajustar el tono a mi voz <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
     <button class="opt" id="micRow">Micrófono <span class="rng"><span id="micState">Sin activar</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span></button>
     <div class="opt"><span>Exigencia</span><div class="seg" id="tolSeg"><button data-v="75">Fácil</button><button data-v="50">Normal</button><button data-v="30">Estricta</button></div></div>
@@ -971,7 +972,7 @@ const NEW = (() => { try { return localStorage.getItem('afina') == null; } catch
 const store = { get() { try { return JSON.parse(localStorage.getItem('afina') || '{}'); } catch { return {}; } },
                 set(v) { try { localStorage.setItem('afina', JSON.stringify(v)); } catch {} } };
 const opts = Object.assign({ song: 'twinkle', tempo: 100, tol: 50, lat: null, dev: '', startNote: true, guide: false,
-  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, listenFirst: false, countIn: 'first', tr: {}, best: {} }, store.get());
+  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, listenFirst: false, countIn: 'first', tr: {}, oct: {}, best: {} }, store.get());
 const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
@@ -1001,6 +1002,8 @@ const undb = d => Math.pow(10, d / 20);
 
 const trKey = () => game ? 'game' : song.id;     // en el juego todas las pantallas comparten tono
 const tr = () => opts.tr[trKey()] || 0;
+const moct = () => opts.oct[trKey()] || 0;      // octavas que se mueve solo la melodía: el acompañamiento se queda donde está
+const mtr = () => tr() + 12 * moct();           // transposición total de la melodía
 const latSec = () => (opts.lat || 0) / 1000;
 
 function buildSection() {
@@ -1201,7 +1204,7 @@ async function start(mode) {
     song.title + (sel.len < n ? ` · ${sel.len > 1 ? `frases ${sel.i + 1}–${sel.i + sel.len}` : `frase ${sel.i + 1}`} de ${n}` : '');
 }
 function beginPhase(phase, tStart, cin) {
-  const s = run.sec, T = tr(), now = ctx.currentTime;
+  const s = run.sec, T = tr(), M = mtr(), now = ctx.currentTime;
   if (phase !== 'sing' || run.mode !== 'both' || !run.tempo) run.tempo = game ? 100 : opts.tempo;   // la velocidad se relee en cada vuelta (escuchar y cantar van a la misma)
   const spb = run.spb = 60 / (song.bpm * run.tempo / 100);
   run.nodes = run.nodes.filter(n => n._end > now);
@@ -1223,13 +1226,13 @@ function beginPhase(phase, tStart, cin) {
     for (const n of song.backing) { if (n.t >= s.end) break; if (n.t >= from) run.q.push({ t: bt(n.t), n, spb, T, end }); }
     run.q.sort((a, b) => a.t - b.t); pump(now);
   }
-  if (phase === 'listen') for (const n of s.notes) melodyNote(n.midi + T, bt(n.t), n.d * spb, 0.24);
+  if (phase === 'listen') for (const n of s.notes) melodyNote(n.midi + M, bt(n.t), n.d * spb, 0.24);
   else {
-    if (opts.startNote && cin >= 2) melodyNote(s.notes[0].midi + T, bt(s.start - cin), Math.min(2, cin - 1) * spb, 0.2);
-    for (const n of s.notes) melodyNote(n.midi + T, bt(n.t), n.d * spb, 0.24, run.guide);   // su volumen lo pone run.guide, en directo
-    take = { frames: [], tempo: run.tempo, t0: run.t0, spb, secStart: s.start, notes: s.notes, tr: T, key: s.key, tDone: run.tDone };
+    if (opts.startNote && cin >= 2) melodyNote(s.notes[0].midi + M, bt(s.start - cin), Math.min(2, cin - 1) * spb, 0.2);
+    for (const n of s.notes) melodyNote(n.midi + M, bt(n.t), n.d * spb, 0.24, run.guide);   // su volumen lo pone run.guide, en directo
+    take = { frames: [], tempo: run.tempo, t0: run.t0, spb, secStart: s.start, notes: s.notes, tr: M, key: s.key, tDone: run.tDone };
     recs.push(take);
-    if (FAKE) fakeSinger(s, bt, T);
+    if (FAKE) fakeSinger(s, bt, M);
   }
 }
 // Voz simulada: canta el tramo con errores conocidos, para comprobar el dibujo y la puntuación.
@@ -1614,7 +1617,7 @@ function renderResult() {
     if (last) { sel.len = Math.min(n, sel.len * 2); sel.i = 0; } else sel.i = Math.min(sel.i + sel.len, n - sel.len);
     stop(); buildSection(); renderChips(); start(first());
   };
-  if (oct) $('octBtn').onclick = () => { stop(); opts.tr[trKey()] = clamp(tr() + (r.oct > 0 ? -12 : 12), -24, 24); save(); buildSection(); renderHeader(); };
+  if (oct) $('octBtn').onclick = () => { stop(); opts.oct[trKey()] = clamp(moct() + (r.oct > 0 ? -1 : 1), -2, 2); save(); buildSection(); renderHeader(); };
   if (run) $('sub').textContent = (trainNote ? trainNote + ' ' : '') + `Última toma: ${r.ok} de ${r.total}.`;     // en bucle no se ve la hoja: queda el resumen arriba
   renderChips();
   if (game) gameResult(r);
@@ -1630,7 +1633,8 @@ function finishFit() {
   const v = fit.vals; fit = null;
   if (v.length < 25) { say('No te he oído bien. Comprueba el micro e inténtalo otra vez.'); return; }
   const m = median(v);
-  opts.tr[trKey()] = clamp(Math.round(m - (game ? 64 : song.mean)), -24, 24); save();
+  const d = clamp(Math.round(m - (game ? 64 : song.mean)), -30, 30), o = Math.round(d / 12) || 0;
+  opts.oct[trKey()] = o; opts.tr[trKey()] = d - 12 * o; save();      // así el acompañamiento importado apenas cambia de registro
   say(`Tu nota cómoda: ${noteName(m)}. He centrado la canción ahí.`);
   buildSection(); renderHeader();
 }
@@ -1648,7 +1652,7 @@ function draw(now) {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-  const T = tr(), GUT = 52, TOP = 24, s = run ? run.sec : sec;
+  const T = mtr(), GUT = 52, TOP = 24, s = run ? run.sec : sec;
   const cin = run ? run.cin : opts.countIn === 'never' ? 0 : s.cin;
   const b0 = s.start - Math.max(cin, 0.5), b1 = s.end + 1;
   const ppb = Math.max(run ? 34 : 16, (w - GUT) / (b1 - b0));   // en reposo se aleja para ver la toma entera
@@ -1788,7 +1792,7 @@ function updateStatus(now, pb, fresh) {
   if (fresh) {
     html = `<b>${noteName(cur.midi)}</b>`;
     if (run && run.phase === 'sing') {
-      const tg = targetAt(run.sec.notes, frameBeatLive(cur), tr());
+      const tg = targetAt(run.sec.notes, frameBeatLive(cur), mtr());
       if (tg != null) {
         const d = shown(cur.midi, tg, tg) - tg, tol = opts.tol / 100;
         html += Math.abs(d) <= tol ? ' <span class="ok">afinado</span>' :
@@ -1820,8 +1824,8 @@ async function keepAwake() {
 // ---------- Interfaz ----------
 function say(t) { $('msg').textContent = t; }
 function renderHeader() {
-  $('tVal').textContent = (tr() > 0 ? '+' : '') + tr();
-  $('rangeTxt').textContent = `· de ${noteName(song.lo + tr())} a ${noteName(song.hi + tr())}`;
+  $('tVal').textContent = (tr() > 0 ? '+' : '') + tr(); $('oVal').textContent = (moct() > 0 ? '+' : '') + moct();
+  $('rangeTxt').textContent = `· de ${noteName(song.lo + mtr())} a ${noteName(song.hi + mtr())}`;
 }
 function renderChips() {
   const n = song.phrases.length;
@@ -1941,6 +1945,8 @@ function init() {
   };
   const shift = d => { stop(); opts.tr[trKey()] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
+  const octave = d => { stop(); opts.oct[trKey()] = clamp(moct() + d, -2, 2); save(); buildSection(); renderHeader(); };
+  $('oDown').onclick = () => octave(-1); $('oUp').onclick = () => octave(1);
   $('fit').onclick = () => { sheet('more', false); startFit(); };
   $('phrases').onclick = e => {          // selección múltiple: las frases marcadas son siempre seguidas, porque se cantan de un tirón
     const c = e.target.closest('.chip'); if (!c) return; stop();
