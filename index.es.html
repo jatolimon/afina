@@ -31,18 +31,97 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 14px 14px 40px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  :root { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+  #app { height: 100vh; height: 100dvh; min-height: 480px; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 8px; height: 56px; flex: none; }
+  header .seg { flex: none; }
+  header .seg button { min-height: 40px; font-size: 14px; }
+  @media (max-width: 379px) { header { gap: 4px; } header .seg button { padding: 6px 9px; } header button.icon { width: 40px; } }
+  @media (max-width: 339px) { header h1 { display: none; } }
+  .grow { flex: 1; }
+  button.icon { width: 44px; height: 44px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    position: relative; background: none; border: 0; border-radius: 10px; }
+  .icon .dot { position: absolute; right: 6px; top: 7px; }
+  .icon .meter { position: absolute; left: 9px; right: 9px; bottom: 2px; width: auto; height: 3px; }
+  .tbar { display: flex; align-items: center; gap: 4px; flex: none; min-height: 48px; }
+  .ttl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 2px;
+    font-size: 20px; font-weight: 600; text-align: left; }
+  .ttl svg { flex: none; color: var(--muted); }
+  #songTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #gTitle { flex-direction: column; align-items: center; gap: 0; }
+  #gTitle small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  #gBar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; flex: none; padding: 2px 2px 0; }
+  #gBar i { height: 6px; border-radius: 3px; background: var(--line); }
+  #gBar i.done { background: var(--ok); } #gBar i.cur { background: var(--accent); }
+  #hintLine { flex: none; margin: 6px 2px 10px; color: var(--muted); font-size: 14px; }
+  body.game #hintLine { color: var(--text); font-size: 15px; text-align: center; margin-top: 12px; }
+  #hintLine small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .rollbox { flex: 1; min-height: 200px; position: relative; }
+  #roll { position: absolute; inset: 0; height: 100%; touch-action: pan-y; }
+  .strip { flex: none; margin-top: 10px; }
+  .strip .lbl { display: block; font-size: 12px; margin-bottom: 6px; }
+  .striprow { display: flex; gap: 6px; }
+  .strip .chips { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .strip .chip { flex: 1 0 40px; height: 44px; padding: 0 4px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; white-space: nowrap; }
+  #lenAll { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 600; }
+  /* estados: en marcha solo quedan las notas y Parar; con resultado, la hoja ocupa el sitio de los botones */
+  body:not([data-st=running]):not([data-st=fitting]) .status { display: none; }
+  body[data-st=running] header, body[data-st=running] .tbar, body[data-st=running] #gBar, body[data-st=running] #hintLine,
+  body[data-st=running] .strip, body[data-st=running] #listen, body[data-st=running] #result,
+  body[data-st=result] .controls, body[data-st=result] .strip, body[data-st=result] #hintLine, body[data-st=result] #gBar { display: none !important; }
+  /* hojas */
+  .overlay.sh { display: flex; align-items: flex-end; justify-content: center; padding: 0; overflow: hidden; }
+  .sheet { width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow: auto; background: var(--panel);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 0 16px 20px; }
+  .sh-h { position: sticky; top: 0; z-index: 1; background: var(--panel); display: flex; align-items: center; justify-content: space-between;
+    height: 56px; margin: 0 -16px; padding: 0 6px 0 16px; }
+  .sh-h h2 { margin: 0; font-size: 19px; }
+  .sheet h3, #adv > summary, #songList summary { margin: 14px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; width: 100%; }
+  button.opt { background: none; border: 0; border-radius: 0; padding: 0; text-align: left; }
+  button.opt svg { color: var(--muted); flex: none; }
+  .opt input[type=checkbox] { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+  .opt input[type=range] { width: 120px; }
+  .opt small, .optc small { color: var(--muted); font-size: 13px; }
+  .optc { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; }
+  .rng { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .rng > span { min-width: 40px; text-align: right; }
+  #micState.on { color: var(--ok); }
+  .step { display: flex; align-items: center; gap: 4px; }
+  .sheet button.sq { width: 44px; height: 44px; padding: 0; font-size: 20px; border-radius: 10px; }
+  .sheet .seg button { min-height: 44px; }
+  .sheet select { min-height: 44px; }
+  #adv, #songList details { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  #adv > summary, #songList summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; margin: 6px 0 0; }
+  #adv > summary::after, #songList summary::after { content: '▸'; font-size: 14px; }
+  #adv[open] > summary::after, #songList details[open] > summary::after { content: '▾'; }
+  #prog { background: var(--panel2); margin: 8px 0; }
+  .it { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; background: none; border: 0;
+    border-radius: 10px; padding: 4px 8px; text-align: left; }
+  .it.sel { background: var(--accent-dim); font-weight: 600; }
+  .it.sel::after { content: '✓'; }
+  .add { width: 100%; min-height: 52px; margin-top: 14px; background: none; border-style: dashed; border-color: #5a6275; border-radius: 12px; font-weight: 600; }
+  #delSong { width: 100%; min-height: 44px; margin-top: 4px; }
+  #gLevels .lbl { min-width: 120px; }
+  #gLevels .chip { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; }
+  @media (min-width: 700px) { .overlay.sh { align-items: center; } .sheet { border-bottom: 1px solid var(--line); border-radius: 18px; } }
+  @media (min-width: 1000px) {      /* en pantallas anchas las opciones quedan acopladas a la derecha */
+    #wrap { display: flex; max-width: 1340px; margin: 0 auto; }
+    #app { flex: 1; min-width: 0; margin: 0; }
+    #more, #more[hidden] { display: block !important; position: static; flex: none; width: 390px; height: 100vh; height: 100dvh; overflow: auto;
+      background: none; border-left: 1px solid var(--line); }
+    #more .sheet { max-width: none; max-height: none; overflow: visible; background: none; border: 0; border-radius: 0; }
+    #more .sh-h { background: var(--bg); }
+    #more [data-close], #moreBtn { display: none; }
+  }
   h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
-  h1 small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
   .mic { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #555c6e; }
   .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
   .meter { width: 70px; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
   .meter i { display: block; height: 100%; width: 0; background: var(--ok); }
-  button.mic { padding: 6px 10px; color: var(--muted); }
-  #micPanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
-  #micPanel h2 { margin: 0 0 4px; font-size: 16px; }
   .vu { position: relative; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line);
     background: linear-gradient(90deg, var(--panel2) 0 50%, rgba(61,220,151,.16) 50% 90%, rgba(255,107,107,.22) 90% 100%); }
   .vu i { position: absolute; top: 0; bottom: 0; }
@@ -70,11 +149,6 @@
   .chip.done::after { content: " ✓"; color: var(--ok); }
   /* modo juego */
   body.game .nogame, body:not(.game) .gameonly { display: none !important; }
-  #gamePanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin: 10px 0; }
-  #gamePanel .row { margin: 8px 0; }
-  #gamePanel .lbl { min-width: 120px; }
-  #gHint { margin: 8px 0 0; }
-  #gHint small { display: block; color: var(--muted); margin-top: 2px; }
   .chip.lock { opacity: .4; cursor: default; }
   .st { color: var(--warn); letter-spacing: 1px; }
   .st i { color: var(--line); font-style: normal; }
@@ -82,8 +156,6 @@
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: var(--panel2); padding: 6px 12px; font-size: 13px; }
   .seg button.sel { background: var(--accent-dim); }
-  #guideVol, #backVol, #masterVol { width: 130px; vertical-align: middle; }
-  #backV, #masterV { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; }
   .overlay { position: fixed; inset: 0; z-index: 10; background: rgba(5,7,11,.72); overflow: auto; padding: 18px 12px; }
   .dlg { max-width: 780px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .dlg h2 { margin: 0 0 4px; font-size: 18px; overflow-wrap: anywhere; }
@@ -104,27 +176,41 @@
   table.prog { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; font-variant-numeric: tabular-nums; }
   table.prog th, table.prog td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
   table.prog th { color: var(--muted); font-weight: 500; }
-  #guideV { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; }
   button.toggle.sel, #lenAll.sel { background: var(--accent-dim); border-color: var(--accent); }
-  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 40px; }
-  #phase { font-weight: 650; }
+  .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  body[data-st=running] .stage { margin-top: 10px; }
+  .status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); min-height: 64px; }
+  #phase { display: block; font-weight: 700; font-size: 22px; }
+  #sub { color: var(--muted); font-size: 13px; }
   #phase.sing { color: var(--ok); } #phase.listen { color: var(--accent); }
-  #live { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+  #live { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; font-size: 17px; white-space: nowrap; }
   #live b { color: var(--text); }
   #live .ok { color: var(--ok); } #live .warn { color: var(--warn); } #live .bad { color: var(--bad); }
-  canvas { display: block; width: 100%; height: min(48vh, 400px); min-height: 270px; touch-action: pan-y; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
-  #msg { color: var(--warn); font-size: 13px; min-height: 18px; }
-  #result { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 12px 0; }
-  #result h2 { margin: 0 0 8px; font-size: 16px; }
-  #result .big { font-size: 26px; font-weight: 700; margin-right: 8px; }
+  canvas { display: block; width: 100%; }
+  .controls { flex: none; display: flex; gap: 10px; margin: 12px 0 14px; }
+  #go { flex: 1; height: 56px; border-radius: 14px; font-size: 17px; font-weight: 700; }
+  #listen { flex: none; min-width: 124px; height: 56px; border-radius: 14px; font-size: 16px; }
+  #msg { flex: none; color: var(--warn); font-size: 13px; margin: 0 2px; }
+  #msg:not(:empty) { margin-bottom: 8px; }
+  #result { flex: none; position: relative; max-height: 62vh; max-height: 62dvh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 18px 18px 0 0; padding: 16px 16px 8px; margin: 12px -14px 0; }
+  #result h2 { margin: 0 40px 10px 0; font-size: 22px; }
+  #result .x { position: absolute; right: 4px; top: 6px; }
+  .pbar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .pbar i { display: block; height: 100%; background: var(--ok); }
+  .acts { display: flex; gap: 8px; }
+  .acts button { flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 6px; border-radius: 14px; font-size: 16px; white-space: nowrap; }
+  @media (max-width: 339px) { .acts button { font-size: 14px; padding: 0 4px; } }
+  details.per { background: none; border: 0; padding: 0; margin: 4px 0 0; }
+  details.per summary { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 400; font-size: 14px; color: var(--muted); }
+  details.per summary::after { content: ' ▸'; white-space: pre; } details.per[open] summary::after { content: ' ▾'; }
   .nres { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
   .nres span { padding: 4px 9px; border-radius: 6px; font-size: 13px; background: var(--panel2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   .nres .ok { border-color: var(--ok); color: var(--ok); }
   .nres .high, .nres .low { border-color: var(--warn); color: var(--warn); }
   .nres .miss { color: var(--muted); }
-  .tip { color: var(--muted); margin: 6px 0 12px; }
+  .tip { color: var(--muted); margin: 10px 0 12px; }
+  .tip button { margin: 4px 0 0 4px; padding: 6px 12px; }
   details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
   summary { cursor: pointer; font-weight: 600; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 24px; margin-top: 12px; }
@@ -133,20 +219,110 @@
   input[type=range] { width: 100%; accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
   a { color: var(--accent); }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 7px 12px; border-top: 1px solid var(--line); }
-  .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 </style>
 </head>
 <body>
-<main>
+<div id="wrap">
+<main id="app">
   <header>
-    <h1>Afina <small>entrenador de afinación</small></h1>
-    <button class="mic" id="micBtn" title="Probar y calibrar el micro"><span class="dot" id="micDot"></span><span id="micLabel">Probar micro</span>
-      <span class="meter"><i id="meterBar"></i></span></button>
+    <h1>Afina</h1>
+    <div class="seg" id="mode"><button data-m="game">Aprender</button><button data-m="song">Canciones</button></div>
+    <span class="grow"></span>
+    <button class="icon" id="micBtn" title="Micrófono: probar y calibrar" aria-label="Micrófono"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span class="dot" id="micDot"></span><span class="meter"><i id="meterBar"></i></span></button>
+    <button class="icon" id="moreBtn" title="Más opciones" aria-label="Más opciones"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
   </header>
 
-  <section id="micPanel" hidden>
-    <h2>Probar micro</h2>
+  <div class="tbar nogame"><button class="ttl" id="songBtn" title="Elegir canción"><span id="songTitle"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+  <div class="tbar gameonly">
+    <button class="icon" id="gPrev" aria-label="Pantalla anterior"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <button class="ttl" id="gTitle"><span id="gName"></span><small id="gPos"></small></button>
+    <button class="icon" id="gNext" aria-label="Pantalla siguiente"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div id="gBar" class="gameonly" aria-hidden="true"></div>
+  <p id="hintLine"></p>
+  <div id="msg"></div>
+
+  <div class="stage">
+    <div class="status"><div><span id="phase">Listo</span><small id="sub"></small></div><span id="live"></span></div>
+    <div class="rollbox"><canvas id="roll"></canvas></div>
+  </div>
+
+  <div class="strip nogame">
+    <span class="lbl">Qué parte cantar</span>
+    <div class="striprow"><div class="chips" id="phrases"></div><button id="lenAll" title="Toda la canción. Si ya está entera, vuelve a la parte de antes (o a una sola frase)">Entera</button></div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="go">▶ Empezar</button>
+    <button id="listen">Escuchar</button>
+  </div>
+  <section id="result" hidden></section>
+</main>
+
+<div class="overlay sh" id="more" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Más opciones</h2><button class="icon" data-close aria-label="Cerrar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="nogame">
+      <h3>Práctica</h3>
+      <div class="opt"><span>Velocidad</span><div class="seg" id="speeds"></div></div>
+      <label class="opt">Repetir sin parar <input type="checkbox" id="loop"></label>
+      <label class="opt" title="Repite empezando despacio y sube de velocidad cada vez que aciertas el 80 %">Empezar lento y acelerar <input type="checkbox" id="trainer"></label>
+      <label class="opt">Escuchar antes de cantar <input type="checkbox" id="hearFirst"></label>
+      <label class="opt">Cuenta atrás <select id="countIn">
+        <option value="always">Cada vez</option><option value="first">Solo al empezar</option><option value="never">Nunca</option></select></label>
+      <div class="opt"><span>Frases seguidas</span><span class="step"><button class="sq" id="lenDown" aria-label="Menos frases">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" aria-label="Más frases">+</button></span></div>
+    </div>
+    <h3>Sonido</h3>
+    <label class="opt" title="Volumen de la melodía mientras cantas. Se puede mover durante la toma.">Guía mientras canto <span class="rng"><input type="range" id="guideVol" min="0" max="100" step="5"><span id="guideV"></span></span></label>
+    <label class="opt" title="Volumen de los acordes y el acompañamiento.">Acompañamiento <span class="rng"><input type="range" id="backVol" min="0" max="100" step="5"><span id="backV"></span></span></label>
+    <label class="opt">Metrónomo <input type="checkbox" id="click"></label>
+    <h3>Voz y micro</h3>
+    <div class="opt"><span>Tono <small id="rangeTxt"></small></span><span class="step"><button class="sq" id="tDown" aria-label="Bajar un semitono">−</button><output id="tVal">0</output><button class="sq" id="tUp" aria-label="Subir un semitono">+</button></span></div>
+    <button class="opt" id="fit">Ajustar el tono a mi voz <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <button class="opt" id="micRow">Micrófono <span class="rng"><span id="micState">Sin activar</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    <div class="opt"><span>Exigencia</span><div class="seg" id="tolSeg"><button data-v="75">Fácil</button><button data-v="50">Normal</button><button data-v="30">Estricta</button></div></div>
+    <details id="adv">
+      <summary>Avanzado</summary>
+      <label class="opt">Volumen general <span class="rng"><input type="range" id="masterVol" min="0" max="100" step="5"><span id="masterV"></span></span></label>
+      <label class="opt">Dar la primera nota antes de cantar <input type="checkbox" id="startNote"></label>
+      <label class="opt">Aceptar cualquier octava <input type="checkbox" id="anyOct"></label>
+      <label class="opt">Instrumentos <select id="sound"><option value="real">Reales (piano, bajo, batería)</option><option value="synth">Sintetizador</option></select></label>
+      <p class="hint" id="bankTxt"></p>
+      <label class="optc">Retraso del sonido: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
+        <small>Si tu línea sale desplazada a la derecha de las notas, súbelo. Se aplica a la última toma al instante.</small></label>
+      <label class="opt">Ajustar el retraso automáticamente <input type="checkbox" id="autoLat"></label>
+      <details id="prog">
+        <summary>Progreso</summary>
+        <div id="progBody"></div>
+      </details>
+      <p class="hint"><a href="es/">Guía de uso</a> · <a href="./" lang="gl" hreflang="gl">Galego</a> · <b>Castellano</b> · <a href="index.en.html" lang="en" hreflang="en">English</a></p>
+    </details>
+  </div>
+</div>
+</div>
+
+<div class="overlay sh" id="songs" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Elegir canción</h2><button class="icon" data-close aria-label="Cerrar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div id="songList"></div>
+    <button id="impBtn" class="add">+ Añadir una canción tuya</button>
+    <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
+    <p class="hint" style="text-align:center;margin-top:8px">Archivos MIDI (.mid, .kar) o UltraStar (.txt). Se quedan en tu dispositivo.</p>
+    <button id="delSong" hidden>Eliminar esta canción</button>
+  </div>
+</div>
+
+<div class="overlay sh" id="levels" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Pantallas</h2><button class="icon" data-close aria-label="Cerrar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div id="gLevels"></div>
+  </div>
+</div>
+
+<div class="overlay sh" id="micPanel" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Micrófono</h2><button class="icon" data-close aria-label="Cerrar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <p class="hint" id="micLabel" style="margin-top:0">Aún sin activar. Se pedirá permiso al abrir este panel.</p>
     <div class="row">
       <label>Micrófono <select id="dev"><option value="">Por defecto</option></select></label>
       <span class="lbl" id="micInfo"></span>
@@ -163,91 +339,8 @@
       <label class="chk"><input type="checkbox" id="agc"> Ganancia automática del navegador (pruébala si el micro es muy flojo)</label>
     </div>
     <div class="row"><button id="calBtn">Calibrar automáticamente</button><span id="calTxt">Mide el silencio, cuánto fondo se cuela por el micro y tu voz, y ajusta ganancia y umbral.</span></div>
-  </section>
-
-  <div class="row">
-    <div class="seg" id="mode"><button data-m="song">Canciones</button><button data-m="game">Juego</button></div>
-    <label class="nogame">Canción <select id="song"></select></label>
-    <button id="impBtn" class="nogame" title="Importar una canción desde un archivo MIDI (.mid, .kar) o UltraStar (.txt)">Importar…</button>
-    <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
-    <button id="delSong" hidden>Eliminar</button>
-    <span class="lbl">Tono</span>
-    <span><button class="sq" id="tDown" title="Bajar un semitono">−</button><output id="tVal">0</output><button class="sq" id="tUp" title="Subir un semitono">+</button></span>
-    <span class="lbl" id="rangeTxt"></span>
-    <button id="fit">Ajustar a mi voz</button>
   </div>
-
-  <div class="row nogame">
-    <span class="lbl">Tramo</span>
-    <div class="chips" id="phrases"></div>
-    <span class="lbl">Frases</span>
-    <span><button class="sq" id="lenDown" title="Acortar el tramo">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Alargar el tramo">+</button></span>
-    <button id="lenAll" title="Toda la canción. Si ya está toda marcada, vuelve al tramo de antes (o a una sola frase)">Toda</button>
-  </div>
-  <div id="gamePanel" class="gameonly">
-    <div id="gLevels"></div>
-    <p id="gHint"></p>
-  </div>
-
-  <div class="stage">
-    <div class="status"><span id="phase">Listo</span><span id="live"></span></div>
-    <canvas id="roll"></canvas>
-    <div class="legend">
-      <span><i style="background:var(--accent)"></i>melodía</span>
-      <span><i style="background:var(--ok)"></i>tu voz, afinada</span>
-      <span><i style="background:var(--warn)"></i>cerca</span>
-      <span><i style="background:var(--bad)"></i>lejos</span>
-    </div>
-  </div>
-
-  <div class="controls">
-    <button class="primary" id="go">▶ Escuchar y cantar</button>
-    <button id="listen">Solo escuchar</button>
-    <button id="sing">Solo cantar</button>
-    <button id="stop" disabled>■ Parar</button>
-  </div>
-  <div class="row">
-    <span class="lbl nogame">Velocidad</span><div class="seg nogame" id="speeds"></div>
-    <button id="loop" class="toggle nogame" title="Repetir el tramo hasta que pulses Parar">∞ Bucle</button>
-    <button id="trainer" class="toggle nogame" title="Repite el tramo empezando despacio y sube de velocidad cada vez que aciertas el 80 %">Entrenador</button>
-    <label>Cuenta atrás <select id="countIn">
-      <option value="always">Cada vez</option><option value="first">Solo al empezar</option><option value="never">Nunca</option></select></label>
-    <label title="Volumen de la melodía mientras cantas. Se puede mover durante la toma.">Melodía al cantar
-      <input type="range" id="guideVol" min="0" max="100" step="5"> <span id="guideV"></span></label>
-    <label title="Volumen de todo lo que suena.">Volumen
-      <input type="range" id="masterVol" min="0" max="100" step="5"> <span id="masterV"></span></label>
-    <label title="Volumen de los acordes y el acompañamiento.">Fondo
-      <input type="range" id="backVol" min="0" max="100" step="5"> <span id="backV"></span></label>
-  </div>
-  <div id="msg"></div>
-
-  <section id="result" hidden></section>
-
-  <details id="prog">
-    <summary>Progreso</summary>
-    <div id="progBody"></div>
-  </details>
-
-  <details>
-    <summary>Ajustes</summary>
-    <div class="grid">
-      <label>Tolerancia de afinación: <span id="tolV"></span><input type="range" id="tol" min="20" max="100" step="5"></label>
-      <label>Compensación de latencia: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
-        <span>Si tu línea sale desplazada a la derecha de las notas, súbela. Se aplica a la última toma al instante.</span></label>
-      <label class="chk"><input type="checkbox" id="autoLat"> Ajustar la latencia automáticamente tras cada toma</label>
-      <label class="chk"><input type="checkbox" id="startNote"> Dar la primera nota antes de cantar</label>
-      <label class="chk"><input type="checkbox" id="click"> Metrónomo durante el tramo</label>
-      <label class="chk"><input type="checkbox" id="anyOct"> Aceptar cualquier octava</label>
-      <label>Sonido <select id="sound"><option value="real">Instrumentos reales (piano, bajo, batería)</option><option value="synth">Sintetizador</option></select>
-        <span id="bankTxt"></span></label>
-    </div>
-  </details>
-
-  <p class="hint">Usa auriculares: si los acordes suenan por el altavoz, el micro los capta y la detección falla.
-    Mejor con cable; con Bluetooth el sonido llega con retraso, que la app compensa sola tras cada toma.
-    Si no te detecta bien, pulsa «Probar micro» arriba a la derecha. Barra espaciadora: empezar / parar.</p>
-  <p class="hint"><a href="es/">Guía de uso</a> · <a href="./" lang="gl" hreflang="gl">Galego</a> · <b>Castellano</b> · <a href="index.en.html" lang="en" hreflang="en">English</a></p>
-</main>
+</div>
 
 <div class="overlay" id="imp" hidden>
   <div class="dlg">
@@ -476,7 +569,8 @@ const SONGS = SONG_DEFS.map(parseSong);
 // y patrones genéricos; la única melodía es Twinkle, de dominio público.
 const GT = {
    "songs": "Canciones",
-   "game": "Juego",
+   "game": "Aprender",
+   "all": "ver todas",
    "screen": "Pantalla",
    "of": "de",
    "stages": [
@@ -486,8 +580,8 @@ const GT = {
     "Primeras melodías"
    ],
    "hints": [
-    "Escucha la nota y después cántala tú. Volverá a sonar mientras cantas, para ayudarte: mantenla hasta que acabe el bloque azul. Mejor con auriculares.",
-    "Otra nota, un poco más aguda. Si te queda incómoda, pulsa «Ajustar a mi voz».",
+    "Escucha la nota y después cántala tú. Volverá a sonar mientras cantas: mantenla hasta que acabe el bloque azul.",
+    "Otra nota, un poco más aguda. Si te queda incómoda, abre ⋯ y pulsa «Ajustar el tono a mi voz».",
     "Una más aguda todavía. Puedes cantarla en la octava que te resulte cómoda.",
     "Dos notas seguidas, una al lado de la otra (una segunda). Ahora la melodía ya no suena mientras cantas: escúchala bien antes.",
     "Dos notas con un pequeño salto (una tercera).",
@@ -870,10 +964,11 @@ function detectPitch(buf, sr, gate = 0.006) {
 // ---------- Estado ----------
 const $ = id => document.getElementById(id);
 const FAKE = /[?&]fake/.test(location.search);   // voz simulada, para probar sin micro
+const NEW = (() => { try { return localStorage.getItem('afina') == null; } catch { return true; } })();   // primera visita: se entra por «Aprender»
 const store = { get() { try { return JSON.parse(localStorage.getItem('afina') || '{}'); } catch { return {}; } },
                 set(v) { try { localStorage.setItem('afina', JSON.stringify(v)); } catch {} } };
 const opts = Object.assign({ song: 'twinkle', tempo: 100, tol: 50, lat: null, dev: '', startNote: true, guide: false,
-  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, countIn: 'first', tr: {}, best: {} }, store.get());
+  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, hearFirst: true, countIn: 'first', tr: {}, best: {} }, store.get());
 const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
@@ -971,7 +1066,7 @@ async function mic() {
   const st = track && track.getSettings ? track.getSettings() : {}, rate = st.sampleRate || 0;
   $('micInfo').textContent = [rate ? (rate / 1000) + ' kHz' : '', st.channelCount ? (st.channelCount === 1 ? 'mono' : st.channelCount + ' canales') : ''].filter(Boolean).join(' · ');
   if ((rate && rate <= 16000) || /bluetooth|hands-?free|headset|bluez/i.test(track ? track.label : ''))
-    say('Parece un micro Bluetooth: suena peor y añade retraso. Si puedes, elige el micro del dispositivo en «Probar micro».');
+    say('Parece un micro Bluetooth: suena peor y añade retraso. Si puedes, elige el micro del dispositivo pulsando el icono del micro.');
   try {
     const list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
     $('dev').innerHTML = '<option value="">Por defecto</option>' + list.map(d => `<option value="${d.deviceId}">${(d.label || 'Micrófono').replace(/</g, '&lt;')}</option>`).join('');
@@ -979,7 +1074,7 @@ async function mic() {
   } catch {}
   return true;
 }
-function setMicUI(label) { $('micDot').classList.add('on'); $('micLabel').textContent = label.length > 34 ? label.slice(0, 33) + '…' : label; }
+function setMicUI(label) { $('micDot').classList.add('on'); $('micLabel').textContent = label; $('micState').textContent = 'Activo'; $('micState').className = 'on'; }
 
 function voice(dest, freq, t, dur, type, gain, attack) {
   const o = ctx.createOscillator(), g = ctx.createGain();
@@ -1086,8 +1181,10 @@ function clickAt(t, accent, gain = 1) {
 const chordAt = b => { b = Math.max(b, 0); return song.chords.find(c => b >= c.t && b < c.t + c.d) || song.chords[song.chords.length - 1]; };
 
 // ---------- Secuencia escuchar / cantar ----------
+const first = () => game || opts.hearFirst !== false ? 'both' : 'sing';      // lo que hace el botón principal
 async function start(mode) {
-  say('');
+  say(opts.hpSeen ? '' : 'Mejor con auriculares: si la música suena por el altavoz, el micro la capta y la detección falla.');      // el aviso de los auriculares, solo la primera vez
+  if (!opts.hpSeen) { opts.hpSeen = 1; save(); }
   if (mode !== 'listen') { if (!(await mic())) return; } else await audio();
   stop();
   const out = ctx.createGain(); out.connect(master);
@@ -1095,7 +1192,10 @@ async function start(mode) {
   const back = ctx.createGain(); back.gain.value = opts.backVol / 100; back.connect(out);
   run = { mode, sec, nodes: [], out, guide, back, q: [], qi: 0, phase: '', fails: 0 };
   beginPhase(mode === 'sing' ? 'sing' : 'listen', ctx.currentTime + 0.15, opts.countIn === 'never' ? 0 : sec.cin);
-  $('stop').disabled = false; $('result').hidden = true;
+  $('result').hidden = true;
+  const n = song.phrases.length;
+  $('sub').textContent = game ? `${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}` :
+    song.title + (sel.len < n ? ` · ${sel.len > 1 ? `frases ${sel.i + 1}–${sel.i + sel.len}` : `frase ${sel.i + 1}`} de ${n}` : '');
 }
 function beginPhase(phase, tStart, cin) {
   const s = run.sec, T = tr(), now = ctx.currentTime;
@@ -1147,7 +1247,6 @@ function stop() {
   const r = run; run = null;
   try { r.out.gain.setTargetAtTime(0, ctx.currentTime, 0.02); } catch {}
   setTimeout(() => { for (const n of r.nodes) { try { n.stop(); } catch {} } r.out.disconnect(); }, 150);
-  $('stop').disabled = true;
 }
 function pump(now) {
   while (run.qi < run.q.length && run.q[run.qi].t < now + 1.5) backNote(run.q[run.qi++], run.back);
@@ -1371,10 +1470,10 @@ function trainerStep(r) {
   const i = SPEEDS.indexOf(opts.tempo);
   if (r.pct >= 80) {
     run.fails = 0;
-    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Entrenador: superado, subo a ${opts.tempo / 100}×.`; }
-    else { trainNote = 'Entrenador: ¡tramo superado a velocidad real!'; stop(); }
+    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Superado: subo a ${opts.tempo / 100}×.`; }
+    else { trainNote = '¡Superado a velocidad real!'; stop(); }
   } else if (r.pct >= 50) run.fails = 0;
-  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Entrenador: bajo a ${opts.tempo / 100}× para asentarlo.`; }
+  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Bajo a ${opts.tempo / 100}× para asentarlo.`; }
   save(); syncSettings();
 }
 
@@ -1389,7 +1488,7 @@ function logTake(r, tk) {
 }
 function renderProgress() {
   const h = journal.get(), day = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), today = day(Date.now());
-  if (!h.length) { $('progBody').innerHTML = '<p class="hint">Aún no hay tomas guardadas. Cada vez que cantes un tramo se apunta aquí.</p>'; return; }
+  if (!h.length) { $('progBody').innerHTML = '<p class="hint">Aún no hay tomas guardadas. Cada vez que cantes se apunta aquí.</p>'; return; }
   const avg = a => Math.round(a.reduce((x, e) => x + e[4], 0) / a.length), mine = h.filter(e => e[1] === song.id);
   const tod = h.filter(e => day(e[0]) === today), ndays = new Set(h.map(e => day(e[0]))).size;
   let bars = '';
@@ -1480,14 +1579,12 @@ function renderResult() {
   const r = result;
   if (r.pct > (opts.best[r.key] || 0)) { opts.best[r.key] = r.pct; save(); }
   let tip;
-  if (r.sung < r.total / 2) tip = 'Apenas he detectado tu voz. Mira la barra de nivel del micro y canta con una vocal abierta («aaa» o «la»).';
-  else if (r.pct >= 80) tip = '¡Bien! Pasa al siguiente tramo o añade más frases.';
+  if (r.sung < r.total / 2) tip = 'Apenas he detectado tu voz. Pulsa el icono del micro para comprobar que te oye y canta con una vocal abierta («aaa» o «la»).';
+  else if (r.pct >= 80) tip = '¡Bien!' + (sel.len >= song.phrases.length ? '' : ' Pasa a la parte siguiente.');
   else if (r.bias > 0.25) tip = 'Tiendes a ir alto: relaja y apunta un poco más abajo.';
   else if (r.bias < -0.25) tip = 'Tiendes a quedarte bajo: apunta un poco más arriba.';
-  else tip = 'Fíjate en las notas marcadas con ↑ (vas alto) o ↓ (vas bajo), escucha el tramo otra vez y repite.';
-  if (latNote) tip += ' ' + latNote;
+  else tip = 'Fíjate en las notas marcadas con ↑ (vas alto) o ↓ (vas bajo), escucha la melodía otra vez y repite.';
   if (trainNote) tip = trainNote + ' ' + tip;
-  if (r.oct && opts.anyOct && r.sung && !game) tip += ` Estás cantando ${Math.abs(r.oct)} octava${Math.abs(r.oct) > 1 ? 's' : ''} por ${r.oct > 0 ? 'debajo' : 'encima'} de la melodía; no pasa nada, pero puedes cambiar el tono ${r.oct > 0 ? '−' : '+'}12 para verla en tu octava real.`;
   const chips = r.per.map(p => {
     const nm = ES[mod(p.target, 12)];
     if (p.state === 'miss') return `<span class="miss">${nm} —</span>`;
@@ -1495,19 +1592,27 @@ function renderResult() {
     const far = Math.abs(p.med) >= 11 ? (p.med > 0 ? 'octava arriba' : 'octava abajo') : cents(p.med);
     return `<span class="${p.state}">${nm} ${p.state === 'high' ? '↑' : '↓'} ${far}</span>`;
   }).join('');
-  const last = sel.i + sel.len >= song.phrases.length;
-  el.innerHTML = `<h2>Resultado</h2>
-    <div><span class="big">${r.ok}/${r.total}</span> notas afinadas${r.meanAbs != null ? ` · desviación media ${r.meanAbs} cents` : ''}</div>
-    <div class="nres">${chips}</div><p class="tip">${tip}</p>
-    <div class="row"><button id="again">↻ Repetir</button><button id="hear">Escuchar otra vez</button>
-    <button id="next" ${last && sel.len >= song.phrases.length ? 'disabled' : ''}>${last ? 'Alargar tramo' : 'Siguiente tramo →'}</button></div>`;
+  const n = song.phrases.length, last = sel.i + sel.len >= n, nextTxt = sel.len >= n ? '' : last ? 'Más frases' : 'Siguiente →';
+  const oct = r.oct && opts.anyOct && r.sung && !game ? Math.abs(r.oct) : 0;
+  el.innerHTML = `<button class="icon x" id="resX" aria-label="Cerrar">✕</button>
+    <h2>${r.ok} de ${r.total} notas afinadas</h2>
+    <div class="pbar"><i style="width:${r.pct}%"></i></div>
+    <p class="tip">${tip}</p>
+    ${oct ? `<p class="tip">Cantas ${oct > 1 ? oct : 'una'} octava${oct > 1 ? 's' : ''} ${r.oct > 0 ? 'por debajo' : 'por encima'}. <button id="octBtn">Ver en mi octava</button></p>` : ''}
+    <div class="acts"><button id="again">↻ Repetir</button><button id="hear">Escuchar</button>${nextTxt ? `<button id="next">${nextTxt}</button>` : ''}</div>
+    <details class="per"><summary>Ver nota a nota</summary><div class="nres">${chips}</div>
+    ${r.meanAbs != null ? `<p class="hint" style="margin:0 0 8px">Desviación media: ${r.meanAbs} cents (centésimas de semitono).</p>` : ''}</details>`;
   el.hidden = false;
+  $(r.pct >= 80 && nextTxt ? 'next' : 'again').classList.add('primary');
+  $('resX').onclick = () => { el.hidden = true; };
   $('again').onclick = () => start('sing');
   $('hear').onclick = () => start('listen');
-  $('next').onclick = () => {
-    if (last) { sel.len = Math.min(song.phrases.length, sel.len * 2); sel.i = 0; } else sel.i = Math.min(sel.i + sel.len, song.phrases.length - sel.len);
-    stop(); buildSection(); renderChips();
+  if (nextTxt) $('next').onclick = () => {
+    if (last) { sel.len = Math.min(n, sel.len * 2); sel.i = 0; } else sel.i = Math.min(sel.i + sel.len, n - sel.len);
+    stop(); buildSection(); renderChips(); start(first());
   };
+  if (oct) $('octBtn').onclick = () => { stop(); opts.tr[trKey()] = clamp(tr() + (r.oct > 0 ? -12 : 12), -24, 24); save(); buildSection(); renderHeader(); };
+  if (run) $('sub').textContent = `Última toma: ${r.ok} de ${r.total}.` + (trainNote ? ' ' + trainNote : '');     // en bucle no se ve la hoja: queda el resumen arriba
   renderChips();
   if (game) gameResult(r);
 }
@@ -1515,7 +1620,7 @@ function renderResult() {
 // ---------- Ajustar a la voz ----------
 async function startFit() {
   if (!(await mic())) return;
-  stop(); fit = { until: ctx.currentTime + 3.2, vals: [] };
+  stop(); fit = { until: ctx.currentTime + 3.2, vals: [] }; $('sub').textContent = '';
   $('phase').textContent = 'Canta un «aaa» cómodo y mantenlo 3 segundos…'; $('phase').className = 'sing';
 }
 function finishFit() {
@@ -1659,7 +1764,12 @@ function updateStatus(now, pb, fresh) {
     const left = Math.ceil(run.sec.start - pb);
     if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Prepárate para cantar… ' : 'Escucha… ') + clamp(left, 1, 9); ph.className = run.phase; }
     else { ph.textContent = run.phase === 'sing' ? '● Canta' : '♪ Escucha'; ph.className = run.phase; }
-  } else if (!fit) { ph.textContent = result ? 'Toma terminada' : 'Listo'; ph.className = ''; }
+  } else if (!fit) { ph.textContent = result ? 'Hecho' : 'Listo'; ph.className = ''; }
+  const st = run ? 'running' : fit ? 'fitting' : !$('result').hidden ? 'result' : 'idle';
+  if (document.body.dataset.st !== st) {
+    document.body.dataset.st = st;
+    $('go').textContent = run ? '■ Parar' : '▶ Empezar'; $('go').classList.toggle('primary', !run);
+  }
   let html = '';
   if (fresh) {
     html = `<b>${noteName(cur.midi)}</b>`;
@@ -1668,7 +1778,7 @@ function updateStatus(now, pb, fresh) {
       if (tg != null) {
         const d = shown(cur.midi, tg, tg) - tg, tol = opts.tol / 100;
         html += Math.abs(d) <= tol ? ' <span class="ok">afinado</span>' :
-          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ alto' : '↓ bajo'} ${cents(d)}</span>`;
+          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ alto' : '↓ bajo'}</span>`;
       }
     }
   } else if (micOn) html = '—';
@@ -1679,7 +1789,7 @@ function updateStatus(now, pb, fresh) {
 function say(t) { $('msg').textContent = t; }
 function renderHeader() {
   $('tVal').textContent = (tr() > 0 ? '+' : '') + tr();
-  $('rangeTxt').textContent = `Rango: ${noteName(song.lo + tr())} – ${noteName(song.hi + tr())}`;
+  $('rangeTxt').textContent = `· de ${noteName(song.lo + tr())} a ${noteName(song.hi + tr())}`;
 }
 function renderChips() {
   const n = song.phrases.length;
@@ -1688,13 +1798,16 @@ function renderChips() {
   $('lenVal').textContent = sel.len;
   $('lenDown').disabled = sel.len <= 1; $('lenUp').disabled = sel.len >= n;
   $('lenAll').classList.toggle('sel', sel.len === n);
+  const c = $('phrases').querySelector('.sel'), box = $('phrases');      // con muchas frases la tira se desplaza: la elegida, a la vista
+  if (c && sel.len < n) box.scrollLeft = clamp(box.scrollLeft, c.offsetLeft - box.offsetLeft + c.offsetWidth - box.clientWidth, c.offsetLeft - box.offsetLeft);
 }
 function renderSongs() {
-  const opt = s => `<option value="${s.id}">${esc(s.title)}</option>`, groups = new Map();
+  const groups = new Map();
   for (const s of SONGS) { const g = s.user ? 'Importadas' : s.group || 'Para empezar'; (groups.get(g) || groups.set(g, []).get(g)).push(s); }
-  $('song').innerHTML = [...groups].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(opt).join('')}</optgroup>`).join('');
-  $('song').value = song.id;
-  $('delSong').hidden = !song.user; $('delSong').classList.remove('arm'); $('delSong').textContent = 'Eliminar';
+  $('songList').innerHTML = [...groups].map(([g, list], k) => `<details ${k === 0 || list.includes(song) ? 'open' : ''}><summary>${esc(g)} · ${list.length}</summary>` +
+    list.map(s => `<button class="it ${s === song ? 'sel' : ''}" data-id="${esc(s.id)}">${esc(s.title)}</button>`).join('') + '</details>').join('');
+  if (!game) $('songTitle').textContent = song.title;
+  $('delSong').hidden = !song.user; $('delSong').classList.remove('arm'); $('delSong').textContent = 'Eliminar esta canción';
 }
 function selectSong(id) {
   stop(); song = SONGS.find(s => s.id === id) || SONGS[0]; opts.song = song.id; save();
@@ -1703,43 +1816,51 @@ function selectSong(id) {
 }
 // ---------- Modo juego ----------
 function renderGame() {
-  const st = opts.game.stars, open = i => i === 0 || !!st[LEVELS[i - 1].id];
+  const st = opts.game.stars, open = i => i === 0 || !!st[LEVELS[i - 1].id], i = game.i;
   $('gLevels').innerHTML = GT.stages.map((name, s) => `<div class="row"><span class="lbl">${name}</span><div class="chips">` +
     LEVELS.map((l, i) => l.st !== s ? '' : `<span class="chip ${i === game.i ? 'sel' : ''} ${open(i) ? '' : 'lock'}" data-i="${i}"${open(i) ? '' : ` title="${GT.locked}"`}>${i + 1}` +
       (st[l.id] ? ` <span class="st">${'★'.repeat(st[l.id])}</span>` : '') + '</span>').join('') + '</div></div>').join('');
-  $('gHint').innerHTML = `<b>${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}.</b> ${esc(GT.hints[game.i])} <small>${song.notes.length <= 3 ? GT.needAll : GT.need80}</small>`;
+  $('gName').textContent = GT.stages[song.st];
+  $('gPos').textContent = `${GT.screen} ${i + 1} ${GT.of} ${LEVELS.length} · ${GT.all}`;
+  $('gPrev').disabled = i === 0;
+  $('gNext').disabled = i >= LEVELS.length - 1 || !open(i + 1); $('gNext').title = $('gNext').disabled && i < LEVELS.length - 1 ? GT.locked : '';
+  $('gBar').innerHTML = LEVELS.map((l, k) => `<i class="${k === i ? 'cur' : st[l.id] ? 'done' : ''}"></i>`).join('');
+  $('hintLine').innerHTML = `${esc(GT.hints[i])} <small>${song.notes.length <= 3 ? GT.needAll : GT.need80}</small>`;
 }
 function selectLevel(i) {
   stop(); game = { i }; opts.game.i = i; save();
   song = LEVELS[i]; sel = { i: 0, len: 1 }; part = null; buildSection(); renderHeader(); renderGame();
 }
+const songHint = () => { if (!game) $('hintLine').textContent = opts.hearFirst !== false ? 'Escucha la melodía y luego cántala encima.' : 'Canta la melodía. Pulsa «Escuchar» si quieres oírla antes.'; };
 function setMode(m) {
   opts.mode = m; save(); document.body.classList.toggle('game', m === 'game');
   for (const b of $('mode').children) b.classList.toggle('sel', b.dataset.m === m);
   if (m === 'game') selectLevel(clamp(opts.game.i || 0, 0, LEVELS.length - 1));
-  else { game = null; selectSong(opts.song); }
+  else { game = null; selectSong(opts.song); songHint(); }
 }
 // Tras cada toma: con 3 notas o menos hay que afinarlas todas; con más, el 80 %. Las estrellas dependen de la desviación media.
 function gameResult(r) {
   const el = $('result'), i = game.i, lastLv = i === LEVELS.length - 1;
   const pass = r.sung > 0 && r.pct >= (song.notes.length <= 3 ? 100 : 80), stars = !pass ? 0 : r.meanAbs <= 12 ? 3 : r.meanAbs <= 25 ? 2 : 1;
   if (stars > (opts.game.stars[song.id] || 0)) { opts.game.stars[song.id] = stars; save(); }
+  const count = el.querySelector('h2').textContent, tip = el.querySelector('.tip');
   el.querySelector('h2').innerHTML = pass ? `${GT.pass} <span class="st">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>` : GT.fail;
-  const tip = el.querySelector('.tip');
   if (pass) tip.textContent = lastLv ? GT.allDone : GT.passTip; else if (r.pct >= 80) tip.textContent = GT.almost;
+  tip.textContent = count + '. ' + tip.textContent;
   const again = $('again').textContent, hear = $('hear').textContent;
-  el.querySelector('.row').innerHTML = `<button id="again">${again}</button><button id="hear">${hear}</button>` +
-    (pass ? `<button id="next" class="primary">${lastLv ? GT.toSongs : GT.next}</button>` : '');
-  $('again').onclick = () => start('both'); $('hear').onclick = () => start('listen');
-  if (pass) $('next').onclick = () => { if (lastLv) setMode('song'); else { selectLevel(i + 1); $('gamePanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); start('both'); } };
+  el.querySelector('.acts').innerHTML = pass ? `<button id="next" class="primary">${lastLv ? GT.toSongs : GT.next}</button><button id="again">${again}</button>` :
+    `<button id="again" class="primary">${again}</button><button id="hear">${hear}</button>`;
+  $('again').onclick = () => start('both');
+  if (pass) $('next').onclick = () => { if (lastLv) setMode('song'); else { selectLevel(i + 1); start('both'); } };
+  else $('hear').onclick = () => start('listen');
   renderGame();
-  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });      // en el móvil el resultado queda fuera de la vista
 }
 function syncSettings() {
   $('speeds').innerHTML = SPEEDS.map(v => `<button class="${v === opts.tempo ? 'sel' : ''}" data-v="${v}">${v / 100}×</button>`).join('');
-  $('loop').classList.toggle('sel', !!opts.loop); $('countIn').value = opts.countIn;
-  $('trainer').classList.toggle('sel', !!opts.trainer); $('sound').value = opts.sound;
-  $('tol').value = opts.tol; $('tolV').textContent = '±' + opts.tol + ' cents';
+  $('countIn').value = opts.countIn; $('sound').value = opts.sound;
+  $('loop').checked = !!opts.loop; $('trainer').checked = !!opts.trainer; $('hearFirst').checked = opts.hearFirst !== false;
+  const tv = [75, 50, 30].reduce((a, b) => Math.abs(b - opts.tol) < Math.abs(a - opts.tol) ? b : a);       // el escalón más cercano a la tolerancia guardada
+  for (const b of $('tolSeg').children) b.classList.toggle('sel', +b.dataset.v === tv);
   $('lat').value = opts.lat || 0; $('latV').textContent = (opts.lat || 0) + ' ms';
   for (const k of ['startNote', 'click', 'anyOct', 'agc', 'autoLat']) $(k).checked = !!opts[k];
   $('guideVol').value = opts.guideVol; $('guideV').textContent = opts.guideVol ? opts.guideVol + ' %' : 'off';
@@ -1751,11 +1872,21 @@ function syncSettings() {
 }
 function init() {
   renderSongs();
-  $('song').onchange = e => selectSong(e.target.value);
+  const sheet = (id, on) => { $(id).hidden = !on; };
+  $('songBtn').onclick = () => { renderSongs(); sheet('songs', true); };
+  $('songList').onclick = e => { const b = e.target.closest('.it'); if (b) { selectSong(b.dataset.id); sheet('songs', false); } };
+  $('moreBtn').onclick = () => sheet('more', true);
+  $('micRow').onclick = () => { sheet('more', false); toggleMicPanel(); };
+  $('gTitle').onclick = () => sheet('levels', true);
+  $('gPrev').onclick = () => selectLevel(game.i - 1); $('gNext').onclick = () => selectLevel(game.i + 1);
+  document.addEventListener('click', e => {          // las hojas se cierran con su ✕ o tocando fuera
+    const o = e.target.closest('.overlay.sh'); if (o && (e.target === o || e.target.closest('[data-close]'))) o.hidden = true;
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') for (const o of document.querySelectorAll('.overlay.sh')) o.hidden = true; });
   $('mode').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== opts.mode) setMode(b.dataset.m); };
-  $('gLevels').onclick = e => { const c = e.target.closest('.chip'); if (c && !c.classList.contains('lock')) selectLevel(+c.dataset.i); };
+  $('gLevels').onclick = e => { const c = e.target.closest('.chip'); if (c && !c.classList.contains('lock')) { selectLevel(+c.dataset.i); sheet('levels', false); } };
   $('impBtn').onclick = () => $('impFile').click();
-  $('impFile').onchange = async e => { const f = e.target.files[0]; if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
+  $('impFile').onchange = async e => { const f = e.target.files[0]; sheet('songs', false); if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
   $('delSong').onclick = () => {          // dos pulsaciones: la primera solo avisa
     const b = $('delSong');
     if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '¿Eliminar? Pulsa otra vez'; return; }
@@ -1780,7 +1911,7 @@ function init() {
   };
   const shift = d => { stop(); opts.tr[trKey()] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
-  $('fit').onclick = startFit;
+  $('fit').onclick = () => { sheet('more', false); startFit(); };
   $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop();
     if (sel.len >= song.phrases.length) sel.len = 1;      // con la canción entera marcada, tocar una frase deja solo esa
     sel.i = +c.dataset.i; buildSection(); renderChips(); };
@@ -1792,17 +1923,17 @@ function init() {
     else { sel.i = part ? part.i : 0; setLen(part ? part.len : 1); }
   };
   $('speeds').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tempo = +b.dataset.v; save(); syncSettings(); };
-  $('loop').onclick = () => { opts.loop = !opts.loop; save(); syncSettings(); };
-  $('trainer').onclick = () => {
-    opts.trainer = !opts.trainer; if (opts.trainer && opts.tempo === 100) opts.tempo = 50;     // el entrenador empieza despacio
+  $('loop').onchange = e => { opts.loop = e.target.checked; save(); };
+  $('hearFirst').onchange = e => { opts.hearFirst = e.target.checked; save(); songHint(); };
+  $('trainer').onchange = e => {
+    opts.trainer = e.target.checked; if (opts.trainer && opts.tempo === 100) opts.tempo = 50;     // el entrenador empieza despacio
     save(); syncSettings();
   };
   $('prog').ontoggle = () => { if ($('prog').open) renderProgress(); };
   $('sound').onchange = e => { opts.sound = e.target.value; save(); if (ctx && opts.sound === 'real') loadBank(); showBank(); };
   $('countIn').onchange = e => { opts.countIn = e.target.value; save(); };
-  $('go').onclick = () => start('both'); $('listen').onclick = () => start('listen'); $('sing').onclick = () => start('sing');
-  $('stop').onclick = stop;
-  $('tol').oninput = e => { opts.tol = +e.target.value; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
+  $('go').onclick = () => run ? stop() : start(first()); $('listen').onclick = () => start('listen');
+  $('tolSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tol = +b.dataset.v; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
   $('lat').oninput = e => { opts.lat = +e.target.value; opts.latHist = []; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
   $('guideVol').oninput = e => {
     opts.guideVol = +e.target.value; save(); syncSettings();
@@ -1816,14 +1947,14 @@ function init() {
   $('gate').oninput = e => { opts.gate = undb(+e.target.value); save(); syncSettings(); };
   addEventListener('keydown', e => {
     if (e.code !== 'Space' || /INPUT|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)) return;
-    e.preventDefault(); run ? stop() : start('both');
+    e.preventDefault(); run ? stop() : start(first());
   });
   let drag = null;
   cv.onpointerdown = e => { if (!run && view && view.maxScroll > 0) { drag = { x: e.clientX, s: clamp(idleScroll, 0, view.maxScroll) }; cv.setPointerCapture(e.pointerId); } };
   cv.onpointermove = e => { if (drag) idleScroll = clamp(drag.s - (e.clientX - drag.x), 0, view.maxScroll); };
   cv.onpointerup = cv.onpointercancel = () => { drag = null; };
   buildSection(); renderHeader(); renderChips(); syncSettings(); showBank();
-  setMode(opts.mode === 'game' ? 'game' : 'song');
+  setMode(opts.mode === 'game' || (!opts.mode && NEW) ? 'game' : 'song');
   if (FAKE) say('Modo de prueba: voz simulada (una octava abajo y con errores a propósito).');
   setInterval(() => { if (run) advance(ctx.currentTime); }, 250);   // por si la pestaña queda en segundo plano
   (function tick() {
