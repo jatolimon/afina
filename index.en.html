@@ -292,7 +292,7 @@
       <label class="opt">Accept any octave <input type="checkbox" id="anyOct"></label>
       <label class="opt">Instruments <select id="sound"><option value="real">Real (piano, bass, drums)</option><option value="synth">Synthesizer</option></select></label>
       <p class="hint" id="bankTxt"></p>
-      <label class="optc">Sound delay: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
+      <label class="optc">Sound delay: <span id="latV"></span><input type="range" id="lat" min="0" max="1000" step="5">
         <small>If your line appears shifted to the right of the notes, raise it. It is applied to the last take instantly.</small></label>
       <label class="opt">Adjust the delay automatically <input type="checkbox" id="autoLat"></label>
       <details id="prog">
@@ -1026,7 +1026,7 @@ async function audio() {
     limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -9; limiter.knee.value = 6; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.12;
     master.connect(limiter); limiter.connect(ctx.destination);
-    if (opts.lat == null) { opts.lat = FAKE ? 0 : clamp(Math.round(((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000 + 30), 0, 600); syncSettings(); }
+    if (opts.lat == null) { opts.lat = FAKE ? 0 : clamp(Math.round(((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 1000 + 30), 0, 1000); syncSettings(); }
   }
   if (ctx.state !== 'running') await ctx.resume();
   if (opts.sound === 'real') loadBank();                 // en segundo plano; mientras llegan, suena el sintetizador
@@ -1519,12 +1519,12 @@ function renderProgress() {
 }
 
 // ---------- Latencia automática ----------
-// Busca qué retraso (0–600 ms) hace que más trozos de la voz caigan sobre su nota. Solo responde si el resultado es fiable.
+// Busca qué retraso (0–1000 ms: unos auriculares Bluetooth pueden pasar de medio segundo) hace que más trozos de la voz caigan sobre su nota. Solo responde si el resultado es fiable.
 function estimateLag(tk) {
   const v = tk.frames.filter(f => f.midi != null);
   if (v.length < 40 || new Set(tk.notes.map(n => n.midi)).size < 3) return null;
   const score = []; let best = 0, bi = 0;
-  for (let k = 0; k <= 60; k++) {
+  for (let k = 0; k <= 100; k++) {
     let hit = 0, j = 0;
     for (const f of v) {
       const b = tk.secStart + (f.tc - k * 0.01 - tk.t0) / tk.spb;
@@ -1539,7 +1539,7 @@ function estimateLag(tk) {
   if (best < v.length * 0.45) return null;               // demasiado desafinado o desordenado para sacar conclusiones
   let a = bi, b = bi;                                      // centro de la meseta alrededor del máximo
   while (a > 0 && score[a - 1] >= best * 0.97) a--;
-  while (b < 60 && score[b + 1] >= best * 0.97) b++;
+  while (b < 100 && score[b + 1] >= best * 0.97) b++;
   return (a + b) * 5;                                      // en milisegundos
 }
 function autoLatency(tk) {
