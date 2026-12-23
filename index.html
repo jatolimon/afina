@@ -626,10 +626,46 @@ function findBeat(raw, cuts, P0) {
   }
   return { P, ph: ph + bar * P };
 }
+// Acordes solo para verlos (no suenan) en los MIDI que traen su propio fondo: se leen de las pistas de acompañamiento,
+// medio compás a medio compás, comparando las notas que suenan con cada tríada o séptima posible. El bajo desempata.
+function backChords(backing, notes, bpb) {
+  const harm = backing.filter(n => n.k !== 2);
+  if (harm.length < 8) return null;
+  const end = notes[notes.length - 1].t + notes[notes.length - 1].d, win = bpb >= 4 && bpb % 2 === 0 ? bpb / 2 : bpb, out = [];
+  let prev = null, from = 0;
+  for (let a = 0; a < end; a += win) {
+    const b = a + win, w = new Array(12).fill(0), low = new Array(12).fill(0); let total = 0, lowTotal = 0, floor = 999;
+    while (from < harm.length && harm[from].t + 64 < a) from++;
+    for (let i = from; i < harm.length && harm[i].t < b; i++) {
+      const n = harm[i], ov = Math.min(b, n.t + n.d) - Math.max(a, n.t); if (ov <= 0) continue;
+      w[mod(n.midi, 12)] += ov; total += ov; floor = Math.min(floor, n.midi);
+      if (n.k === 1) { low[mod(n.midi, 12)] += ov; lowTotal += ov; }
+    }
+    if (total < win * 0.15) continue;                                  // casi en silencio: sin acorde
+    if (!lowTotal) { low[mod(floor, 12)] = 1; lowTotal = 1; }          // sin pista de bajo: la nota más grave que suena
+    for (const n of notes) {                                           // la melodía cuenta poco: lleva notas de paso
+      const ov = Math.min(b, n.t + n.d) - Math.max(a, n.t); if (ov > 0) { w[mod(n.midi, 12)] += ov * 0.3; total += ov * 0.3; }
+    }
+    let pick = null, top = -9;
+    for (let root = 0; root < 12; root++) for (const q in QUAL) {
+      let inW = 0, miss = 0;
+      for (const iv of QUAL[q]) { const x = w[mod(root + iv, 12)]; inW += x; if (x < total * 0.04) miss++; }
+      const sc = (inW - 0.7 * (total - inW)) / total + 0.3 * low[root] / lowTotal - 0.12 * miss - (QUAL[q].length > 3 ? 0.02 : 0)
+        + (prev && prev.root === root && prev.q === q ? 0.06 : 0);
+      if (sc > top) { top = sc; pick = { root, q }; }
+    }
+    const last = out[out.length - 1];
+    if (last && last.root === pick.root && last.q === pick.q && Math.abs(last.t + last.d - a) < 0.01) last.d += win;
+    else out.push({ t: a, d: win, root: pick.root, q: pick.q });
+    prev = pick;
+  }
+  return out.length ? out : null;
+}
 function finishSong(s) {
   s.phrases = s.cuts ? s.cuts.map((i0, k) => { const i1 = k + 1 < s.cuts.length ? s.cuts[k + 1] : s.notes.length;
     return { start: s.notes[i0].t, end: s.notes[i1 - 1].t + s.notes[i1 - 1].d, i0, i1 }; }) : splitPhrases(s.notes, s.bpb);
   s.words = s.notes.some(n => n.w);
+  s.shown = !s.chords.length && s.backing && s.backing.length ? backChords(s.backing, s.notes, s.bpb) || autoChords(s.notes, s.bpb) : null;
   s.mean = s.notes.reduce((a, n) => a + n.midi * n.d, 0) / s.notes.reduce((a, n) => a + n.d, 0);
   s.lo = Math.min(...s.notes.map(n => n.midi)); s.hi = Math.max(...s.notes.map(n => n.midi));
   return s;
@@ -1182,7 +1218,7 @@ function confirmImport() {
   SONGS.push(s);
   const kept = saveUserSongs();
   closeImport(); selectSong(s.id);
-  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}.` + (s.autoChords ? ' Sen pistas de fondo: puxen acordes automáticos, aproximados.' : '') +
+  say(`Importada: ${s.notes.length} notas en ${s.phrases.length} frases${s.words ? ', con letra' : ''}.` + (s.autoChords ? ' Sen pistas de fondo: puxen acordes automáticos, aproximados.' : s.shown ? ' Os acordes de arriba saen das pistas de fondo e son aproximados.' : '') +
     (kept ? '' : ' Non cabe na memoria do navegador: perderase ao pechar a páxina.'));
 }
 
@@ -1399,11 +1435,11 @@ function draw(now) {
   // acordes
   g.fillStyle = '#12151c'; g.fillRect(GUT, 0, w - GUT, TOP);
   g.fillStyle = COL.muted; g.textAlign = 'left';
-  let lastName = '';
-  for (const c of song.chords) {
+  let lastName = '', chEnd = -1e9;
+  for (const c of song.shown || song.chords) {            // shown: acordes leídos del fondo de un MIDI, solo para verlos
     if (c.t + c.d <= b0 || c.t >= s.end) continue;
-    const name = EN[mod(c.root + T, 12)] + c.q;
-    if (name !== lastName || mod(c.t, song.bpb) === 0) g.fillText(name, X(Math.max(c.t, b0)) + 4, TOP / 2);
+    const name = EN[mod(c.root + T, 12)] + c.q, x = X(Math.max(c.t, b0)) + 4;
+    if ((name !== lastName || mod(c.t, song.bpb) === 0) && x >= chEnd + 3) { g.fillText(name, x, TOP / 2); chEnd = x + g.measureText(name).width; }
     lastName = name;
   }
   // notas objetivo
