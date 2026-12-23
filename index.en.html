@@ -31,18 +31,98 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 14px 14px 40px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  :root { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+  #app { height: 100vh; height: 100dvh; min-height: 480px; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 8px; height: 56px; flex: none; }
+  header .seg { flex: none; }
+  header .seg button { min-height: 40px; font-size: 14px; }
+  @media (max-width: 379px) { header { gap: 4px; } header .seg button { padding: 6px 9px; } header button.icon { width: 40px; } }
+  @media (max-width: 339px) { header h1 { display: none; } }
+  .grow { flex: 1; }
+  button.icon { width: 44px; height: 44px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    position: relative; background: none; border: 0; border-radius: 10px; }
+  .icon .dot { position: absolute; right: 6px; top: 7px; }
+  .icon .meter { position: absolute; left: 9px; right: 9px; bottom: 2px; width: auto; height: 3px; }
+  .tbar { display: flex; align-items: center; gap: 4px; flex: none; min-height: 48px; }
+  .ttl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 2px;
+    font-size: 20px; font-weight: 600; text-align: left; }
+  .ttl svg { flex: none; color: var(--muted); }
+  #songTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #gTitle { flex-direction: column; align-items: center; gap: 0; }
+  #gTitle small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  #gBar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; flex: none; padding: 2px 2px 0; }
+  #gBar i { height: 6px; border-radius: 3px; background: var(--line); }
+  #gBar i.done { background: var(--ok); } #gBar i.cur { background: var(--accent); }
+  #hintLine { flex: none; margin: 6px 2px 10px; color: var(--muted); font-size: 14px; }
+  body.game #hintLine { color: var(--text); font-size: 15px; text-align: center; margin-top: 12px; }
+  #hintLine small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .rollbox { flex: 1; min-height: 200px; position: relative; }
+  #roll { position: absolute; inset: 0; height: 100%; touch-action: pan-y; }
+  #keys { position: absolute; left: 0; top: 0; bottom: 0; width: 52px; touch-action: none; cursor: pointer; }
+  .strip { flex: none; margin-top: 10px; }
+  .strip .lbl { display: block; font-size: 12px; margin-bottom: 6px; }
+  .striprow { display: flex; gap: 6px; }
+  .strip .chips { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .strip .chip { flex: 1 0 40px; height: 44px; padding: 0 4px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; white-space: nowrap; }
+  #lenAll { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 600; }
+  /* estados: en marcha solo quedan las notas y Parar; con resultado, la hoja ocupa el sitio de los botones */
+  body:not([data-st=running]):not([data-st=fitting]) .status { display: none; }
+  body[data-st=running] header, body[data-st=running] .tbar, body[data-st=running] #gBar, body[data-st=running] #hintLine,
+  body[data-st=running] .strip, body[data-st=running] #listen, body[data-st=running] #result,
+  body[data-st=result] .controls, body[data-st=result] .strip, body[data-st=result] #hintLine, body[data-st=result] #gBar { display: none !important; }
+  /* hojas */
+  .overlay.sh { display: flex; align-items: flex-end; justify-content: center; padding: 0; overflow: hidden; }
+  .sheet { width: 100%; max-width: 560px; max-height: 92vh; max-height: 92dvh; overflow: auto; background: var(--panel);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 0 16px 20px; }
+  .sh-h { position: sticky; top: 0; z-index: 1; background: var(--panel); display: flex; align-items: center; justify-content: space-between;
+    height: 56px; margin: 0 -16px; padding: 0 6px 0 16px; }
+  .sh-h h2 { margin: 0; font-size: 19px; }
+  .sheet h3, #adv > summary, #songList summary { margin: 14px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; width: 100%; }
+  button.opt { background: none; border: 0; border-radius: 0; padding: 0; text-align: left; }
+  button.opt svg { color: var(--muted); flex: none; }
+  .opt input[type=checkbox] { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+  .opt input[type=range] { width: 120px; }
+  .opt small, .optc small { color: var(--muted); font-size: 13px; }
+  .optc { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; }
+  .rng { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .rng > span { min-width: 40px; text-align: right; }
+  #micState.on { color: var(--ok); }
+  .step { display: flex; align-items: center; gap: 4px; }
+  .sheet button.sq { width: 44px; height: 44px; padding: 0; font-size: 20px; border-radius: 10px; }
+  .sheet .seg button { min-height: 44px; }
+  .sheet select { min-height: 44px; }
+  #adv, #songList details { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  #adv > summary, #songList summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; margin: 6px 0 0; }
+  #adv > summary::after, #songList summary::after { content: '▸'; font-size: 14px; }
+  #adv[open] > summary::after, #songList details[open] > summary::after { content: '▾'; }
+  #prog { background: var(--panel2); margin: 8px 0; }
+  .it { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; background: none; border: 0;
+    border-radius: 10px; padding: 4px 8px; text-align: left; }
+  .it.sel { background: var(--accent-dim); font-weight: 600; }
+  .it.sel::after { content: '✓'; }
+  .add { width: 100%; min-height: 52px; margin-top: 14px; background: none; border-style: dashed; border-color: #5a6275; border-radius: 12px; font-weight: 600; }
+  #delSong { width: 100%; min-height: 44px; margin-top: 4px; }
+  #gLevels .lbl { min-width: 120px; }
+  #gLevels .chip { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; }
+  @media (min-width: 700px) { .overlay.sh { align-items: center; } .sheet { border-bottom: 1px solid var(--line); border-radius: 18px; } }
+  @media (min-width: 1000px) {      /* en pantallas anchas las opciones quedan acopladas a la derecha */
+    #wrap { display: flex; max-width: 1340px; margin: 0 auto; }
+    #app { flex: 1; min-width: 0; margin: 0; }
+    #more, #more[hidden] { display: block !important; position: static; flex: none; width: 390px; height: 100vh; height: 100dvh; overflow: auto;
+      background: none; border-left: 1px solid var(--line); }
+    #more .sheet { max-width: none; max-height: none; overflow: visible; background: none; border: 0; border-radius: 0; }
+    #more .sh-h { background: var(--bg); }
+    #more [data-close], #moreBtn { display: none; }
+  }
   h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
-  h1 small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
   .mic { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #555c6e; }
   .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
   .meter { width: 70px; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
   .meter i { display: block; height: 100%; width: 0; background: var(--ok); }
-  button.mic { padding: 6px 10px; color: var(--muted); }
-  #micPanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
-  #micPanel h2 { margin: 0 0 4px; font-size: 16px; }
   .vu { position: relative; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line);
     background: linear-gradient(90deg, var(--panel2) 0 50%, rgba(61,220,151,.16) 50% 90%, rgba(255,107,107,.22) 90% 100%); }
   .vu i { position: absolute; top: 0; bottom: 0; }
@@ -70,11 +150,6 @@
   .chip.done::after { content: " ✓"; color: var(--ok); }
   /* modo juego */
   body.game .nogame, body:not(.game) .gameonly { display: none !important; }
-  #gamePanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin: 10px 0; }
-  #gamePanel .row { margin: 8px 0; }
-  #gamePanel .lbl { min-width: 120px; }
-  #gHint { margin: 8px 0 0; }
-  #gHint small { display: block; color: var(--muted); margin-top: 2px; }
   .chip.lock { opacity: .4; cursor: default; }
   .st { color: var(--warn); letter-spacing: 1px; }
   .st i { color: var(--line); font-style: normal; }
@@ -82,8 +157,6 @@
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: var(--panel2); padding: 6px 12px; font-size: 13px; }
   .seg button.sel { background: var(--accent-dim); }
-  #guideVol, #backVol, #masterVol { width: 130px; vertical-align: middle; }
-  #backV, #masterV { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; }
   .overlay { position: fixed; inset: 0; z-index: 10; background: rgba(5,7,11,.72); overflow: auto; padding: 18px 12px; }
   .dlg { max-width: 780px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .dlg h2 { margin: 0 0 4px; font-size: 18px; overflow-wrap: anywhere; }
@@ -104,27 +177,44 @@
   table.prog { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; font-variant-numeric: tabular-nums; }
   table.prog th, table.prog td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
   table.prog th { color: var(--muted); font-weight: 500; }
-  #guideV { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; }
   button.toggle.sel, #lenAll.sel { background: var(--accent-dim); border-color: var(--accent); }
-  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 40px; }
-  #phase { font-weight: 650; }
+  .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  body[data-st=running] .stage { margin-top: 10px; }
+  .status { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--line); height: 64px; flex: none; overflow: hidden; }
+  .status > div { flex: 1; min-width: 0; }
+  #phase { display: block; font-weight: 700; font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-st=fitting] #phase { font-size: 15px; white-space: normal; }
+  #sub { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #phase.sing { color: var(--ok); } #phase.listen { color: var(--accent); }
-  #live { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+  #live { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; font-size: 13px; white-space: nowrap; flex: none; width: 84px; line-height: 1.2; }      /* ancho y alto fijos: lo que cambia dentro no mueve nada */
+  #live b { display: block; font-size: 20px; }
   #live b { color: var(--text); }
   #live .ok { color: var(--ok); } #live .warn { color: var(--warn); } #live .bad { color: var(--bad); }
-  canvas { display: block; width: 100%; height: min(48vh, 400px); min-height: 270px; touch-action: pan-y; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
-  #msg { color: var(--warn); font-size: 13px; min-height: 18px; }
-  #result { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 12px 0; }
-  #result h2 { margin: 0 0 8px; font-size: 16px; }
-  #result .big { font-size: 26px; font-weight: 700; margin-right: 8px; }
+  canvas { display: block; width: 100%; }
+  .controls { flex: none; display: flex; gap: 10px; margin: 12px 0 14px; }
+  #go { flex: 1; height: 56px; border-radius: 14px; font-size: 17px; font-weight: 700; }
+  #listen { flex: none; min-width: 124px; height: 56px; border-radius: 14px; font-size: 16px; }
+  #msg { flex: none; color: var(--warn); font-size: 13px; margin: 0 2px; }
+  #msg:not(:empty) { margin-bottom: 8px; }
+  #result { flex: none; position: relative; max-height: 62vh; max-height: 62dvh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 18px 18px 0 0; padding: 16px 16px 8px; margin: 12px -14px 0; }
+  #result h2 { margin: 0 40px 10px 0; font-size: 22px; }
+  #result .x { position: absolute; right: 4px; top: 6px; }
+  .pbar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .pbar i { display: block; height: 100%; background: var(--ok); }
+  .acts { display: flex; gap: 8px; }
+  .acts button { flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 6px; border-radius: 14px; font-size: 16px; white-space: nowrap; }
+  @media (max-width: 339px) { .acts button { font-size: 14px; padding: 0 4px; } }
+  details.per { background: none; border: 0; padding: 0; margin: 4px 0 0; }
+  details.per summary { min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 400; font-size: 14px; color: var(--muted); }
+  details.per summary::after { content: ' ▸'; white-space: pre; } details.per[open] summary::after { content: ' ▾'; }
   .nres { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
   .nres span { padding: 4px 9px; border-radius: 6px; font-size: 13px; background: var(--panel2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   .nres .ok { border-color: var(--ok); color: var(--ok); }
   .nres .high, .nres .low { border-color: var(--warn); color: var(--warn); }
   .nres .miss { color: var(--muted); }
-  .tip { color: var(--muted); margin: 6px 0 12px; }
+  .tip { color: var(--muted); margin: 10px 0 12px; }
+  .tip button { margin: 4px 0 0 4px; padding: 6px 12px; }
   details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
   summary { cursor: pointer; font-weight: 600; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 24px; margin-top: 12px; }
@@ -133,20 +223,109 @@
   input[type=range] { width: 100%; accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
   a { color: var(--accent); }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 7px 12px; border-top: 1px solid var(--line); }
-  .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 </style>
 </head>
 <body>
-<main>
+<div id="wrap">
+<main id="app">
   <header>
-    <h1>Afina <small>pitch trainer</small></h1>
-    <button class="mic" id="micBtn" title="Test and calibrate the microphone"><span class="dot" id="micDot"></span><span id="micLabel">Test mic</span>
-      <span class="meter"><i id="meterBar"></i></span></button>
+    <h1>Afina</h1>
+    <div class="seg" id="mode"><button data-m="game">Learn</button><button data-m="song">Songs</button></div>
+    <span class="grow"></span>
+    <button class="icon" id="micBtn" title="Microphone: test and calibrate" aria-label="Microphone"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span class="dot" id="micDot"></span><span class="meter"><i id="meterBar"></i></span></button>
+    <button class="icon" id="moreBtn" title="More options" aria-label="More options"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
   </header>
 
-  <section id="micPanel" hidden>
-    <h2>Test mic</h2>
+  <div class="tbar nogame"><button class="ttl" id="songBtn" title="Choose a song"><span id="songTitle"></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+  <div class="tbar gameonly">
+    <button class="icon" id="gPrev" aria-label="Previous level"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <button class="ttl" id="gTitle"><span id="gName"></span><small id="gPos"></small></button>
+    <button class="icon" id="gNext" aria-label="Next level"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div id="gBar" class="gameonly" aria-hidden="true"></div>
+  <p id="hintLine"></p>
+  <div id="msg"></div>
+
+  <div class="stage">
+    <div class="status"><div><span id="phase">Ready</span><small id="sub"></small></div><span id="live"></span></div>
+    <div class="rollbox"><canvas id="roll"></canvas><div id="keys" title="Piano: tap a key to hear the note"></div></div>
+  </div>
+
+  <div class="strip nogame">
+    <span class="lbl">Which phrases to sing · you can select several in a row</span>
+    <div class="striprow"><div class="chips" id="phrases"></div><button id="lenAll" title="The whole song. If it is already all selected, goes back to the previous part (or to a single phrase)">All</button></div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="go">▶ Sing</button>
+    <button id="listen">Listen</button>
+  </div>
+  <section id="result" hidden></section>
+</main>
+
+<div class="overlay sh" id="more" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>More options</h2><button class="icon" data-close aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="nogame">
+      <h3>Practice</h3>
+      <div class="opt"><span>Speed</span><div class="seg" id="speeds"></div></div>
+      <label class="opt">Repeat non-stop <input type="checkbox" id="loop"></label>
+      <label class="opt" title="Repeats starting slowly and speeds up each time you get 80 % right">Start slow and speed up <input type="checkbox" id="trainer"></label>
+      <label class="opt">Listen before singing <input type="checkbox" id="hearFirst"></label>
+      <label class="opt">Count-in <select id="countIn">
+        <option value="always">Every time</option><option value="first">Only at the start</option><option value="never">Never</option></select></label>
+    </div>
+    <h3>Sound</h3>
+    <label class="opt" title="Melody volume while you sing. You can move it during a take.">Guide while I sing <span class="rng"><input type="range" id="guideVol" min="0" max="100" step="5"><span id="guideV"></span></span></label>
+    <label class="opt" title="Volume of the chords and the accompaniment.">Accompaniment <span class="rng"><input type="range" id="backVol" min="0" max="100" step="5"><span id="backV"></span></span></label>
+    <label class="opt">Metronome <input type="checkbox" id="click"></label>
+    <h3>Voice and mic</h3>
+    <div class="opt"><span>Key <small id="rangeTxt"></small></span><span class="step"><button class="sq" id="tDown" aria-label="Down a semitone">−</button><output id="tVal">0</output><button class="sq" id="tUp" aria-label="Up a semitone">+</button></span></div>
+    <button class="opt" id="fit">Fit the key to my voice <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <button class="opt" id="micRow">Microphone <span class="rng"><span id="micState">Not active</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    <div class="opt"><span>Strictness</span><div class="seg" id="tolSeg"><button data-v="75">Easy</button><button data-v="50">Normal</button><button data-v="30">Strict</button></div></div>
+    <details id="adv">
+      <summary>Advanced</summary>
+      <label class="opt">Overall volume <span class="rng"><input type="range" id="masterVol" min="0" max="100" step="5"><span id="masterV"></span></span></label>
+      <label class="opt">Play the first note before singing <input type="checkbox" id="startNote"></label>
+      <label class="opt">Accept any octave <input type="checkbox" id="anyOct"></label>
+      <label class="opt">Instruments <select id="sound"><option value="real">Real (piano, bass, drums)</option><option value="synth">Synthesizer</option></select></label>
+      <p class="hint" id="bankTxt"></p>
+      <label class="optc">Sound delay: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
+        <small>If your line appears shifted to the right of the notes, raise it. It is applied to the last take instantly.</small></label>
+      <label class="opt">Adjust the delay automatically <input type="checkbox" id="autoLat"></label>
+      <details id="prog">
+        <summary>Progress</summary>
+        <div id="progBody"></div>
+      </details>
+      <p class="hint"><a href="en/">User guide</a> · <a href="./" lang="gl" hreflang="gl">Galego</a> · <a href="index.es.html" lang="es" hreflang="es">Castellano</a> · <b>English</b></p>
+    </details>
+  </div>
+</div>
+</div>
+
+<div class="overlay sh" id="songs" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Choose a song</h2><button class="icon" data-close aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div id="songList"></div>
+    <button id="impBtn" class="add">+ Add a song of your own</button>
+    <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
+    <p class="hint" style="text-align:center;margin-top:8px">MIDI (.mid, .kar) or UltraStar (.txt) files. They stay on your device.</p>
+    <button id="delSong" hidden>Delete this song</button>
+  </div>
+</div>
+
+<div class="overlay sh" id="levels" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Levels</h2><button class="icon" data-close aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div id="gLevels"></div>
+  </div>
+</div>
+
+<div class="overlay sh" id="micPanel" hidden>
+  <div class="sheet">
+    <div class="sh-h"><h2>Microphone</h2><button class="icon" data-close aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <p class="hint" id="micLabel" style="margin-top:0">Not active yet. You will be asked for permission when this panel opens.</p>
     <div class="row">
       <label>Microphone <select id="dev"><option value="">Default</option></select></label>
       <span class="lbl" id="micInfo"></span>
@@ -163,91 +342,8 @@
       <label class="chk"><input type="checkbox" id="agc"> Browser automatic gain (try it if the microphone is very quiet)</label>
     </div>
     <div class="row"><button id="calBtn">Calibrate automatically</button><span id="calTxt">Measures the silence, how much backing leaks into the mic, and your voice, then sets the gain and threshold.</span></div>
-  </section>
-
-  <div class="row">
-    <div class="seg" id="mode"><button data-m="song">Songs</button><button data-m="game">Game</button></div>
-    <label class="nogame">Song <select id="song"></select></label>
-    <button id="impBtn" class="nogame" title="Import a song from a MIDI (.mid, .kar) or UltraStar (.txt) file">Import…</button>
-    <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
-    <button id="delSong" hidden>Delete</button>
-    <span class="lbl">Key</span>
-    <span><button class="sq" id="tDown" title="Down a semitone">−</button><output id="tVal">0</output><button class="sq" id="tUp" title="Up a semitone">+</button></span>
-    <span class="lbl" id="rangeTxt"></span>
-    <button id="fit">Fit to my voice</button>
   </div>
-
-  <div class="row nogame">
-    <span class="lbl">Section</span>
-    <div class="chips" id="phrases"></div>
-    <span class="lbl">Phrases</span>
-    <span><button class="sq" id="lenDown" title="Shorten the section">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Lengthen the section">+</button></span>
-    <button id="lenAll" title="The whole song. If it is already all selected, goes back to the previous section (or to a single phrase)">All</button>
-  </div>
-  <div id="gamePanel" class="gameonly">
-    <div id="gLevels"></div>
-    <p id="gHint"></p>
-  </div>
-
-  <div class="stage">
-    <div class="status"><span id="phase">Ready</span><span id="live"></span></div>
-    <canvas id="roll"></canvas>
-    <div class="legend">
-      <span><i style="background:var(--accent)"></i>melody</span>
-      <span><i style="background:var(--ok)"></i>your voice, in tune</span>
-      <span><i style="background:var(--warn)"></i>close</span>
-      <span><i style="background:var(--bad)"></i>far off</span>
-    </div>
-  </div>
-
-  <div class="controls">
-    <button class="primary" id="go">▶ Listen and sing</button>
-    <button id="listen">Listen only</button>
-    <button id="sing">Sing only</button>
-    <button id="stop" disabled>■ Stop</button>
-  </div>
-  <div class="row">
-    <span class="lbl nogame">Speed</span><div class="seg nogame" id="speeds"></div>
-    <button id="loop" class="toggle nogame" title="Repeat the section until you press Stop">∞ Loop</button>
-    <button id="trainer" class="toggle nogame" title="Repeats the section starting slowly and speeds up each time you get 80 % right">Trainer</button>
-    <label>Count-in <select id="countIn">
-      <option value="always">Every time</option><option value="first">Only at the start</option><option value="never">Never</option></select></label>
-    <label title="Melody volume while you sing. You can move it during a take.">Melody while singing
-      <input type="range" id="guideVol" min="0" max="100" step="5"> <span id="guideV"></span></label>
-    <label title="Volume of everything you hear.">Volume
-      <input type="range" id="masterVol" min="0" max="100" step="5"> <span id="masterV"></span></label>
-    <label title="Volume of the chords and the accompaniment.">Backing
-      <input type="range" id="backVol" min="0" max="100" step="5"> <span id="backV"></span></label>
-  </div>
-  <div id="msg"></div>
-
-  <section id="result" hidden></section>
-
-  <details id="prog">
-    <summary>Progress</summary>
-    <div id="progBody"></div>
-  </details>
-
-  <details>
-    <summary>Settings</summary>
-    <div class="grid">
-      <label>Tuning tolerance: <span id="tolV"></span><input type="range" id="tol" min="20" max="100" step="5"></label>
-      <label>Latency compensation: <span id="latV"></span><input type="range" id="lat" min="0" max="600" step="5">
-        <span>If your line appears shifted to the right of the notes, raise it. It is applied to the last take instantly.</span></label>
-      <label class="chk"><input type="checkbox" id="autoLat"> Adjust latency automatically after each take</label>
-      <label class="chk"><input type="checkbox" id="startNote"> Play the first note before singing</label>
-      <label class="chk"><input type="checkbox" id="click"> Metronome during the section</label>
-      <label class="chk"><input type="checkbox" id="anyOct"> Accept any octave</label>
-      <label>Sound <select id="sound"><option value="real">Real instruments (piano, bass, drums)</option><option value="synth">Synthesizer</option></select>
-        <span id="bankTxt"></span></label>
-    </div>
-  </details>
-
-  <p class="hint">Use headphones: if the chords play through the speaker, the microphone picks them up and detection fails.
-    Wired is best; Bluetooth adds a delay, which the app compensates for by itself after each take.
-    If it does not hear you well, press “Test mic” at the top right. Space bar: start / stop.</p>
-  <p class="hint"><a href="en/">User guide</a> · <a href="./" lang="gl" hreflang="gl">Galego</a> · <a href="index.es.html" lang="es" hreflang="es">Castellano</a> · <b>English</b></p>
-</main>
+</div>
 
 <div class="overlay" id="imp" hidden>
   <div class="dlg">
@@ -476,7 +572,8 @@ const SONGS = SONG_DEFS.map(parseSong);
 // y patrones genéricos; la única melodía es Twinkle, de dominio público.
 const GT = {
    "songs": "Songs",
-   "game": "Game",
+   "game": "Learn",
+   "all": "see all",
    "screen": "Level",
    "of": "of",
    "stages": [
@@ -486,8 +583,8 @@ const GT = {
     "First melodies"
    ],
    "hints": [
-    "Listen to the note, then sing it yourself. It plays again while you sing, to help you: hold it until the blue block ends. Headphones work best.",
-    "Another note, a little higher. If it feels uncomfortable, press “Fit to my voice”.",
+    "Listen to the note, then sing it yourself. It plays again while you sing: hold it until the blue block ends.",
+    "Another note, a little higher. If it feels uncomfortable, open ⋯ and press “Fit the key to my voice”.",
     "One higher still. You can sing it in whichever octave is comfortable for you.",
     "Two notes in a row, right next to each other (a second). From now on the melody no longer plays while you sing: listen carefully first.",
     "Two notes with a small leap between them (a third).",
@@ -870,10 +967,11 @@ function detectPitch(buf, sr, gate = 0.006) {
 // ---------- Estado ----------
 const $ = id => document.getElementById(id);
 const FAKE = /[?&]fake/.test(location.search);   // voz simulada, para probar sin micro
+const NEW = (() => { try { return localStorage.getItem('afina') == null; } catch { return true; } })();   // primera visita: se entra por «Aprender»
 const store = { get() { try { return JSON.parse(localStorage.getItem('afina') || '{}'); } catch { return {}; } },
                 set(v) { try { localStorage.setItem('afina', JSON.stringify(v)); } catch {} } };
 const opts = Object.assign({ song: 'twinkle', tempo: 100, tol: 50, lat: null, dev: '', startNote: true, guide: false,
-  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, countIn: 'first', tr: {}, best: {} }, store.get());
+  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, listenFirst: false, countIn: 'first', tr: {}, best: {} }, store.get());
 const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
@@ -971,7 +1069,7 @@ async function mic() {
   const st = track && track.getSettings ? track.getSettings() : {}, rate = st.sampleRate || 0;
   $('micInfo').textContent = [rate ? (rate / 1000) + ' kHz' : '', st.channelCount ? (st.channelCount === 1 ? 'mono' : st.channelCount + ' channels') : ''].filter(Boolean).join(' · ');
   if ((rate && rate <= 16000) || /bluetooth|hands-?free|headset|bluez/i.test(track ? track.label : ''))
-    say('This looks like a Bluetooth mic: it sounds worse and adds delay. If you can, choose the device’s own microphone in “Test mic”.');
+    say('This looks like a Bluetooth mic: it sounds worse and adds delay. If you can, choose the device’s own microphone by pressing the mic icon.');
   try {
     const list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
     $('dev').innerHTML = '<option value="">Default</option>' + list.map(d => `<option value="${d.deviceId}">${(d.label || 'Microphone').replace(/</g, '&lt;')}</option>`).join('');
@@ -979,7 +1077,7 @@ async function mic() {
   } catch {}
   return true;
 }
-function setMicUI(label) { $('micDot').classList.add('on'); $('micLabel').textContent = label.length > 34 ? label.slice(0, 33) + '…' : label; }
+function setMicUI(label) { $('micDot').classList.add('on'); $('micLabel').textContent = label; $('micState').textContent = 'Active'; $('micState').className = 'on'; }
 
 function voice(dest, freq, t, dur, type, gain, attack) {
   const o = ctx.createOscillator(), g = ctx.createGain();
@@ -1086,8 +1184,10 @@ function clickAt(t, accent, gain = 1) {
 const chordAt = b => { b = Math.max(b, 0); return song.chords.find(c => b >= c.t && b < c.t + c.d) || song.chords[song.chords.length - 1]; };
 
 // ---------- Secuencia escuchar / cantar ----------
+const first = () => game || opts.listenFirst ? 'both' : 'sing';      // «Cantar» va directo a cantar, salvo en Aprender o si se pide escuchar antes
 async function start(mode) {
-  say('');
+  say(opts.hpSeen ? '' : 'Headphones work best: if the music plays through the speaker, the microphone picks it up and detection fails.');      // el aviso de los auriculares, solo la primera vez
+  if (!opts.hpSeen) { opts.hpSeen = 1; save(); }
   if (mode !== 'listen') { if (!(await mic())) return; } else await audio();
   stop();
   const out = ctx.createGain(); out.connect(master);
@@ -1095,7 +1195,10 @@ async function start(mode) {
   const back = ctx.createGain(); back.gain.value = opts.backVol / 100; back.connect(out);
   run = { mode, sec, nodes: [], out, guide, back, q: [], qi: 0, phase: '', fails: 0 };
   beginPhase(mode === 'sing' ? 'sing' : 'listen', ctx.currentTime + 0.15, opts.countIn === 'never' ? 0 : sec.cin);
-  $('stop').disabled = false; $('result').hidden = true;
+  $('result').hidden = true;
+  const n = song.phrases.length;
+  $('sub').textContent = game ? `${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}` :
+    song.title + (sel.len < n ? ` · ${sel.len > 1 ? `phrases ${sel.i + 1}–${sel.i + sel.len}` : `phrase ${sel.i + 1}`} of ${n}` : '');
 }
 function beginPhase(phase, tStart, cin) {
   const s = run.sec, T = tr(), now = ctx.currentTime;
@@ -1147,7 +1250,6 @@ function stop() {
   const r = run; run = null;
   try { r.out.gain.setTargetAtTime(0, ctx.currentTime, 0.02); } catch {}
   setTimeout(() => { for (const n of r.nodes) { try { n.stop(); } catch {} } r.out.disconnect(); }, 150);
-  $('stop').disabled = true;
 }
 function pump(now) {
   while (run.qi < run.q.length && run.q[run.qi].t < now + 1.5) backNote(run.q[run.qi++], run.back);
@@ -1371,10 +1473,10 @@ function trainerStep(r) {
   const i = SPEEDS.indexOf(opts.tempo);
   if (r.pct >= 80) {
     run.fails = 0;
-    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Trainer: passed, moving up to ${opts.tempo / 100}×.`; }
-    else { trainNote = 'Trainer: section passed at full speed!'; stop(); }
+    if (i < SPEEDS.length - 1) { opts.tempo = SPEEDS[i + 1]; trainNote = `Passed: moving up to ${opts.tempo / 100}×.`; }
+    else { trainNote = 'Passed at full speed!'; stop(); }
   } else if (r.pct >= 50) run.fails = 0;
-  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Trainer: dropping to ${opts.tempo / 100}× to settle it.`; }
+  else if (++run.fails >= 2 && i > 0) { run.fails = 0; opts.tempo = SPEEDS[i - 1]; trainNote = `Dropping to ${opts.tempo / 100}× to settle it.`; }
   save(); syncSettings();
 }
 
@@ -1389,7 +1491,7 @@ function logTake(r, tk) {
 }
 function renderProgress() {
   const h = journal.get(), day = t => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), today = day(Date.now());
-  if (!h.length) { $('progBody').innerHTML = '<p class="hint">No takes saved yet. Every time you sing a section it is logged here.</p>'; return; }
+  if (!h.length) { $('progBody').innerHTML = '<p class="hint">No takes saved yet. Every time you sing it is logged here.</p>'; return; }
   const avg = a => Math.round(a.reduce((x, e) => x + e[4], 0) / a.length), mine = h.filter(e => e[1] === song.id);
   const tod = h.filter(e => day(e[0]) === today), ndays = new Set(h.map(e => day(e[0]))).size;
   let bars = '';
@@ -1480,14 +1582,12 @@ function renderResult() {
   const r = result;
   if (r.pct > (opts.best[r.key] || 0)) { opts.best[r.key] = r.pct; save(); }
   let tip;
-  if (r.sung < r.total / 2) tip = 'I barely detected your voice. Check the mic level bar and sing on an open vowel (“aah” or “la”).';
-  else if (r.pct >= 80) tip = 'Well done! Move on to the next section or add more phrases.';
+  if (r.sung < r.total / 2) tip = 'I barely detected your voice. Press the mic icon to check it can hear you, and sing on an open vowel (“aah” or “la”).';
+  else if (r.pct >= 80) tip = 'Well done!' + (sel.len >= song.phrases.length ? '' : ' Move on to the next part.');
   else if (r.bias > 0.25) tip = 'You tend to go sharp: relax and aim a little lower.';
   else if (r.bias < -0.25) tip = 'You tend to go flat: aim a little higher.';
-  else tip = 'Look at the notes marked ↑ (you are sharp) or ↓ (you are flat), listen to the section again and repeat.';
-  if (latNote) tip += ' ' + latNote;
+  else tip = 'Look at the notes marked ↑ (you are sharp) or ↓ (you are flat), listen to the melody again and repeat.';
   if (trainNote) tip = trainNote + ' ' + tip;
-  if (r.oct && opts.anyOct && r.sung && !game) tip += ` You are singing ${Math.abs(r.oct)} octave${Math.abs(r.oct) > 1 ? 's' : ''} ${r.oct > 0 ? 'below' : 'above'} the melody; that is fine, but you can change the key by ${r.oct > 0 ? '−' : '+'}12 to see it in your real octave.`;
   const chips = r.per.map(p => {
     const nm = ES[mod(p.target, 12)];
     if (p.state === 'miss') return `<span class="miss">${nm} —</span>`;
@@ -1495,19 +1595,27 @@ function renderResult() {
     const far = Math.abs(p.med) >= 11 ? (p.med > 0 ? 'an octave up' : 'an octave down') : cents(p.med);
     return `<span class="${p.state}">${nm} ${p.state === 'high' ? '↑' : '↓'} ${far}</span>`;
   }).join('');
-  const last = sel.i + sel.len >= song.phrases.length;
-  el.innerHTML = `<h2>Result</h2>
-    <div><span class="big">${r.ok}/${r.total}</span> notes in tune${r.meanAbs != null ? ` · average deviation ${r.meanAbs} cents` : ''}</div>
-    <div class="nres">${chips}</div><p class="tip">${tip}</p>
-    <div class="row"><button id="again">↻ Repeat</button><button id="hear">Listen again</button>
-    <button id="next" ${last && sel.len >= song.phrases.length ? 'disabled' : ''}>${last ? 'Lengthen section' : 'Next section →'}</button></div>`;
+  const n = song.phrases.length, last = sel.i + sel.len >= n, nextTxt = sel.len >= n ? '' : last ? 'More phrases' : 'Next →';
+  const oct = r.oct && opts.anyOct && r.sung && !game ? Math.abs(r.oct) : 0;
+  el.innerHTML = `<button class="icon x" id="resX" aria-label="Close">✕</button>
+    <h2>${r.ok} of ${r.total} notes in tune</h2>
+    <div class="pbar"><i style="width:${r.pct}%"></i></div>
+    <p class="tip">${tip}</p>
+    ${oct ? `<p class="tip">You are singing ${oct > 1 ? oct : 'an'} octave${oct > 1 ? 's' : ''} ${r.oct > 0 ? 'below' : 'above'}. <button id="octBtn">Show in my octave</button></p>` : ''}
+    <div class="acts"><button id="again">↻ Repeat</button><button id="hear">Listen</button>${nextTxt ? `<button id="next">${nextTxt}</button>` : ''}</div>
+    <details class="per"><summary>See note by note</summary><div class="nres">${chips}</div>
+    ${r.meanAbs != null ? `<p class="hint" style="margin:0 0 8px">Average deviation: ${r.meanAbs} cents (hundredths of a semitone).</p>` : ''}</details>`;
   el.hidden = false;
+  $(r.pct >= 80 && nextTxt ? 'next' : 'again').classList.add('primary');
+  $('resX').onclick = () => { el.hidden = true; };
   $('again').onclick = () => start('sing');
   $('hear').onclick = () => start('listen');
-  $('next').onclick = () => {
-    if (last) { sel.len = Math.min(song.phrases.length, sel.len * 2); sel.i = 0; } else sel.i = Math.min(sel.i + sel.len, song.phrases.length - sel.len);
-    stop(); buildSection(); renderChips();
+  if (nextTxt) $('next').onclick = () => {
+    if (last) { sel.len = Math.min(n, sel.len * 2); sel.i = 0; } else sel.i = Math.min(sel.i + sel.len, n - sel.len);
+    stop(); buildSection(); renderChips(); start(first());
   };
+  if (oct) $('octBtn').onclick = () => { stop(); opts.tr[trKey()] = clamp(tr() + (r.oct > 0 ? -12 : 12), -24, 24); save(); buildSection(); renderHeader(); };
+  if (run) $('sub').textContent = (trainNote ? trainNote + ' ' : '') + `Last take: ${r.ok} of ${r.total}.`;     // en bucle no se ve la hoja: queda el resumen arriba
   renderChips();
   if (game) gameResult(r);
 }
@@ -1515,7 +1623,7 @@ function renderResult() {
 // ---------- Ajustar a la voz ----------
 async function startFit() {
   if (!(await mic())) return;
-  stop(); fit = { until: ctx.currentTime + 3.2, vals: [] };
+  stop(); fit = { until: ctx.currentTime + 3.2, vals: [] }; $('sub').textContent = '';
   $('phase').textContent = 'Sing a comfortable “aah” and hold it for 3 seconds…'; $('phase').className = 'sing';
 }
 function finishFit() {
@@ -1540,7 +1648,7 @@ function draw(now) {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-  const T = tr(), GUT = 46, TOP = 24, s = run ? run.sec : sec;
+  const T = tr(), GUT = 52, TOP = 24, s = run ? run.sec : sec;
   const cin = run ? run.cin : opts.countIn === 'never' ? 0 : s.cin;
   const b0 = s.start - Math.max(cin, 0.5), b1 = s.end + 1;
   const ppb = Math.max(run ? 34 : 16, (w - GUT) / (b1 - b0));   // en reposo se aleja para ver la toma entera
@@ -1551,7 +1659,7 @@ function draw(now) {
   const lo = song.lo + T - 3, hi = song.hi + T + 3, rowH = (h - TOP - BOT) / (hi - lo + 1);
   const X = b => GUT + (b - b0) * ppb - scroll, Y = m => TOP + (hi - m + 0.5) * rowH;
   const center = (song.lo + song.hi) / 2 + T;
-  view = { maxScroll };
+  view = { maxScroll, TOP, rowH, lo, hi };
   g.font = '11px system-ui, sans-serif'; g.textBaseline = 'middle';
 
   // filas
@@ -1630,22 +1738,33 @@ function draw(now) {
   if (run) { g.fillStyle = '#fff'; g.fillRect(Math.round(X(pb)), TOP, 2, h - TOP); }
   g.restore();
 
-  // columna de nombres de nota
+  // teclado de piano a la izquierda, con los nombres de nota; se puede tocar (ver pianoNote)
+  const KW = GUT - 1, BK = Math.round(KW * 0.58);
   g.fillStyle = '#12151c'; g.fillRect(0, 0, GUT, h);
+  g.fillStyle = '#dfe3ea'; g.fillRect(0, TOP, KW, (hi - lo + 1) * rowH);
   g.textAlign = 'right';
   for (let m = lo; m <= hi; m++) {
-    const nat = ![1, 3, 6, 8, 10].includes(mod(m, 12));
-    if (!nat || (rowH < 11 && ![0, 4, 7].includes(mod(m, 12)))) continue;
-    g.fillStyle = mod(m, 12) === 0 ? COL.text : COL.muted;
-    g.fillText(ES[mod(m, 12)] + (mod(m, 12) === 0 ? Math.floor(m / 12) - 1 : ''), GUT - 7, Y(m));
+    const pc = mod(m, 12), y = Y(m) - rowH / 2;
+    if ([1, 3, 6, 8, 10].includes(pc)) {                 // tecla negra; la raya de su derecha separa las dos blancas vecinas
+      g.fillStyle = '#8d95a8'; g.fillRect(BK, Math.round(Y(m)), KW - BK, 1);
+      g.fillStyle = m === keyDown ? COL.accent : '#1b1f29'; g.fillRect(0, y + 0.5, BK, Math.max(2, rowH - 1));
+      continue;
+    }
+    if (m === keyDown) { g.fillStyle = '#a9c8ff'; g.fillRect(0, y, KW, rowH); }
+    if (pc === 4 || pc === 11) { g.fillStyle = '#8d95a8'; g.fillRect(0, Math.round(y), KW, 1); }      // mi–fa y si–do: blancas seguidas
+    if (rowH < 11 && ![0, 4, 7].includes(pc)) continue;
+    g.fillStyle = '#1b1f29'; g.font = (pc === 0 ? '700 ' : '') + '11px system-ui, sans-serif';
+    g.fillText(ES[pc] + (pc === 0 ? Math.floor(m / 12) - 1 : ''), KW - 4, Y(m));
   }
+  g.font = '11px system-ui, sans-serif';
   // tono actual
   const fresh = cur && cur.midi != null && now - cur.tc < 0.2;
   if (fresh) {
     const tg = run && run.phase === 'sing' ? targetAt(s.notes, frameBeatLive(cur), T) : null;
     const m = shown(cur.midi, tg, center), y = clamp(Y(m), TOP + 4, h - 4);
     g.fillStyle = devColor(tg == null ? null : m - tg);
-    g.beginPath(); g.moveTo(GUT - 1, y); g.lineTo(GUT - 9, y - 5); g.lineTo(GUT - 9, y + 5); g.fill();
+    g.beginPath(); g.moveTo(GUT - 1, y); g.lineTo(GUT - 10, y - 6); g.lineTo(GUT - 10, y + 6); g.closePath(); g.fill();
+    g.strokeStyle = '#0f1218'; g.lineWidth = 1.5; g.stroke();
   }
   updateStatus(now, pb, fresh);
 }
@@ -1657,9 +1776,14 @@ function updateStatus(now, pb, fresh) {
   const ph = $('phase');
   if (run) {
     const left = Math.ceil(run.sec.start - pb);
-    if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Get ready to sing… ' : 'Listen… ') + clamp(left, 1, 9); ph.className = run.phase; }
+    if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Get ready… ' : 'Listen… ') + clamp(left, 1, 9); ph.className = run.phase; }
     else { ph.textContent = run.phase === 'sing' ? '● Sing' : '♪ Listen'; ph.className = run.phase; }
-  } else if (!fit) { ph.textContent = result ? 'Take finished' : 'Ready'; ph.className = ''; }
+  } else if (!fit) { ph.textContent = result ? 'Done' : 'Ready'; ph.className = ''; }
+  const st = run ? 'running' : fit ? 'fitting' : !$('result').hidden ? 'result' : 'idle';
+  if (document.body.dataset.st !== st) {
+    document.body.dataset.st = st;
+    $('go').textContent = run ? '■ Stop' : '▶ Sing'; $('go').classList.toggle('primary', !run);
+  }
   let html = '';
   if (fresh) {
     html = `<b>${noteName(cur.midi)}</b>`;
@@ -1668,33 +1792,52 @@ function updateStatus(now, pb, fresh) {
       if (tg != null) {
         const d = shown(cur.midi, tg, tg) - tg, tol = opts.tol / 100;
         html += Math.abs(d) <= tol ? ' <span class="ok">in tune</span>' :
-          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ sharp' : '↓ flat'} ${cents(d)}</span>`;
+          ` <span class="${Math.abs(d) <= 1 ? 'warn' : 'bad'}">${d > 0 ? '↑ sharp' : '↓ flat'}</span>`;
       }
     }
   } else if (micOn) html = '—';
   if ($('live').innerHTML !== html) $('live').innerHTML = html;
 }
 
+// ---------- Piano lateral y pantalla encendida ----------
+let keyDown = null;        // tecla del piano de la izquierda que se está tocando
+const keyNodes = [];
+function pianoNote(midi) {
+  sink = keyNodes; melodyNote(midi, ctx.currentTime + 0.01, 0.9, 0.26, master); sink = null;
+  if (keyNodes.length > 60) keyNodes.splice(0, 30);
+}
+// Mientras se usa la app la pantalla no se apaga: se pide al navegador que la mantenga encendida y se suelta
+// a los cinco minutos sin tocar nada ni cantar (o al salir de la página, que lo hace el propio navegador).
+let wake = null, wakeBusy = false, wakeUntil = 0;
+async function keepAwake() {
+  wakeUntil = Date.now() + 5 * 60e3;
+  if (wake || wakeBusy || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  wakeBusy = true;
+  try { wake = await navigator.wakeLock.request('screen'); wake.onrelease = () => { wake = null; }; } catch {}
+  wakeBusy = false;
+}
+
 // ---------- Interfaz ----------
 function say(t) { $('msg').textContent = t; }
 function renderHeader() {
   $('tVal').textContent = (tr() > 0 ? '+' : '') + tr();
-  $('rangeTxt').textContent = `Range: ${noteName(song.lo + tr())} – ${noteName(song.hi + tr())}`;
+  $('rangeTxt').textContent = `· from ${noteName(song.lo + tr())} to ${noteName(song.hi + tr())}`;
 }
 function renderChips() {
   const n = song.phrases.length;
   $('phrases').innerHTML = song.phrases.map((p, i) =>
     `<span class="chip ${i >= sel.i && i < sel.i + sel.len ? 'sel' : ''} ${(opts.best[`${song.id}:${i}:1`] || 0) >= 80 ? 'done' : ''}" data-i="${i}">${i + 1}</span>`).join('');
-  $('lenVal').textContent = sel.len;
-  $('lenDown').disabled = sel.len <= 1; $('lenUp').disabled = sel.len >= n;
   $('lenAll').classList.toggle('sel', sel.len === n);
+  const c = $('phrases').querySelector('.sel'), box = $('phrases');      // con muchas frases la tira se desplaza: la elegida, a la vista
+  if (c && sel.len < n) box.scrollLeft = clamp(box.scrollLeft, c.offsetLeft - box.offsetLeft + c.offsetWidth - box.clientWidth, c.offsetLeft - box.offsetLeft);
 }
 function renderSongs() {
-  const opt = s => `<option value="${s.id}">${esc(s.title)}</option>`, groups = new Map();
+  const groups = new Map();
   for (const s of SONGS) { const g = s.user ? 'Imported' : s.group || 'Getting started'; (groups.get(g) || groups.set(g, []).get(g)).push(s); }
-  $('song').innerHTML = [...groups].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(opt).join('')}</optgroup>`).join('');
-  $('song').value = song.id;
-  $('delSong').hidden = !song.user; $('delSong').classList.remove('arm'); $('delSong').textContent = 'Delete';
+  $('songList').innerHTML = [...groups].map(([g, list], k) => `<details ${k === 0 || list.includes(song) ? 'open' : ''}><summary>${esc(g)} · ${list.length}</summary>` +
+    list.map(s => `<button class="it ${s === song ? 'sel' : ''}" data-id="${esc(s.id)}">${esc(s.title)}</button>`).join('') + '</details>').join('');
+  if (!game) $('songTitle').textContent = song.title;
+  $('delSong').hidden = !song.user; $('delSong').classList.remove('arm'); $('delSong').textContent = 'Delete this song';
 }
 function selectSong(id) {
   stop(); song = SONGS.find(s => s.id === id) || SONGS[0]; opts.song = song.id; save();
@@ -1703,43 +1846,51 @@ function selectSong(id) {
 }
 // ---------- Modo juego ----------
 function renderGame() {
-  const st = opts.game.stars, open = i => i === 0 || !!st[LEVELS[i - 1].id];
+  const st = opts.game.stars, open = i => i === 0 || !!st[LEVELS[i - 1].id], i = game.i;
   $('gLevels').innerHTML = GT.stages.map((name, s) => `<div class="row"><span class="lbl">${name}</span><div class="chips">` +
     LEVELS.map((l, i) => l.st !== s ? '' : `<span class="chip ${i === game.i ? 'sel' : ''} ${open(i) ? '' : 'lock'}" data-i="${i}"${open(i) ? '' : ` title="${GT.locked}"`}>${i + 1}` +
       (st[l.id] ? ` <span class="st">${'★'.repeat(st[l.id])}</span>` : '') + '</span>').join('') + '</div></div>').join('');
-  $('gHint').innerHTML = `<b>${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}.</b> ${esc(GT.hints[game.i])} <small>${song.notes.length <= 3 ? GT.needAll : GT.need80}</small>`;
+  $('gName').textContent = GT.stages[song.st];
+  $('gPos').textContent = `${GT.screen} ${i + 1} ${GT.of} ${LEVELS.length} · ${GT.all}`;
+  $('gPrev').disabled = i === 0;
+  $('gNext').disabled = i >= LEVELS.length - 1 || !open(i + 1); $('gNext').title = $('gNext').disabled && i < LEVELS.length - 1 ? GT.locked : '';
+  $('gBar').innerHTML = LEVELS.map((l, k) => `<i class="${k === i ? 'cur' : st[l.id] ? 'done' : ''}"></i>`).join('');
+  $('hintLine').innerHTML = `${esc(GT.hints[i])} <small>${song.notes.length <= 3 ? GT.needAll : GT.need80}</small>`;
 }
 function selectLevel(i) {
   stop(); game = { i }; opts.game.i = i; save();
   song = LEVELS[i]; sel = { i: 0, len: 1 }; part = null; buildSection(); renderHeader(); renderGame();
 }
+const songHint = () => { if (!game) $('hintLine').textContent = opts.listenFirst ? 'Listen to the melody, then sing along with it.' : 'Sing the melody. Press “Listen” if you want to hear it first.'; };
 function setMode(m) {
   opts.mode = m; save(); document.body.classList.toggle('game', m === 'game');
   for (const b of $('mode').children) b.classList.toggle('sel', b.dataset.m === m);
   if (m === 'game') selectLevel(clamp(opts.game.i || 0, 0, LEVELS.length - 1));
-  else { game = null; selectSong(opts.song); }
+  else { game = null; selectSong(opts.song); songHint(); }
 }
 // Tras cada toma: con 3 notas o menos hay que afinarlas todas; con más, el 80 %. Las estrellas dependen de la desviación media.
 function gameResult(r) {
   const el = $('result'), i = game.i, lastLv = i === LEVELS.length - 1;
   const pass = r.sung > 0 && r.pct >= (song.notes.length <= 3 ? 100 : 80), stars = !pass ? 0 : r.meanAbs <= 12 ? 3 : r.meanAbs <= 25 ? 2 : 1;
   if (stars > (opts.game.stars[song.id] || 0)) { opts.game.stars[song.id] = stars; save(); }
+  const count = el.querySelector('h2').textContent, tip = el.querySelector('.tip');
   el.querySelector('h2').innerHTML = pass ? `${GT.pass} <span class="st">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>` : GT.fail;
-  const tip = el.querySelector('.tip');
   if (pass) tip.textContent = lastLv ? GT.allDone : GT.passTip; else if (r.pct >= 80) tip.textContent = GT.almost;
+  tip.textContent = count + '. ' + tip.textContent;
   const again = $('again').textContent, hear = $('hear').textContent;
-  el.querySelector('.row').innerHTML = `<button id="again">${again}</button><button id="hear">${hear}</button>` +
-    (pass ? `<button id="next" class="primary">${lastLv ? GT.toSongs : GT.next}</button>` : '');
-  $('again').onclick = () => start('both'); $('hear').onclick = () => start('listen');
-  if (pass) $('next').onclick = () => { if (lastLv) setMode('song'); else { selectLevel(i + 1); $('gamePanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); start('both'); } };
+  el.querySelector('.acts').innerHTML = pass ? `<button id="next" class="primary">${lastLv ? GT.toSongs : GT.next}</button><button id="again">${again}</button>` :
+    `<button id="again" class="primary">${again}</button><button id="hear">${hear}</button>`;
+  $('again').onclick = () => start('both');
+  if (pass) $('next').onclick = () => { if (lastLv) setMode('song'); else { selectLevel(i + 1); start('both'); } };
+  else $('hear').onclick = () => start('listen');
   renderGame();
-  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });      // en el móvil el resultado queda fuera de la vista
 }
 function syncSettings() {
   $('speeds').innerHTML = SPEEDS.map(v => `<button class="${v === opts.tempo ? 'sel' : ''}" data-v="${v}">${v / 100}×</button>`).join('');
-  $('loop').classList.toggle('sel', !!opts.loop); $('countIn').value = opts.countIn;
-  $('trainer').classList.toggle('sel', !!opts.trainer); $('sound').value = opts.sound;
-  $('tol').value = opts.tol; $('tolV').textContent = '±' + opts.tol + ' cents';
+  $('countIn').value = opts.countIn; $('sound').value = opts.sound;
+  $('loop').checked = !!opts.loop; $('trainer').checked = !!opts.trainer; $('hearFirst').checked = !!opts.listenFirst;
+  const tv = [75, 50, 30].reduce((a, b) => Math.abs(b - opts.tol) < Math.abs(a - opts.tol) ? b : a);       // el escalón más cercano a la tolerancia guardada
+  for (const b of $('tolSeg').children) b.classList.toggle('sel', +b.dataset.v === tv);
   $('lat').value = opts.lat || 0; $('latV').textContent = (opts.lat || 0) + ' ms';
   for (const k of ['startNote', 'click', 'anyOct', 'agc', 'autoLat']) $(k).checked = !!opts[k];
   $('guideVol').value = opts.guideVol; $('guideV').textContent = opts.guideVol ? opts.guideVol + ' %' : 'off';
@@ -1751,11 +1902,21 @@ function syncSettings() {
 }
 function init() {
   renderSongs();
-  $('song').onchange = e => selectSong(e.target.value);
+  const sheet = (id, on) => { $(id).hidden = !on; };
+  $('songBtn').onclick = () => { renderSongs(); sheet('songs', true); };
+  $('songList').onclick = e => { const b = e.target.closest('.it'); if (b) { selectSong(b.dataset.id); sheet('songs', false); } };
+  $('moreBtn').onclick = () => sheet('more', true);
+  $('micRow').onclick = () => { sheet('more', false); toggleMicPanel(); };
+  $('gTitle').onclick = () => sheet('levels', true);
+  $('gPrev').onclick = () => selectLevel(game.i - 1); $('gNext').onclick = () => selectLevel(game.i + 1);
+  document.addEventListener('click', e => {          // las hojas se cierran con su ✕ o tocando fuera
+    const o = e.target.closest('.overlay.sh'); if (o && (e.target === o || e.target.closest('[data-close]'))) o.hidden = true;
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') for (const o of document.querySelectorAll('.overlay.sh')) o.hidden = true; });
   $('mode').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== opts.mode) setMode(b.dataset.m); };
-  $('gLevels').onclick = e => { const c = e.target.closest('.chip'); if (c && !c.classList.contains('lock')) selectLevel(+c.dataset.i); };
+  $('gLevels').onclick = e => { const c = e.target.closest('.chip'); if (c && !c.classList.contains('lock')) { selectLevel(+c.dataset.i); sheet('levels', false); } };
   $('impBtn').onclick = () => $('impFile').click();
-  $('impFile').onchange = async e => { const f = e.target.files[0]; if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
+  $('impFile').onchange = async e => { const f = e.target.files[0]; sheet('songs', false); if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
   $('delSong').onclick = () => {          // dos pulsaciones: la primera solo avisa
     const b = $('delSong');
     if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Delete? Press again'; return; }
@@ -1780,29 +1941,36 @@ function init() {
   };
   const shift = d => { stop(); opts.tr[trKey()] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
-  $('fit').onclick = startFit;
-  $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop();
-    if (sel.len >= song.phrases.length) sel.len = 1;      // con la canción entera marcada, tocar una frase deja solo esa
-    sel.i = +c.dataset.i; buildSection(); renderChips(); };
+  $('fit').onclick = () => { sheet('more', false); startFit(); };
+  $('phrases').onclick = e => {          // selección múltiple: las frases marcadas son siempre seguidas, porque se cantan de un tirón
+    const c = e.target.closest('.chip'); if (!c) return; stop();
+    const k = +c.dataset.i, a = sel.i, z = sel.i + sel.len - 1;
+    if (sel.len >= song.phrases.length) { sel.i = k; sel.len = 1; }      // con la canción entera marcada, tocar una frase deja solo esa
+    else if (k < a) { sel.i = k; sel.len = z - k + 1; }                  // fuera de lo marcado: se alarga hasta ella
+    else if (k > z) sel.len = k - a + 1;
+    else if (sel.len === 1) return;                                       // siempre queda una
+    else if (k === a) { sel.i++; sel.len--; }                             // en un extremo: se desmarca
+    else if (k === z) sel.len--;
+    else { sel.i = k; sel.len = 1; }                                      // en medio: queda solo esa
+    buildSection(); renderChips(); };
   const setLen = n => { stop(); sel.len = clamp(n, 1, song.phrases.length); buildSection(); renderChips(); };
-  $('lenDown').onclick = () => setLen(sel.len - 1); $('lenUp').onclick = () => setLen(sel.len + 1);
   $('lenAll').onclick = () => {                 // conmuta: canción entera ↔ tramo de antes (o la primera frase)
     const n = song.phrases.length;
     if (sel.len < n) { part = { ...sel }; sel.i = 0; setLen(n); }
     else { sel.i = part ? part.i : 0; setLen(part ? part.len : 1); }
   };
   $('speeds').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tempo = +b.dataset.v; save(); syncSettings(); };
-  $('loop').onclick = () => { opts.loop = !opts.loop; save(); syncSettings(); };
-  $('trainer').onclick = () => {
-    opts.trainer = !opts.trainer; if (opts.trainer && opts.tempo === 100) opts.tempo = 50;     // el entrenador empieza despacio
+  $('loop').onchange = e => { opts.loop = e.target.checked; save(); };
+  $('hearFirst').onchange = e => { opts.listenFirst = e.target.checked; save(); songHint(); };
+  $('trainer').onchange = e => {
+    opts.trainer = e.target.checked; if (opts.trainer && opts.tempo === 100) opts.tempo = 50;     // el entrenador empieza despacio
     save(); syncSettings();
   };
   $('prog').ontoggle = () => { if ($('prog').open) renderProgress(); };
   $('sound').onchange = e => { opts.sound = e.target.value; save(); if (ctx && opts.sound === 'real') loadBank(); showBank(); };
   $('countIn').onchange = e => { opts.countIn = e.target.value; save(); };
-  $('go').onclick = () => start('both'); $('listen').onclick = () => start('listen'); $('sing').onclick = () => start('sing');
-  $('stop').onclick = stop;
-  $('tol').oninput = e => { opts.tol = +e.target.value; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
+  $('go').onclick = () => run ? stop() : start(first()); $('listen').onclick = () => start('listen');
+  $('tolSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tol = +b.dataset.v; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
   $('lat').oninput = e => { opts.lat = +e.target.value; opts.latHist = []; save(); syncSettings(); if (take && !run) { result = evaluate(take); renderResult(); } };
   $('guideVol').oninput = e => {
     opts.guideVol = +e.target.value; save(); syncSettings();
@@ -1816,16 +1984,28 @@ function init() {
   $('gate').oninput = e => { opts.gate = undb(+e.target.value); save(); syncSettings(); };
   addEventListener('keydown', e => {
     if (e.code !== 'Space' || /INPUT|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)) return;
-    e.preventDefault(); run ? stop() : start('both');
+    e.preventDefault(); run ? stop() : start(first());
   });
   let drag = null;
   cv.onpointerdown = e => { if (!run && view && view.maxScroll > 0) { drag = { x: e.clientX, s: clamp(idleScroll, 0, view.maxScroll) }; cv.setPointerCapture(e.pointerId); } };
   cv.onpointermove = e => { if (drag) idleScroll = clamp(drag.s - (e.clientX - drag.x), 0, view.maxScroll); };
   cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  const keys = $('keys');           // el piano: se toca pulsando o deslizando el dedo por las teclas
+  const press = async e => {
+    if (!view) return;
+    const m = view.hi - Math.floor((e.clientY - keys.getBoundingClientRect().top - view.TOP) / view.rowH);
+    if (m < view.lo || m > view.hi || m === keyDown) return;
+    keyDown = m; await audio(); if (keyDown === m) pianoNote(m);
+  };
+  keys.onpointerdown = e => { keys.setPointerCapture(e.pointerId); press(e); };
+  keys.onpointermove = e => { if (keyDown != null) press(e); };
+  keys.onpointerup = keys.onpointercancel = () => { keyDown = null; };
+  addEventListener('pointerdown', keepAwake); addEventListener('keydown', keepAwake);
+  document.addEventListener('visibilitychange', () => { if (Date.now() < wakeUntil) keepAwake(); });
   buildSection(); renderHeader(); renderChips(); syncSettings(); showBank();
-  setMode(opts.mode === 'game' ? 'game' : 'song');
+  setMode(opts.mode === 'game' || (!opts.mode && NEW) ? 'game' : 'song');
   if (FAKE) say('Test mode: simulated voice (an octave down and with deliberate mistakes).');
-  setInterval(() => { if (run) advance(ctx.currentTime); }, 250);   // por si la pestaña queda en segundo plano
+  setInterval(() => { if (run) { advance(ctx.currentTime); keepAwake(); } else if (wake && Date.now() > wakeUntil) wake.release().catch(() => {}); }, 250);   // por si la pestaña queda en segundo plano
   (function tick() {
     requestAnimationFrame(tick);
     const now = ctx ? ctx.currentTime : 0;
