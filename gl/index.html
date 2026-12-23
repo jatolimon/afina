@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprender a cantar afinado en liña – Afina, app gratuíta</title>
+<meta name="description" content="Afina é unha app web gratuíta para practicar canto: mira a túa voz sobre as notas en tempo real, con cancións, exercicios de voz e progreso. Sen rexistro.">
+<link rel="canonical" href="https://jatolimon.github.io/afina/gl/">
+<link rel="alternate" hreflang="gl" href="https://jatolimon.github.io/afina/gl/">
+<link rel="alternate" hreflang="es" href="https://jatolimon.github.io/afina/es/">
+<link rel="alternate" hreflang="en" href="https://jatolimon.github.io/afina/en/">
+<link rel="alternate" hreflang="pt" href="https://jatolimon.github.io/afina/pt/">
+<link rel="alternate" hreflang="fr" href="https://jatolimon.github.io/afina/fr/">
+<link rel="alternate" hreflang="de" href="https://jatolimon.github.io/afina/de/">
+<link rel="alternate" hreflang="it" href="https://jatolimon.github.io/afina/it/">
+<link rel="alternate" hreflang="x-default" href="https://jatolimon.github.io/afina/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afina">
+<meta property="og:title" content="Aprender a cantar afinado en liña – Afina, app gratuíta">
+<meta property="og:description" content="Afina é unha app web gratuíta para practicar canto: mira a túa voz sobre as notas en tempo real, con cancións, exercicios de voz e progreso. Sen rexistro.">
+<meta property="og:url" content="https://jatolimon.github.io/afina/gl/">
+<meta property="og:image" content="https://jatolimon.github.io/afina/img/og.png">
+<meta property="og:locale" content="gl_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1218">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Afina", "url": "https://jatolimon.github.io/afina/", "description": "Afina é unha app web gratuíta para practicar canto: mira a túa voz sobre as notas en tempo real, con cancións, exercicios de voz e progreso. Sen rexistro.", "applicationCategory": "MusicApplication", "applicationSubCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and microphone access", "isAccessibleForFree": true, "inLanguage": ["en", "es", "gl"], "screenshot": "https://jatolimon.github.io/afina/img/app-gl.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "gl", "mainEntity": [{"@type": "Question", "name": "Afina é de balde?", "acceptedAnswer": {"@type": "Answer", "text": "Si. É gratuíta, sen conta, sen anuncios e sen versión de pagamento."}}, {"@type": "Question", "name": "Hai que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "Non, funciona no navegador. Se queres, podes instalala desde o menú do navegador («Instalar aplicación» ou «Engadir á pantalla de inicio»), e entón tamén funciona sen conexión."}}, {"@type": "Question", "name": "En que dispositivos funciona?", "acceptedAnswer": {"@type": "Answer", "text": "En ordenadores, tabletas e móbiles con micrófono e unha versión actual de Chrome, Edge, Firefox ou Safari."}}, {"@type": "Question", "name": "Grávase a miña voz ou envíase a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "Non. O son analízase en tempo real no teu dispositivo; nin se garda nin se sobe. O teu progreso e as túas cancións importadas almacénanse só no teu navegador."}}, {"@type": "Question", "name": "Non me detecta ben a voz. Que fago?", "acceptedAnswer": {"@type": "Answer", "text": "Usa auriculares, abre «Probar o micro» e preme «Calibrar automaticamente». Canta cunha vogal aberta («aaa» ou «la») e comproba que a barra de nivel chega á zona verde. Se usas uns auriculares Bluetooth, escolle o micrófono do propio dispositivo."}}, {"@type": "Question", "name": "Teño a voz grave e as cancións quédanme altas.", "acceptedAnswer": {"@type": "Answer", "text": "Cántaas unha oitava máis abaixo: Afina acepta calquera oitava por defecto. Tamén podes premer «Axustar á miña voz» ou baixar o ton."}}, {"@type": "Question", "name": "Substitúe a un profesor de canto?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Afina adestra unha soa cousa, dar a nota correcta, e dáche unha referencia obxectiva entre clase e clase. A respiración, o timbre e a saúde vocal apréndense mellor cun profesor."}}, {"@type": "Question", "name": "En que idiomas está?", "acceptedAnswer": {"@type": "Answer", "text": "A app está en galego, castelán e inglés. Esta guía está ademais en portugués, francés, alemán e italiano."}}]}]</script>
+<style>
+  :root { --bg: #0f1218; --panel: #171b24; --panel2: #1f2531; --line: #2b3242; --text: #e9ecf3; --muted: #8f98ad; --accent: #5b9dff; --ok: #3ddc97; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .top, main, footer { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-top: 14px; padding-bottom: 6px; }
+  .brand { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; margin: 0; padding: 0; list-style: none; }
+  .langs a { text-decoration: none; }
+  .langs [aria-current] { color: var(--text); font-weight: 600; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 28px 0 14px; letter-spacing: -.3px; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 48px 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 2px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; color: #c9cfdd; }
+  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 22px 0 26px; }
+  .btn { display: inline-block; background: var(--accent); color: #07111f; font-weight: 650; font-size: 18px; padding: 12px 26px; border-radius: 10px; text-decoration: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 15px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  figure { margin: 18px 0; }
+  .toc { font-size: 15px; color: var(--muted); margin: 26px 0 0; }
+  .toc a { margin-right: 12px; display: inline-block; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  ol.steps { list-style: none; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #07111f; font-weight: 700; text-align: center; line-height: 28px; }
+  ol.steps p { margin: 0; color: #c9cfdd; }
+  dl { margin: 0; }
+  dt { font-weight: 650; margin-top: 18px; }
+  dd { margin: 4px 0 0; color: #c9cfdd; }
+  footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- Generado por tools/guia.py a partir de tools/guia/gl.json: no editar a mano. -->
+<header class="top">
+  <a class="brand" href="../">Afina</a>
+  <nav aria-label="Idioma"><ul class="langs"><li><a href="../gl/" lang="gl" hreflang="gl" aria-current="page">Galego</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li></ul></nav>
+</header>
+<main>
+  <h1>Aprende a cantar afinado desde o navegador</h1>
+  <p class="lead">Afina é un adestrador de afinación gratuíto. Escolle unha canción ou un exercicio de voz, canta ao micrófono e mira a túa voz debuxada sobre as notas en tempo real. Ao rematar diche que notas afinaches e en cales fuches alto ou baixo.</p>
+  <p class="cta"><a class="btn" href="../">Abrir Afina</a><span class="note">De balde · sen conta · sen instalar nada</span></p>
+  <figure><img src="../img/app-gl.png" width="1272" height="1109" alt="Afina mentres se canta: a melodía en bloques azuis, a voz como unha liña verde por riba, coa letra e os acordes" fetchpriority="high"></figure>
+  <p class="toc"><a href="#what">Que fai Afina</a> <a href="#start">Como comezar en cinco pasos</a> <a href="#read">Como ler a pantalla</a> <a href="#sec">Practica por tramos, amodo e en bucle</a> <a href="#ex">Exercicios de voz incluídos</a> <a href="#own">Canta as túas propias cancións</a> <a href="#tips">Consellos para cantar afinado</a> <a href="#faq">Preguntas frecuentes</a></p>
+
+  <h2 id="what">Que fai Afina</h2>
+  <ul>
+<li><b>A túa voz en tempo real:</b> aparece como unha liña sobre a melodía: verde se afinas, amarela se quedas preto e vermella se vas lonxe.</li>
+<li><b>Puntuación en cada toma:</b> notas afinadas, desviación media en cents e, nota a nota, se fuches alto (↑) ou baixo (↓).</li>
+<li><b>Cancións e exercicios:</b> 18 cancións de dominio público e 12 exercicios de voz, con piano, baixo e batería de fondo.</li>
+<li><b>Práctica por tramos:</b> escolle unha frase ou varias, repíteas en bucle e báixalles a velocidade a 0,25×, 0,5× ou 0,75×.</li>
+<li><b>Modo adestrador:</b> comeza amodo e sobe a velocidade cada vez que acertas o 80 % das notas.</li>
+<li><b>Para calquera voz:</b> cambia o ton por semitóns ou deixa que «Axustar á miña voz» centre a canción na túa zona cómoda.</li>
+<li><b>As túas propias cancións:</b> importa ficheiros MIDI, .kar ou UltraStar; os acordes aparecen sobre as notas, así que podes acompañarte coa guitarra.</li>
+<li><b>Privada:</b> o son do micrófono analízase no teu dispositivo e nunca se envía a ningures. Sen conta e sen anuncios.</li>
+<li><b>Sen conexión e instalable:</b> unha vez cargada funciona sen internet, e podes instalala como app no móbil ou no ordenador.</li>
+  </ul>
+
+  <h2 id="start">Como comezar en cinco pasos</h2>
+  <ol class="steps">
+<li><h3>Pon auriculares</h3><p>Con altofalantes, o micrófono oe o acompañamento e a detección confúndese. Mellor con cable; con Bluetooth, a app compensa o atraso despois de cada toma.</p></li>
+<li><h3>Proba o micrófono</h3><p>Preme «Probar o micro» e dá permiso. Canta unha nota: a barra de nivel debe chegar á zona verde. «Calibrar automaticamente» axusta por ti a ganancia e o limiar.</p></li>
+<li><h3>Escolle unha canción e axústaa á túa voz</h3><p>Comeza por «Quecemento · 5 notas» ou «Campanita del lugar». Preme «Axustar á miña voz», mantén un «aaa» cómodo tres segundos e a canción móvese ao teu rexistro.</p></li>
+<li><h3>Escoita e despois canta</h3><p>«Escoitar e cantar» toca o tramo unha vez e despois tócache a ti. Segue as notas e a letra mentres avanza o cursor; a túa voz debúxase en directo.</p></li>
+<li><h3>Le o resultado e repite</h3><p>Verás cantas notas afinaches e un consello. Repite o tramo, ou pasa ao seguinte cando chegues ao 80 %.</p></li>
+  </ol>
+
+  <h2 id="read">Como ler a pantalla</h2>
+  <ul>
+<li>Os bloques azuis son a melodía. Os nomes da esquerda son as notas e as letras de arriba, os acordes.</li>
+<li>A túa voz é a liña fina: verde é afinada, amarela preto e vermella lonxe.</li>
+<li>Ao rematar a toma, cada nota leva unha marca: ✓ afinada, ↑ alta ou ↓ baixa, coa desviación en cents. 100 cents son un semitón.</li>
+<li>Por defecto unha nota conta como afinada se está a menos de ±50 cents. Podes estreitar esa marxe en «Axustes» a medida que mellores.</li>
+<li>Cantar unha oitava por debaixo ou por riba do escrito vale igual: «Aceptar calquera oitava» vén activado.</li>
+  </ul>
+  <figure><img src="../img/result-gl.png" width="1272" height="1335" alt="Resultado dunha toma en Afina: notas afinadas e, nota a nota, se se foi alto ou baixo e cantos cents" loading="lazy"></figure>
+
+  <h2 id="sec">Practica por tramos, amodo e en bucle</h2>
+  <p>As pasaxes difíciles apréndense a anacos. Os botóns numerados a carón de «Tramo» son as frases da canción: toca unha para traballala soa, usa − e + para coller máis ou menos frases, e «Toda» para alternar entre a canción enteira e o tramo no que estabas.</p>
+  <p>«Bucle» repite o tramo ata que premas Parar. «Velocidade» ralentízao todo sen cambiar a altura das notas, e «Adestrador» vai subindo a velocidade por ti segundo melloras. «Progreso» garda as túas tomas dos últimos 14 días e a túa mellor marca en cada tramo.</p>
+
+  <h2 id="ex">Exercicios de voz incluídos</h2>
+  <p>Ademais de cancións, Afina trae patróns clásicos de técnica. Están escritos en Do: usa «Ton» − / + para subilos ou baixalos de semitón en semitón, como faría un profesor ao piano.</p>
+  <ul>
+<li><b>Quecemento · 5 notas:</b> cinco notas arriba e abaixo para poñer a voz en marcha.</li>
+<li><b>Notas longas:</b> soster cada nota sen que caia nin suba.</li>
+<li><b>Intervalos desde Do:</b> saltos desde a segunda ata a oitava, volvendo sempre á mesma nota.</li>
+<li><b>Escala maior:</b> precisión paso a paso ao longo dunha oitava.</li>
+<li><b>Terceiras:</b> saltos pequenos alternados, subindo e baixando.</li>
+<li><b>Arpexos I–IV–V:</b> as notas dos tres acordes básicos dunha tonalidade.</li>
+<li><b>Salto de oitava:</b> un salto grande e unha chegada limpa.</li>
+<li><b>Escala pentatónica:</b> a escala de cinco notas de moitas melodías pop e populares.</li>
+<li><b>Escala menor:</b> a cor do modo menor, coa sétima elevada ao subir.</li>
+<li><b>Semitóns (cromática):</b> os pasos máis pequenos, para afinar o oído.</li>
+<li><b>Escala de nove notas (axilidade):</b> unha escala rápida de ida e volta nunha soa respiración.</li>
+<li><b>Arpexo longo (oitava e media):</b> extensión e axilidade á vez; o máis difícil do grupo.</li>
+  </ul>
+
+  <h2 id="own">Canta as túas propias cancións</h2>
+  <p>«Importar…» abre ficheiros MIDI (.mid, .kar) e UltraStar (.txt). Nun MIDI escolles que pista é a melodía que vas cantar e cales queres oír de fondo; se o ficheiro trae letra, amósase.</p>
+  <p>Afina deduce os acordes das pistas de fondo e amósaos arriba, así que o mesmo ficheiro sérveche para acompañarte coa guitarra ou o piano. Son aproximados.</p>
+  <p>As cancións importadas quedan no teu navegador: non se sobe nada e ninguén máis as ve. Importa só ficheiros que creases ti ou que teñas dereito a usar. Un editor de partituras gratuíto como MuseScore exporta os teus propios arranxos a MIDI, e coleccións como Mutopia Project ofrecen música de dominio público.</p>
+
+  <h2 id="tips">Consellos para cantar afinado</h2>
+  <ul>
+<li><b>Escoita primeiro:</b> pon o tramo con «Só escoitar» e cántao por dentro antes de cantalo en voz alta.</li>
+<li><b>Baixa a velocidade:</b> a 0,5× dáche tempo a oír cada nota e corrixila. A velocidade vén despois.</li>
+<li><b>Traballa en tramos curtos:</b> unha frase repetida cinco veces ensina máis ca a canción enteira unha vez.</li>
+<li><b>Queda na túa zona cómoda:</b> se os agudos che saen forzados, baixa o ton.</li>
+<li><b>Busca o patrón, non só a nota:</b> se sempre quedas baixo nos agudos ou alto nos graves, xa sabes cara a onde apuntar.</li>
+<li><b>Pouco e a miúdo:</b> dez minutos ao día fan máis ca unha hora á semana.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <dl>
+<dt>Afina é de balde?</dt><dd>Si. É gratuíta, sen conta, sen anuncios e sen versión de pagamento.</dd>
+<dt>Hai que instalar algo?</dt><dd>Non, funciona no navegador. Se queres, podes instalala desde o menú do navegador («Instalar aplicación» ou «Engadir á pantalla de inicio»), e entón tamén funciona sen conexión.</dd>
+<dt>En que dispositivos funciona?</dt><dd>En ordenadores, tabletas e móbiles con micrófono e unha versión actual de Chrome, Edge, Firefox ou Safari.</dd>
+<dt>Grávase a miña voz ou envíase a algún sitio?</dt><dd>Non. O son analízase en tempo real no teu dispositivo; nin se garda nin se sobe. O teu progreso e as túas cancións importadas almacénanse só no teu navegador.</dd>
+<dt>Non me detecta ben a voz. Que fago?</dt><dd>Usa auriculares, abre «Probar o micro» e preme «Calibrar automaticamente». Canta cunha vogal aberta («aaa» ou «la») e comproba que a barra de nivel chega á zona verde. Se usas uns auriculares Bluetooth, escolle o micrófono do propio dispositivo.</dd>
+<dt>Teño a voz grave e as cancións quédanme altas.</dt><dd>Cántaas unha oitava máis abaixo: Afina acepta calquera oitava por defecto. Tamén podes premer «Axustar á miña voz» ou baixar o ton.</dd>
+<dt>Substitúe a un profesor de canto?</dt><dd>Non. Afina adestra unha soa cousa, dar a nota correcta, e dáche unha referencia obxectiva entre clase e clase. A respiración, o timbre e a saúde vocal apréndense mellor cun profesor.</dd>
+<dt>En que idiomas está?</dt><dd>A app está en galego, castelán e inglés. Esta guía está ademais en portugués, francés, alemán e italiano.</dd>
+  </dl>
+  <p class="cta"><a class="btn" href="../">Abrir Afina</a><span class="note">De balde · sen conta · sen instalar nada</span></p>
+</main>
+<footer>
+  <p>Afina é un adestrador de afinación gratuíto. Todas as cancións incluídas son de dominio público.</p>
+  <ul class="langs"><li><a href="../gl/" lang="gl" hreflang="gl" aria-current="page">Galego</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li></ul>
+</footer>
+</body>
+</html>

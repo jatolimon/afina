@@ -1,0 +1,92 @@
+{
+  "name": "Português",
+  "og": "pt_BR",
+  "app": "../index.en.html",
+  "shot": "en",
+  "title": "Aprender a cantar afinado online – Afina, app gratuito",
+  "desc": "Afina é um app web gratuito para treinar canto: veja sua voz sobre as notas em tempo real, com músicas, exercícios vocais e progresso. Sem cadastro.",
+  "h1": "Aprenda a cantar afinado direto no navegador",
+  "lead": "Afina é um treinador de afinação gratuito. Escolha uma música ou um exercício vocal, cante no microfone e veja sua voz desenhada sobre as notas em tempo real. No final, ele mostra quais notas saíram afinadas e em quais você ficou acima ou abaixo.",
+  "cta": "Abrir o Afina",
+  "cta_note": "Grátis · sem conta · sem instalar nada",
+  "alt_app": "Afina durante o canto: a melodia em blocos azuis, a voz como uma linha verde por cima, com a letra e os acordes",
+  "alt_result": "Resultado de uma tentativa no Afina: notas afinadas e, nota por nota, se ficou alta ou baixa e quantos cents",
+  "what_h": "O que o Afina faz",
+  "features": [
+    ["Sua voz em tempo real", "ela aparece como uma linha sobre a melodia: verde quando está afinada, amarela quando está perto e vermelha quando está longe."],
+    ["Pontuação a cada tentativa", "notas afinadas, desvio médio em cents e, nota por nota, se você ficou acima (↑) ou abaixo (↓)."],
+    ["Músicas e exercícios", "18 músicas em domínio público e 12 exercícios vocais, com piano, baixo e bateria de acompanhamento."],
+    ["Treino por trechos", "escolha uma frase ou várias, repita em loop e reduza a velocidade para 0,25×, 0,5× ou 0,75×."],
+    ["Modo treinador", "começa devagar e aumenta a velocidade cada vez que você acerta 80 % das notas."],
+    ["Para qualquer voz", "mude o tom por semitons ou deixe “Fit to my voice” centralizar a música na sua região confortável."],
+    ["Suas próprias músicas", "importe arquivos MIDI, .kar ou UltraStar; os acordes aparecem acima das notas, então dá para se acompanhar no violão."],
+    ["Privado", "o som do microfone é analisado no seu aparelho e nunca é enviado para lugar nenhum. Sem conta e sem anúncios."],
+    ["Offline e instalável", "depois de carregado funciona sem internet, e você pode instalar como app no celular ou no computador."]
+  ],
+  "start_h": "Como começar em cinco passos",
+  "steps": [
+    ["Coloque fones de ouvido", "Com caixas de som, o microfone capta o acompanhamento e a detecção se confunde. Fones com fio são melhores; com Bluetooth, o app compensa o atraso depois de cada tentativa."],
+    ["Teste o microfone", "Clique em “Test mic” e permita o acesso. Cante uma nota: a barra de nível deve chegar à zona verde. “Calibrate automatically” ajusta o ganho e o limiar para você."],
+    ["Escolha uma música e ajuste à sua voz", "Comece por “Warm-up · 5 notes” ou “Twinkle, Twinkle, Little Star”. Clique em “Fit to my voice”, sustente um “aaa” confortável por três segundos e a música vai para a sua região."],
+    ["Ouça e depois cante", "“Listen and sing” toca o trecho uma vez e depois é a sua vez. Siga as notas e a letra enquanto o cursor avança; sua voz é desenhada ao vivo."],
+    ["Leia o resultado e repita", "Você vê quantas notas saíram afinadas e uma dica. Repita o trecho, ou passe para o próximo quando chegar a 80 %."]
+  ],
+  "read_h": "Como ler a tela",
+  "read": [
+    "Os blocos azuis são a melodia. Os nomes à esquerda são as notas e as letras no alto, os acordes.",
+    "Sua voz é a linha fina: verde é afinada, amarela perto e vermelha longe.",
+    "Ao terminar, cada nota recebe uma marca: ✓ afinada, ↑ alta ou ↓ baixa, com o desvio em cents. 100 cents equivalem a um semitom.",
+    "Por padrão, uma nota conta como afinada dentro de ±50 cents. Você pode apertar essa margem em “Settings” conforme melhora.",
+    "Cantar uma oitava abaixo ou acima do que está escrito também vale: “Accept any octave” vem ativado."
+  ],
+  "sec_h": "Treine por trechos, devagar e em loop",
+  "sec_p": [
+    "Passagens difíceis se aprendem em pedaços. Os botões numerados ao lado de “Section” são as frases da música: toque em uma para trabalhar só nela, use − e + para pegar mais ou menos frases, e “All” para alternar entre a música inteira e o trecho em que você estava.",
+    "“Loop” repete o trecho até você clicar em Stop. “Speed” deixa tudo mais lento sem mudar a altura das notas, e “Trainer” aumenta a velocidade por você conforme melhora. “Progress” guarda suas tentativas dos últimos 14 dias e sua melhor marca em cada trecho."
+  ],
+  "ex_h": "Exercícios vocais incluídos",
+  "ex_p": "Além de músicas, o Afina traz padrões clássicos de técnica. Estão escritos em Dó: use “Key” − / + para subir ou descer de semitom em semitom, como faria um professor ao piano.",
+  "ex": [
+    ["Warm-up · 5 notes (aquecimento)", "cinco notas subindo e descendo para acordar a voz."],
+    ["Long notes (notas longas)", "sustentar cada nota sem deixar cair nem subir."],
+    ["Intervals from the tonic (intervalos)", "saltos da segunda até a oitava, voltando sempre à mesma nota."],
+    ["Major scale (escala maior)", "precisão passo a passo ao longo de uma oitava."],
+    ["Thirds (terças)", "pequenos saltos alternados, subindo e descendo."],
+    ["Arpeggios I–IV–V (arpejos)", "as notas dos três acordes básicos de uma tonalidade."],
+    ["Octave leap (salto de oitava)", "um salto grande e uma chegada limpa."],
+    ["Pentatonic scale (escala pentatônica)", "a escala de cinco notas de muitas melodias pop e populares."],
+    ["Minor scale (escala menor)", "a cor do modo menor, com a sétima elevada na subida."],
+    ["Semitones (cromática)", "os menores passos, para afinar o ouvido."],
+    ["Nine-note scale (agilidade)", "uma escala rápida de ida e volta em uma só respiração."],
+    ["Long arpeggio (arpejo longo)", "extensão e agilidade ao mesmo tempo; o mais difícil do grupo."]
+  ],
+  "own_h": "Cante suas próprias músicas",
+  "own": [
+    "“Import…” abre arquivos MIDI (.mid, .kar) e UltraStar (.txt). Em um MIDI você escolhe qual faixa é a melodia que vai cantar e quais quer ouvir de acompanhamento; se o arquivo tiver letra, ela aparece.",
+    "O Afina deduz os acordes a partir das faixas de acompanhamento e mostra no alto, então o mesmo arquivo serve para você se acompanhar no violão ou no piano. São aproximados.",
+    "As músicas importadas ficam no seu navegador: nada é enviado e ninguém mais as vê. Importe apenas arquivos que você mesmo criou ou que tem o direito de usar. Um editor de partituras gratuito como o MuseScore exporta seus próprios arranjos para MIDI, e coleções como o Mutopia Project oferecem música em domínio público."
+  ],
+  "tips_h": "Dicas para cantar afinado",
+  "tips": [
+    ["Ouça primeiro", "toque o trecho com “Listen only” e cante mentalmente antes de cantar em voz alta."],
+    ["Diminua a velocidade", "a 0,5× dá tempo de ouvir cada nota e corrigir. A velocidade vem depois."],
+    ["Trabalhe em trechos curtos", "uma frase repetida cinco vezes ensina mais do que a música inteira uma vez."],
+    ["Fique na sua região confortável", "se os agudos saem forçados, abaixe o tom."],
+    ["Procure o padrão, não só a nota", "se você fica sempre baixo nos agudos ou alto nos graves, já sabe para onde mirar."],
+    ["Pouco e sempre", "dez minutos por dia rendem mais do que uma hora por semana."]
+  ],
+  "faq_h": "Perguntas frequentes",
+  "faq": [
+    ["O Afina é gratuito?", "Sim. É gratuito, sem conta, sem anúncios e sem versão paga."],
+    ["Preciso instalar alguma coisa?", "Não, funciona no navegador. Se quiser, você pode instalar pelo menu do navegador (“Instalar app” ou “Adicionar à tela inicial”), e aí também funciona offline."],
+    ["Em quais aparelhos funciona?", "Em computadores, tablets e celulares com microfone e uma versão atual do Chrome, Edge, Firefox ou Safari."],
+    ["Minha voz é gravada ou enviada para algum lugar?", "Não. O som é analisado em tempo real no seu aparelho; não é salvo nem enviado. Seu progresso e suas músicas importadas ficam guardados apenas no seu navegador."],
+    ["Ele não detecta bem a minha voz. O que eu faço?", "Use fones de ouvido, abra “Test mic” e clique em “Calibrate automatically”. Cante com uma vogal aberta (“aaa” ou “la”) e confira se a barra de nível chega à zona verde. Se você usa um fone Bluetooth, escolha o microfone do próprio aparelho."],
+    ["Tenho voz grave e as músicas ficam altas para mim.", "Cante uma oitava abaixo: o Afina aceita qualquer oitava por padrão. Você também pode clicar em “Fit to my voice” ou abaixar o tom."],
+    ["Substitui um professor de canto?", "Não. O Afina treina uma coisa só, acertar a nota, e dá a você uma referência objetiva entre uma aula e outra. Respiração, timbre e saúde vocal se aprendem melhor com um professor."],
+    ["Em quais idiomas está disponível?", "O app está em inglês, espanhol e galego; por isso os nomes dos botões aparecem aqui em inglês. Este guia também está em francês, alemão e italiano."]
+  ],
+  "toc": "Nesta página",
+  "foot": "Afina é um treinador de afinação gratuito. Todas as músicas incluídas estão em domínio público.",
+  "langs_label": "Idioma"
+}

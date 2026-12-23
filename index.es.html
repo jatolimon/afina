@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Afina — prototipo de entonación</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>Afina — entrenador de afinación para aprender a cantar afinado</title>
+<meta name="description" content="Aplicación web gratuita para aprender a cantar afinado: canta canciones y ejercicios de voz, ve tu voz sobre las notas en tiempo real y corrige la entonación. Sin registro ni instalación.">
+<link rel="canonical" href="https://jatolimon.github.io/afina/index.es.html">
+<link rel="alternate" hreflang="gl" href="https://jatolimon.github.io/afina/">
+<link rel="alternate" hreflang="es" href="https://jatolimon.github.io/afina/index.es.html">
+<link rel="alternate" hreflang="en" href="https://jatolimon.github.io/afina/index.en.html">
+<link rel="alternate" hreflang="x-default" href="https://jatolimon.github.io/afina/index.en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afina">
+<meta property="og:title" content="Afina — entrenador de afinación para aprender a cantar afinado">
+<meta property="og:description" content="Aplicación web gratuita para aprender a cantar afinado: canta canciones y ejercicios de voz, ve tu voz sobre las notas en tiempo real y corrige la entonación. Sin registro ni instalación.">
+<meta property="og:url" content="https://jatolimon.github.io/afina/index.es.html">
+<meta property="og:image" content="https://jatolimon.github.io/afina/img/og.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.es.webmanifest">
 <meta name="theme-color" content="#0f1218">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -107,6 +121,7 @@
   .grid label.chk { flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
   input[type=range] { width: 100%; accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  a { color: var(--accent); }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 7px 12px; border-top: 1px solid var(--line); }
   .legend i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 </style>
@@ -114,7 +129,7 @@
 <body>
 <main>
   <header>
-    <h1>Afina <small>prototipo</small></h1>
+    <h1>Afina <small>entrenador de afinación</small></h1>
     <button class="mic" id="micBtn" title="Probar y calibrar el micro"><span class="dot" id="micDot"></span><span id="micLabel">Probar micro</span>
       <span class="meter"><i id="meterBar"></i></span></button>
   </header>
@@ -215,6 +230,7 @@
   <p class="hint">Usa auriculares: si los acordes suenan por el altavoz, el micro los capta y la detección falla.
     Mejor con cable; con Bluetooth el sonido llega con retraso, que la app compensa sola tras cada toma.
     Si no te detecta bien, pulsa «Probar micro» arriba a la derecha. Barra espaciadora: empezar / parar.</p>
+  <p class="hint"><a href="es/">Guía de uso</a> · <a href="./" lang="gl" hreflang="gl">Galego</a> · <b>Castellano</b> · <a href="index.en.html" lang="en" hreflang="en">English</a></p>
 </main>
 
 <div class="overlay" id="imp" hidden>
@@ -262,6 +278,51 @@ const SONG_DEFS = [
             'G3/.5 G3/.5 G4 E4 C4 B3 A3 | F4/.5 F4/.5 E4 C4 D4 C4/3',
     chords: 'C/3 C/3 G/3 G/3 C/3 C/3 F/3 C/2 G/1 C/3', phrases: [6, 6, 7, 6],
     lyrics: 'Cum- ple- a- ños fe- liz | cum- ple- a- ños fe- liz | te de- se- a- mos to- dos | cum- ple- a- ños fe- liz' },
+  // Ejercicios de técnica vocal: patrones genéricos (escalas, arpegios, intervalos). La letra son los nombres de las notas en Do.
+  { id: 'exlong', title: 'Notas largas (sostener el tono)', group: 'Ejercicios de voz', bpm: 72, bpb: 4, start: 0,
+    melody: 'C4/3 -/1 | E4/3 -/1 | G4/3 -/1 | E4/3 -/1 | C4/3 -/1',
+    chords: 'C/4 C/4 C/4 C/4 C/4', phrases: [1, 1, 1, 1, 1],
+    lyrics: 'Do | Mi | Sol | Mi | Do' },
+  { id: 'exint', title: 'Intervalos desde Do', group: 'Ejercicios de voz', bpm: 84, bpb: 4, start: 0,
+    melody: 'C4 D4 C4/2 | C4 E4 C4/2 | C4 F4 C4/2 | C4 G4 C4/2 | C4 A4 C4/2 | C4 B4 C4/2 | C4 C5 C4/2',
+    chords: 'C/4 | C/4 | C/1 F/1 C/2 | C/4 | C/1 F/1 C/2 | C/1 G/1 C/2 | C/4', phrases: [3, 3, 3, 3, 3, 3, 3],
+    lyrics: 'Do Re Do | Do Mi Do | Do Fa Do | Do Sol Do | Do La Do | Do Si Do | Do Do Do' },
+  { id: 'exscale', title: 'Escala mayor', group: 'Ejercicios de voz', bpm: 88, bpb: 4, start: 0,
+    melody: 'C4 D4 E4 F4 G4 A4 B4 C5/3 -/2 | C5 B4 A4 G4 F4 E4 D4 C4/3 -/2',
+    chords: 'C/4 G7/3 C/5 | C/1 G/1 F/1 C/1 F/1 C/1 G7/1 C/5', phrases: [8, 8],
+    lyrics: 'Do Re Mi Fa Sol La Si Do | Do Si La Sol Fa Mi Re Do' },
+  { id: 'exthirds', title: 'Terceras', group: 'Ejercicios de voz', bpm: 92, bpb: 4, start: 0,
+    melody: 'C4 E4 D4 F4 E4 G4/2 - | G4 E4 F4 D4 E4 C4/2 -',
+    chords: 'C/2 G7/2 C/4 | C/2 G7/2 C/4', phrases: [6, 6],
+    lyrics: 'Do Mi Re Fa Mi Sol | Sol Mi Fa Re Mi Do' },
+  { id: 'exarp', title: 'Arpegios I–IV–V', group: 'Ejercicios de voz', bpm: 88, bpb: 4, start: 0,
+    melody: 'C4 E4 G4 C5 G4 E4 C4/2 | C4 F4 A4 C5 A4 F4 C4/2 | B3 D4 G4 B4 G4 D4 B3/2 | C4 E4 G4 C5 G4 E4 C4/2',
+    chords: 'C/8 F/8 G/8 C/8', phrases: [7, 7, 7, 7],
+    lyrics: 'Do Mi Sol Do Sol Mi Do | Do Fa La Do La Fa Do | Si Re Sol Si Sol Re Si | Do Mi Sol Do Sol Mi Do' },
+  { id: 'exoct', title: 'Salto de octava', group: 'Ejercicios de voz', bpm: 80, bpb: 4, start: 0,
+    melody: 'C4/2 C5/2 C4/2 -/2 | C4 C5/2 G4 E4 C4/2 -',
+    chords: 'C/8 C/8', phrases: [3, 5],
+    lyrics: 'Do Do Do | Do Do Sol Mi Do' },
+  { id: 'expenta', title: 'Escala pentatónica', group: 'Ejercicios de voz', bpm: 92, bpb: 4, start: 0,
+    melody: 'C4 D4 E4 G4 A4 C5/2 - | C5 A4 G4 E4 D4 C4/2 -',
+    chords: 'C/4 Am/1 C/3 | C/1 Am/1 C/6', phrases: [6, 6],
+    lyrics: 'Do Re Mi Sol La Do | Do La Sol Mi Re Do' },
+  { id: 'exminor', title: 'Escala menor', group: 'Ejercicios de voz', bpm: 88, bpb: 4, start: 0,
+    melody: 'A3 B3 C4 D4 E4 F4 G#4 A4/3 -/2 | A4 G4 F4 E4 D4 C4 B3 A3/3 -/2',
+    chords: 'Am/4 E7/3 Am/5 | Am/1 C/1 Dm/1 Am/1 Dm/1 Am/1 E7/1 Am/5', phrases: [8, 8],
+    lyrics: 'La Si Do Re Mi Fa Sol♯ La | La Sol Fa Mi Re Do Si La' },
+  { id: 'exchrom', title: 'Semitonos (cromática)', group: 'Ejercicios de voz', bpm: 76, bpb: 4, start: 0,
+    melody: 'C4 C#4 D4 D#4 E4/2 -/2 | E4 Eb4 D4 Db4 C4/2 -/2',
+    chords: 'C/8 C/8', phrases: [5, 5],
+    lyrics: 'Do Do♯ Re Re♯ Mi | Mi Mi♭ Re Re♭ Do' },
+  { id: 'exnine', title: 'Escala de nueve notas (agilidad)', group: 'Ejercicios de voz', bpm: 76, bpb: 4, start: 0,
+    melody: 'C4/.5 D4/.5 E4/.5 F4/.5 G4/.5 A4/.5 B4/.5 C5/.5 D5/.5 C5/.5 B4/.5 A4/.5 G4/.5 F4/.5 E4/.5 D4/.5 C4/2 -/2',
+    chords: 'C/3 G7/2 F/1 G7/1 C/5', phrases: [17],
+    lyrics: 'Do Re Mi Fa Sol La Si Do Re Do Si La Sol Fa Mi Re Do' },
+  { id: 'exross', title: 'Arpegio largo (octava y media)', group: 'Ejercicios de voz', bpm: 76, bpb: 4, start: 0,
+    melody: 'C4/.5 E4/.5 G4/.5 C5/.5 E5/.5 G5/.5 F5/.5 D5/.5 B4/.5 G4/.5 F4/.5 D4/.5 C4/2',
+    chords: 'C/3 G7/3 C/2', phrases: [13],
+    lyrics: 'Do Mi Sol Do Mi Sol Fa Re Si Sol Fa Re Do' },
   /* Desactivada: la variante tradicional no convenció. Para recuperarla, quitar este comentario.
   // Melodía tradicional irlandesa (dominio público), también conocida como «Kilgary Mountain». Sin letra.
   { id: 'whiskey', title: 'Whiskey in the Jar (tradicional irlandesa)', group: 'Tradicionales', bpm: 108, bpb: 4, start: 3.5,

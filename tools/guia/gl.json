@@ -1,0 +1,92 @@
+{
+  "name": "Galego",
+  "og": "gl_ES",
+  "app": "../",
+  "shot": "gl",
+  "title": "Aprender a cantar afinado en liña – Afina, app gratuíta",
+  "desc": "Afina é unha app web gratuíta para practicar canto: mira a túa voz sobre as notas en tempo real, con cancións, exercicios de voz e progreso. Sen rexistro.",
+  "h1": "Aprende a cantar afinado desde o navegador",
+  "lead": "Afina é un adestrador de afinación gratuíto. Escolle unha canción ou un exercicio de voz, canta ao micrófono e mira a túa voz debuxada sobre as notas en tempo real. Ao rematar diche que notas afinaches e en cales fuches alto ou baixo.",
+  "cta": "Abrir Afina",
+  "cta_note": "De balde · sen conta · sen instalar nada",
+  "alt_app": "Afina mentres se canta: a melodía en bloques azuis, a voz como unha liña verde por riba, coa letra e os acordes",
+  "alt_result": "Resultado dunha toma en Afina: notas afinadas e, nota a nota, se se foi alto ou baixo e cantos cents",
+  "what_h": "Que fai Afina",
+  "features": [
+    ["A túa voz en tempo real", "aparece como unha liña sobre a melodía: verde se afinas, amarela se quedas preto e vermella se vas lonxe."],
+    ["Puntuación en cada toma", "notas afinadas, desviación media en cents e, nota a nota, se fuches alto (↑) ou baixo (↓)."],
+    ["Cancións e exercicios", "18 cancións de dominio público e 12 exercicios de voz, con piano, baixo e batería de fondo."],
+    ["Práctica por tramos", "escolle unha frase ou varias, repíteas en bucle e báixalles a velocidade a 0,25×, 0,5× ou 0,75×."],
+    ["Modo adestrador", "comeza amodo e sobe a velocidade cada vez que acertas o 80 % das notas."],
+    ["Para calquera voz", "cambia o ton por semitóns ou deixa que «Axustar á miña voz» centre a canción na túa zona cómoda."],
+    ["As túas propias cancións", "importa ficheiros MIDI, .kar ou UltraStar; os acordes aparecen sobre as notas, así que podes acompañarte coa guitarra."],
+    ["Privada", "o son do micrófono analízase no teu dispositivo e nunca se envía a ningures. Sen conta e sen anuncios."],
+    ["Sen conexión e instalable", "unha vez cargada funciona sen internet, e podes instalala como app no móbil ou no ordenador."]
+  ],
+  "start_h": "Como comezar en cinco pasos",
+  "steps": [
+    ["Pon auriculares", "Con altofalantes, o micrófono oe o acompañamento e a detección confúndese. Mellor con cable; con Bluetooth, a app compensa o atraso despois de cada toma."],
+    ["Proba o micrófono", "Preme «Probar o micro» e dá permiso. Canta unha nota: a barra de nivel debe chegar á zona verde. «Calibrar automaticamente» axusta por ti a ganancia e o limiar."],
+    ["Escolle unha canción e axústaa á túa voz", "Comeza por «Quecemento · 5 notas» ou «Campanita del lugar». Preme «Axustar á miña voz», mantén un «aaa» cómodo tres segundos e a canción móvese ao teu rexistro."],
+    ["Escoita e despois canta", "«Escoitar e cantar» toca o tramo unha vez e despois tócache a ti. Segue as notas e a letra mentres avanza o cursor; a túa voz debúxase en directo."],
+    ["Le o resultado e repite", "Verás cantas notas afinaches e un consello. Repite o tramo, ou pasa ao seguinte cando chegues ao 80 %."]
+  ],
+  "read_h": "Como ler a pantalla",
+  "read": [
+    "Os bloques azuis son a melodía. Os nomes da esquerda son as notas e as letras de arriba, os acordes.",
+    "A túa voz é a liña fina: verde é afinada, amarela preto e vermella lonxe.",
+    "Ao rematar a toma, cada nota leva unha marca: ✓ afinada, ↑ alta ou ↓ baixa, coa desviación en cents. 100 cents son un semitón.",
+    "Por defecto unha nota conta como afinada se está a menos de ±50 cents. Podes estreitar esa marxe en «Axustes» a medida que mellores.",
+    "Cantar unha oitava por debaixo ou por riba do escrito vale igual: «Aceptar calquera oitava» vén activado."
+  ],
+  "sec_h": "Practica por tramos, amodo e en bucle",
+  "sec_p": [
+    "As pasaxes difíciles apréndense a anacos. Os botóns numerados a carón de «Tramo» son as frases da canción: toca unha para traballala soa, usa − e + para coller máis ou menos frases, e «Toda» para alternar entre a canción enteira e o tramo no que estabas.",
+    "«Bucle» repite o tramo ata que premas Parar. «Velocidade» ralentízao todo sen cambiar a altura das notas, e «Adestrador» vai subindo a velocidade por ti segundo melloras. «Progreso» garda as túas tomas dos últimos 14 días e a túa mellor marca en cada tramo."
+  ],
+  "ex_h": "Exercicios de voz incluídos",
+  "ex_p": "Ademais de cancións, Afina trae patróns clásicos de técnica. Están escritos en Do: usa «Ton» − / + para subilos ou baixalos de semitón en semitón, como faría un profesor ao piano.",
+  "ex": [
+    ["Quecemento · 5 notas", "cinco notas arriba e abaixo para poñer a voz en marcha."],
+    ["Notas longas", "soster cada nota sen que caia nin suba."],
+    ["Intervalos desde Do", "saltos desde a segunda ata a oitava, volvendo sempre á mesma nota."],
+    ["Escala maior", "precisión paso a paso ao longo dunha oitava."],
+    ["Terceiras", "saltos pequenos alternados, subindo e baixando."],
+    ["Arpexos I–IV–V", "as notas dos tres acordes básicos dunha tonalidade."],
+    ["Salto de oitava", "un salto grande e unha chegada limpa."],
+    ["Escala pentatónica", "a escala de cinco notas de moitas melodías pop e populares."],
+    ["Escala menor", "a cor do modo menor, coa sétima elevada ao subir."],
+    ["Semitóns (cromática)", "os pasos máis pequenos, para afinar o oído."],
+    ["Escala de nove notas (axilidade)", "unha escala rápida de ida e volta nunha soa respiración."],
+    ["Arpexo longo (oitava e media)", "extensión e axilidade á vez; o máis difícil do grupo."]
+  ],
+  "own_h": "Canta as túas propias cancións",
+  "own": [
+    "«Importar…» abre ficheiros MIDI (.mid, .kar) e UltraStar (.txt). Nun MIDI escolles que pista é a melodía que vas cantar e cales queres oír de fondo; se o ficheiro trae letra, amósase.",
+    "Afina deduce os acordes das pistas de fondo e amósaos arriba, así que o mesmo ficheiro sérveche para acompañarte coa guitarra ou o piano. Son aproximados.",
+    "As cancións importadas quedan no teu navegador: non se sobe nada e ninguén máis as ve. Importa só ficheiros que creases ti ou que teñas dereito a usar. Un editor de partituras gratuíto como MuseScore exporta os teus propios arranxos a MIDI, e coleccións como Mutopia Project ofrecen música de dominio público."
+  ],
+  "tips_h": "Consellos para cantar afinado",
+  "tips": [
+    ["Escoita primeiro", "pon o tramo con «Só escoitar» e cántao por dentro antes de cantalo en voz alta."],
+    ["Baixa a velocidade", "a 0,5× dáche tempo a oír cada nota e corrixila. A velocidade vén despois."],
+    ["Traballa en tramos curtos", "unha frase repetida cinco veces ensina máis ca a canción enteira unha vez."],
+    ["Queda na túa zona cómoda", "se os agudos che saen forzados, baixa o ton."],
+    ["Busca o patrón, non só a nota", "se sempre quedas baixo nos agudos ou alto nos graves, xa sabes cara a onde apuntar."],
+    ["Pouco e a miúdo", "dez minutos ao día fan máis ca unha hora á semana."]
+  ],
+  "faq_h": "Preguntas frecuentes",
+  "faq": [
+    ["Afina é de balde?", "Si. É gratuíta, sen conta, sen anuncios e sen versión de pagamento."],
+    ["Hai que instalar algo?", "Non, funciona no navegador. Se queres, podes instalala desde o menú do navegador («Instalar aplicación» ou «Engadir á pantalla de inicio»), e entón tamén funciona sen conexión."],
+    ["En que dispositivos funciona?", "En ordenadores, tabletas e móbiles con micrófono e unha versión actual de Chrome, Edge, Firefox ou Safari."],
+    ["Grávase a miña voz ou envíase a algún sitio?", "Non. O son analízase en tempo real no teu dispositivo; nin se garda nin se sobe. O teu progreso e as túas cancións importadas almacénanse só no teu navegador."],
+    ["Non me detecta ben a voz. Que fago?", "Usa auriculares, abre «Probar o micro» e preme «Calibrar automaticamente». Canta cunha vogal aberta («aaa» ou «la») e comproba que a barra de nivel chega á zona verde. Se usas uns auriculares Bluetooth, escolle o micrófono do propio dispositivo."],
+    ["Teño a voz grave e as cancións quédanme altas.", "Cántaas unha oitava máis abaixo: Afina acepta calquera oitava por defecto. Tamén podes premer «Axustar á miña voz» ou baixar o ton."],
+    ["Substitúe a un profesor de canto?", "Non. Afina adestra unha soa cousa, dar a nota correcta, e dáche unha referencia obxectiva entre clase e clase. A respiración, o timbre e a saúde vocal apréndense mellor cun profesor."],
+    ["En que idiomas está?", "A app está en galego, castelán e inglés. Esta guía está ademais en portugués, francés, alemán e italiano."]
+  ],
+  "toc": "Nesta páxina",
+  "foot": "Afina é un adestrador de afinación gratuíto. Todas as cancións incluídas son de dominio público.",
+  "langs_label": "Idioma"
+}

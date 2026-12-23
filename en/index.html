@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn to sing in tune online – Afina, free pitch trainer</title>
+<meta name="description" content="Afina is a free web app for singing practice: see your voice against the notes in real time, with songs, vocal exercises and progress tracking. No sign-up.">
+<link rel="canonical" href="https://jatolimon.github.io/afina/en/">
+<link rel="alternate" hreflang="gl" href="https://jatolimon.github.io/afina/gl/">
+<link rel="alternate" hreflang="es" href="https://jatolimon.github.io/afina/es/">
+<link rel="alternate" hreflang="en" href="https://jatolimon.github.io/afina/en/">
+<link rel="alternate" hreflang="pt" href="https://jatolimon.github.io/afina/pt/">
+<link rel="alternate" hreflang="fr" href="https://jatolimon.github.io/afina/fr/">
+<link rel="alternate" hreflang="de" href="https://jatolimon.github.io/afina/de/">
+<link rel="alternate" hreflang="it" href="https://jatolimon.github.io/afina/it/">
+<link rel="alternate" hreflang="x-default" href="https://jatolimon.github.io/afina/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afina">
+<meta property="og:title" content="Learn to sing in tune online – Afina, free pitch trainer">
+<meta property="og:description" content="Afina is a free web app for singing practice: see your voice against the notes in real time, with songs, vocal exercises and progress tracking. No sign-up.">
+<meta property="og:url" content="https://jatolimon.github.io/afina/en/">
+<meta property="og:image" content="https://jatolimon.github.io/afina/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1218">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Afina", "url": "https://jatolimon.github.io/afina/index.en.html", "description": "Afina is a free web app for singing practice: see your voice against the notes in real time, with songs, vocal exercises and progress tracking. No sign-up.", "applicationCategory": "MusicApplication", "applicationSubCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and microphone access", "isAccessibleForFree": true, "inLanguage": ["en", "es", "gl"], "screenshot": "https://jatolimon.github.io/afina/img/app-en.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is Afina free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, with no account, no ads and no paid version."}}, {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No, it runs in the browser. If you like, you can install it from the browser menu (“Install app” or “Add to Home Screen”), and it also works offline."}}, {"@type": "Question", "name": "Which devices does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "On computers, tablets and phones with a microphone and a current version of Chrome, Edge, Firefox or Safari."}}, {"@type": "Question", "name": "Is my voice recorded or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The sound is analysed in real time on your device; it is not saved or uploaded. Your progress and your imported songs are stored only in your browser."}}, {"@type": "Question", "name": "It does not detect my voice well. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "Use headphones, open “Test mic” and run “Calibrate automatically”. Sing on an open vowel (“aah” or “la”) and check that the level bar reaches the green zone. If you use a Bluetooth headset, choose the device’s own microphone."}}, {"@type": "Question", "name": "I have a low voice and the songs are too high for me.", "acceptedAnswer": {"@type": "Answer", "text": "Sing them an octave lower: Afina accepts any octave by default. You can also press “Fit to my voice” or lower the key."}}, {"@type": "Question", "name": "Can it replace a singing teacher?", "acceptedAnswer": {"@type": "Answer", "text": "No. Afina trains one thing, singing the right pitch, and gives you objective feedback between lessons. Breathing, tone and vocal health are best learned with a teacher."}}, {"@type": "Question", "name": "Which languages is it available in?", "acceptedAnswer": {"@type": "Answer", "text": "The app is available in English, Spanish and Galician. This guide is also available in Portuguese, French, German and Italian."}}]}]</script>
+<style>
+  :root { --bg: #0f1218; --panel: #171b24; --panel2: #1f2531; --line: #2b3242; --text: #e9ecf3; --muted: #8f98ad; --accent: #5b9dff; --ok: #3ddc97; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .top, main, footer { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-top: 14px; padding-bottom: 6px; }
+  .brand { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; margin: 0; padding: 0; list-style: none; }
+  .langs a { text-decoration: none; }
+  .langs [aria-current] { color: var(--text); font-weight: 600; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 28px 0 14px; letter-spacing: -.3px; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 48px 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 2px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; color: #c9cfdd; }
+  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 22px 0 26px; }
+  .btn { display: inline-block; background: var(--accent); color: #07111f; font-weight: 650; font-size: 18px; padding: 12px 26px; border-radius: 10px; text-decoration: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 15px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  figure { margin: 18px 0; }
+  .toc { font-size: 15px; color: var(--muted); margin: 26px 0 0; }
+  .toc a { margin-right: 12px; display: inline-block; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  ol.steps { list-style: none; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 58px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #07111f; font-weight: 700; text-align: center; line-height: 28px; }
+  ol.steps p { margin: 0; color: #c9cfdd; }
+  dl { margin: 0; }
+  dt { font-weight: 650; margin-top: 18px; }
+  dd { margin: 4px 0 0; color: #c9cfdd; }
+  footer { margin-top: 56px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- Generado por tools/guia.py a partir de tools/guia/en.json: no editar a mano. -->
+<header class="top">
+  <a class="brand" href="../index.en.html">Afina</a>
+  <nav aria-label="Language"><ul class="langs"><li><a href="../gl/" lang="gl" hreflang="gl">Galego</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../en/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li></ul></nav>
+</header>
+<main>
+  <h1>Learn to sing in tune, right in your browser</h1>
+  <p class="lead">Afina is a free pitch trainer. Choose a song or a vocal exercise, sing into your microphone and watch your voice drawn over the notes in real time. When you finish, it tells you which notes were in tune and which were sharp or flat.</p>
+  <p class="cta"><a class="btn" href="../index.en.html">Open Afina</a><span class="note">Free · no account · nothing to install</span></p>
+  <figure><img src="../img/app-en.png" width="1272" height="1109" alt="Afina while singing: the melody as blue blocks, the voice as a green line over them, with lyrics and chords" fetchpriority="high"></figure>
+  <p class="toc"><a href="#what">What Afina does</a> <a href="#start">How to start in five steps</a> <a href="#read">Reading the screen</a> <a href="#sec">Practise in sections, slowly and on repeat</a> <a href="#ex">Vocal exercises included</a> <a href="#own">Sing your own songs</a> <a href="#tips">Tips for singing in tune</a> <a href="#faq">Frequently asked questions</a></p>
+
+  <h2 id="what">What Afina does</h2>
+  <ul>
+<li><b>Real-time pitch display:</b> your voice appears as a line over the melody: green when in tune, yellow when close, red when far off.</li>
+<li><b>A score for every take:</b> notes in tune, average deviation in cents and, note by note, whether you were sharp (↑) or flat (↓).</li>
+<li><b>Songs and exercises:</b> 18 public-domain songs and 12 vocal exercises, with piano, bass and drums as backing.</li>
+<li><b>Practice in sections:</b> pick one phrase or several, loop them and slow them down to 0.25×, 0.5× or 0.75×.</li>
+<li><b>Trainer mode:</b> starts slowly and speeds up each time you get 80 % of the notes right.</li>
+<li><b>Any voice:</b> change the key by semitones, or let “Fit to my voice” centre the song on your comfortable range.</li>
+<li><b>Your own songs:</b> import MIDI, .kar or UltraStar files; the chords are shown above the notes, so you can play along on guitar.</li>
+<li><b>Private:</b> the sound from your microphone is analysed on your device and never uploaded. No account and no ads.</li>
+<li><b>Offline and installable:</b> once loaded it works without a connection, and you can install it as an app on your phone or computer.</li>
+  </ul>
+
+  <h2 id="start">How to start in five steps</h2>
+  <ol class="steps">
+<li><h3>Put on headphones</h3><p>Through speakers, the microphone hears the accompaniment and detection gets confused. Wired headphones are best; with Bluetooth, the app compensates for the delay after each take.</p></li>
+<li><h3>Test the microphone</h3><p>Press “Test mic” and allow access. Sing a note: the level bar should reach the green zone. “Calibrate automatically” sets the gain and the threshold for you.</p></li>
+<li><h3>Choose a song and fit it to your voice</h3><p>Start with “Warm-up · 5 notes” or “Twinkle, Twinkle, Little Star”. Press “Fit to my voice”, hold a comfortable “aah” for three seconds and the song moves to your range.</p></li>
+<li><h3>Listen, then sing</h3><p>“Listen and sing” plays the section once and then it is your turn. Follow the notes and the lyrics as the cursor moves; your voice is drawn live.</p></li>
+<li><h3>Read the result and repeat</h3><p>You get the number of notes in tune and a tip. Repeat the section, or move on to the next one once you reach 80 %.</p></li>
+  </ol>
+
+  <h2 id="read">Reading the screen</h2>
+  <ul>
+<li>The blue blocks are the melody. The names on the left are the notes and the letters along the top are the chords.</li>
+<li>Your voice is the thin line: green means in tune, yellow close, red far off.</li>
+<li>After the take, each note gets a mark: ✓ in tune, ↑ sharp (too high) or ↓ flat (too low), with the deviation in cents. 100 cents are one semitone.</li>
+<li>By default a note counts as in tune within ±50 cents. You can tighten this in “Settings” as you improve.</li>
+<li>Singing an octave lower or higher than written is fine: “Accept any octave” is on by default.</li>
+  </ul>
+  <figure><img src="../img/result-en.png" width="1272" height="1335" alt="Result of a take in Afina: notes in tune and, for each note, whether it was sharp or flat and by how many cents" loading="lazy"></figure>
+
+  <h2 id="sec">Practise in sections, slowly and on repeat</h2>
+  <p>Hard passages are learned in small pieces. The numbered buttons next to “Section” are the phrases of the song: tap one to work on it alone, use − and + to take more or fewer phrases, and “All” to switch between the whole song and the section you were on.</p>
+  <p>“Loop” repeats the section until you press Stop. “Speed” slows everything down without changing the pitch, and “Trainer” raises the speed for you as you improve. “Progress” keeps your takes from the last 14 days and your best score for each section.</p>
+
+  <h2 id="ex">Vocal exercises included</h2>
+  <p>Besides songs, Afina includes classic technique patterns. They are written in C: use “Key” − / + to move them up or down a semitone at a time, as you would with a teacher at the piano.</p>
+  <ul>
+<li><b>Warm-up · 5 notes:</b> five notes up and down to get the voice going.</li>
+<li><b>Long notes:</b> hold each note steady without drifting sharp or flat.</li>
+<li><b>Intervals from the tonic:</b> leaps from a second up to an octave, always returning to the same note.</li>
+<li><b>Major scale:</b> step-by-step accuracy over a full octave.</li>
+<li><b>Thirds:</b> small alternating leaps, up and down.</li>
+<li><b>Arpeggios I–IV–V:</b> the notes of the three basic chords of a key.</li>
+<li><b>Octave leap:</b> a big jump and a clean landing.</li>
+<li><b>Pentatonic scale:</b> the five-note scale behind many pop and folk melodies.</li>
+<li><b>Minor scale:</b> the colour of the minor key, with its raised seventh on the way up.</li>
+<li><b>Semitones (chromatic):</b> the smallest steps, for a precise ear.</li>
+<li><b>Nine-note scale (agility):</b> a quick scale up and down in one breath.</li>
+<li><b>Long arpeggio (an octave and a half):</b> range and agility together; the hardest of the set.</li>
+  </ul>
+
+  <h2 id="own">Sing your own songs</h2>
+  <p>“Import…” opens MIDI (.mid, .kar) and UltraStar (.txt) files. For a MIDI file you choose which track is the melody you will sing and which tracks you want as backing; the lyrics are shown if the file contains them.</p>
+  <p>Afina works out the chords from the backing tracks and shows them along the top, so the same file is useful for accompanying yourself on guitar or piano. They are approximate.</p>
+  <p>Imported songs stay in your browser: nothing is uploaded and nobody else can see them. Import only files you have made yourself or have the right to use. A free notation editor such as MuseScore can export your own arrangements to MIDI, and collections such as the Mutopia Project offer public-domain music.</p>
+
+  <h2 id="tips">Tips for singing in tune</h2>
+  <ul>
+<li><b>Listen first:</b> play the section with “Listen only” and sing it in your head before you sing it aloud.</li>
+<li><b>Slow down:</b> at 0.5× you have time to hear each note and correct it. Speed comes afterwards.</li>
+<li><b>Work in short sections:</b> one phrase repeated five times teaches more than the whole song once.</li>
+<li><b>Stay in a comfortable range:</b> if the high notes feel strained, lower the key.</li>
+<li><b>Look for the pattern, not just the score:</b> if you are always flat on the high notes or sharp on the low ones, you know what to aim for.</li>
+<li><b>Little and often:</b> ten minutes a day does more than an hour once a week.</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+  <dl>
+<dt>Is Afina free?</dt><dd>Yes. It is free, with no account, no ads and no paid version.</dd>
+<dt>Do I need to install anything?</dt><dd>No, it runs in the browser. If you like, you can install it from the browser menu (“Install app” or “Add to Home Screen”), and it also works offline.</dd>
+<dt>Which devices does it work on?</dt><dd>On computers, tablets and phones with a microphone and a current version of Chrome, Edge, Firefox or Safari.</dd>
+<dt>Is my voice recorded or sent anywhere?</dt><dd>No. The sound is analysed in real time on your device; it is not saved or uploaded. Your progress and your imported songs are stored only in your browser.</dd>
+<dt>It does not detect my voice well. What can I do?</dt><dd>Use headphones, open “Test mic” and run “Calibrate automatically”. Sing on an open vowel (“aah” or “la”) and check that the level bar reaches the green zone. If you use a Bluetooth headset, choose the device’s own microphone.</dd>
+<dt>I have a low voice and the songs are too high for me.</dt><dd>Sing them an octave lower: Afina accepts any octave by default. You can also press “Fit to my voice” or lower the key.</dd>
+<dt>Can it replace a singing teacher?</dt><dd>No. Afina trains one thing, singing the right pitch, and gives you objective feedback between lessons. Breathing, tone and vocal health are best learned with a teacher.</dd>
+<dt>Which languages is it available in?</dt><dd>The app is available in English, Spanish and Galician. This guide is also available in Portuguese, French, German and Italian.</dd>
+  </dl>
+  <p class="cta"><a class="btn" href="../index.en.html">Open Afina</a><span class="note">Free · no account · nothing to install</span></p>
+</main>
+<footer>
+  <p>Afina is a free pitch trainer. All the songs included are in the public domain.</p>
+  <ul class="langs"><li><a href="../gl/" lang="gl" hreflang="gl">Galego</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../en/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li></ul>
+</footer>
+</body>
+</html>

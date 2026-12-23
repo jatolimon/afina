@@ -1,0 +1,92 @@
+{
+  "name": "Italiano",
+  "og": "it_IT",
+  "app": "../index.en.html",
+  "shot": "en",
+  "title": "Imparare a cantare intonati online – Afina, app gratuita",
+  "desc": "Afina è un’app web gratuita per esercitarsi nel canto: vedi la tua voce sulle note in tempo reale, con canzoni, esercizi vocali e progressi. Senza registrazione.",
+  "h1": "Impara a cantare intonato, direttamente nel browser",
+  "lead": "Afina è un allenatore di intonazione gratuito. Scegli una canzone o un esercizio vocale, canta nel microfono e guarda la tua voce disegnata sulle note in tempo reale. Alla fine ti dice quali note erano intonate e quali erano crescenti o calanti.",
+  "cta": "Apri Afina",
+  "cta_note": "Gratis · senza account · niente da installare",
+  "alt_app": "Afina durante il canto: la melodia in blocchi azzurri, la voce come una linea verde sopra, con il testo e gli accordi",
+  "alt_result": "Risultato di una ripresa in Afina: note intonate e, nota per nota, se era crescente o calante e di quanti cent",
+  "what_h": "Che cosa fa Afina",
+  "features": [
+    ["La tua voce in tempo reale", "appare come una linea sopra la melodia: verde quando è intonata, gialla quando è vicina, rossa quando è lontana."],
+    ["Un punteggio a ogni ripresa", "note intonate, scarto medio in cent e, nota per nota, se eri crescente (↑) o calante (↓)."],
+    ["Canzoni ed esercizi", "18 canzoni di pubblico dominio e 12 esercizi vocali, con accompagnamento di pianoforte, basso e batteria."],
+    ["Studio a sezioni", "scegli una frase o più di una, ripetile in loop e rallentale a 0,25×, 0,5× o 0,75×."],
+    ["Modalità allenatore", "parte lentamente e aumenta la velocità ogni volta che azzecchi l’80 % delle note."],
+    ["Per ogni voce", "cambia la tonalità per semitoni oppure lascia che «Fit to my voice» porti la canzone nella tua zona comoda."],
+    ["Le tue canzoni", "importa file MIDI, .kar o UltraStar; gli accordi compaiono sopra le note, così puoi accompagnarti con la chitarra."],
+    ["Riservata", "il suono del microfono viene analizzato sul tuo dispositivo e non viene mai inviato altrove. Niente account e niente pubblicità."],
+    ["Offline e installabile", "una volta caricata funziona senza connessione, e puoi installarla come app sul telefono o sul computer."]
+  ],
+  "start_h": "Come iniziare in cinque passi",
+  "steps": [
+    ["Metti le cuffie", "Con gli altoparlanti il microfono sente l’accompagnamento e il riconoscimento si confonde. Meglio con il cavo; con il Bluetooth l’app compensa il ritardo dopo ogni ripresa."],
+    ["Prova il microfono", "Premi «Test mic» e consenti l’accesso. Canta una nota: la barra del livello deve arrivare alla zona verde. «Calibrate automatically» regola per te il guadagno e la soglia."],
+    ["Scegli una canzone e adattala alla tua voce", "Comincia con «Warm-up · 5 notes» o «Twinkle, Twinkle, Little Star». Premi «Fit to my voice», tieni un «aaa» comodo per tre secondi e la canzone si sposta nella tua estensione."],
+    ["Ascolta, poi canta", "«Listen and sing» suona la sezione una volta e poi tocca a te. Segui le note e il testo mentre il cursore avanza; la tua voce viene disegnata dal vivo."],
+    ["Leggi il risultato e ripeti", "Vedi quante note erano intonate e ricevi un consiglio. Ripeti la sezione, oppure passa alla successiva quando arrivi all’80 %."]
+  ],
+  "read_h": "Come leggere lo schermo",
+  "read": [
+    "I blocchi azzurri sono la melodia. I nomi a sinistra sono le note e le lettere in alto sono gli accordi.",
+    "La tua voce è la linea sottile: verde significa intonata, gialla vicina, rossa lontana.",
+    "Finita la ripresa, ogni nota riceve un segno: ✓ intonata, ↑ crescente o ↓ calante, con lo scarto in cent. 100 cent sono un semitono.",
+    "Per impostazione predefinita una nota è considerata intonata entro ±50 cent. Puoi restringere questo margine in «Settings» man mano che migliori.",
+    "Cantare un’ottava sotto o sopra rispetto a quanto scritto va bene: «Accept any octave» è attivo per impostazione predefinita."
+  ],
+  "sec_h": "Studia a sezioni, lentamente e in loop",
+  "sec_p": [
+    "I passaggi difficili si imparano a piccoli pezzi. I pulsanti numerati accanto a «Section» sono le frasi della canzone: toccane uno per lavorarci da solo, usa − e + per prendere più o meno frasi, e «All» per passare dalla canzone intera alla sezione su cui stavi lavorando.",
+    "«Loop» ripete la sezione finché non premi Stop. «Speed» rallenta tutto senza cambiare l’altezza delle note, e «Trainer» aumenta la velocità per te man mano che migliori. «Progress» conserva le tue riprese degli ultimi 14 giorni e il tuo miglior risultato per ogni sezione."
+  ],
+  "ex_h": "Esercizi vocali inclusi",
+  "ex_p": "Oltre alle canzoni, Afina include formule classiche di tecnica. Sono scritte in Do: usa «Key» − / + per alzarle o abbassarle di un semitono alla volta, come farebbe un insegnante al pianoforte.",
+  "ex": [
+    ["Warm-up · 5 notes (riscaldamento)", "cinque note su e giù per mettere in moto la voce."],
+    ["Long notes (note lunghe)", "tenere ogni nota ferma, senza farla salire né scendere."],
+    ["Intervals from the tonic (intervalli)", "salti dalla seconda all’ottava, tornando sempre alla stessa nota."],
+    ["Major scale (scala maggiore)", "precisione passo dopo passo lungo un’ottava."],
+    ["Thirds (terze)", "piccoli salti alternati, salendo e scendendo."],
+    ["Arpeggios I–IV–V (arpeggi)", "le note dei tre accordi fondamentali di una tonalità."],
+    ["Octave leap (salto d’ottava)", "un salto ampio e un arrivo pulito."],
+    ["Pentatonic scale (scala pentatonica)", "la scala di cinque note di molte melodie pop e popolari."],
+    ["Minor scale (scala minore)", "il colore del modo minore, con il settimo grado alzato in salita."],
+    ["Semitones (cromatica)", "i passi più piccoli, per affinare l’orecchio."],
+    ["Nine-note scale (agilità)", "una scala veloce di andata e ritorno in un solo fiato."],
+    ["Long arpeggio (arpeggio lungo)", "estensione e agilità insieme; il più difficile del gruppo."]
+  ],
+  "own_h": "Canta le tue canzoni",
+  "own": [
+    "«Import…» apre file MIDI (.mid, .kar) e UltraStar (.txt). In un file MIDI scegli quale traccia è la melodia che canterai e quali tracce vuoi sentire come accompagnamento; se il file contiene il testo, viene mostrato.",
+    "Afina ricava gli accordi dalle tracce di accompagnamento e li mostra in alto, così lo stesso file ti serve anche per accompagnarti con la chitarra o il pianoforte. Sono approssimativi.",
+    "Le canzoni importate restano nel tuo browser: non viene caricato nulla e nessun altro le vede. Importa solo file che hai creato tu o che hai il diritto di usare. Un editor di spartiti gratuito come MuseScore esporta i tuoi arrangiamenti in MIDI, e raccolte come il Mutopia Project offrono musica di pubblico dominio."
+  ],
+  "tips_h": "Consigli per cantare intonati",
+  "tips": [
+    ["Prima ascolta", "riproduci la sezione con «Listen only» e cantala nella mente prima di cantarla ad alta voce."],
+    ["Rallenta", "a 0,5× hai il tempo di sentire ogni nota e correggerla. La velocità viene dopo."],
+    ["Lavora su sezioni brevi", "una frase ripetuta cinque volte insegna più della canzone intera una volta sola."],
+    ["Resta in una zona comoda", "se gli acuti escono forzati, abbassa la tonalità."],
+    ["Cerca la tendenza, non solo il punteggio", "se sei sempre calante sugli acuti o crescente sui gravi, sai dove mirare."],
+    ["Poco e spesso", "dieci minuti al giorno valgono più di un’ora alla settimana."]
+  ],
+  "faq_h": "Domande frequenti",
+  "faq": [
+    ["Afina è gratuita?", "Sì. È gratuita, senza account, senza pubblicità e senza versione a pagamento."],
+    ["Devo installare qualcosa?", "No, funziona nel browser. Se vuoi, puoi installarla dal menu del browser («Installa app» o «Aggiungi a schermata Home»), e allora funziona anche offline."],
+    ["Su quali dispositivi funziona?", "Su computer, tablet e telefoni con un microfono e una versione recente di Chrome, Edge, Firefox o Safari."],
+    ["La mia voce viene registrata o inviata da qualche parte?", "No. Il suono viene analizzato in tempo reale sul tuo dispositivo; non viene salvato né caricato. I tuoi progressi e le canzoni importate sono conservati solo nel tuo browser."],
+    ["Non riconosce bene la mia voce. Che cosa posso fare?", "Usa le cuffie, apri «Test mic» e avvia «Calibrate automatically». Canta su una vocale aperta («aaa» o «la») e controlla che la barra del livello arrivi alla zona verde. Se usi cuffie Bluetooth, scegli il microfono del dispositivo."],
+    ["Ho una voce grave e le canzoni sono troppo alte per me.", "Cantale un’ottava sotto: Afina accetta qualsiasi ottava per impostazione predefinita. Puoi anche premere «Fit to my voice» o abbassare la tonalità."],
+    ["Può sostituire un insegnante di canto?", "No. Afina allena una cosa sola, prendere la nota giusta, e ti dà un riferimento oggettivo tra una lezione e l’altra. Respirazione, timbro e salute vocale si imparano meglio con un insegnante."],
+    ["In quali lingue è disponibile?", "L’app è disponibile in inglese, spagnolo e galiziano; per questo i nomi dei pulsanti qui sono in inglese. Questa guida esiste anche in portoghese, francese e tedesco."]
+  ],
+  "toc": "In questa pagina",
+  "foot": "Afina è un allenatore di intonazione gratuito. Tutte le canzoni incluse sono di pubblico dominio.",
+  "langs_label": "Lingua"
+}

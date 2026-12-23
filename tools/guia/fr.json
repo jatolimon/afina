@@ -1,0 +1,92 @@
+{
+  "name": "Français",
+  "og": "fr_FR",
+  "app": "../index.en.html",
+  "shot": "en",
+  "title": "Apprendre à chanter juste en ligne – Afina, appli gratuite",
+  "desc": "Afina est une appli web gratuite pour travailler le chant : voyez votre voix sur les notes en temps réel, avec chansons, exercices vocaux et suivi. Sans inscription.",
+  "h1": "Apprenez à chanter juste, directement dans votre navigateur",
+  "lead": "Afina est un entraîneur de justesse gratuit. Choisissez une chanson ou un exercice vocal, chantez dans votre micro et regardez votre voix se dessiner sur les notes en temps réel. À la fin, il vous indique quelles notes étaient justes et lesquelles étaient trop hautes ou trop basses.",
+  "cta": "Ouvrir Afina",
+  "cta_note": "Gratuit · sans compte · rien à installer",
+  "alt_app": "Afina pendant le chant : la mélodie en blocs bleus, la voix en ligne verte par-dessus, avec les paroles et les accords",
+  "alt_result": "Résultat d’une prise dans Afina : notes justes et, note par note, si elle était trop haute ou trop basse et de combien de cents",
+  "what_h": "Ce que fait Afina",
+  "features": [
+    ["Votre voix en temps réel", "elle apparaît comme une ligne sur la mélodie : verte quand elle est juste, jaune quand elle est proche, rouge quand elle est loin."],
+    ["Un score à chaque prise", "notes justes, écart moyen en cents et, note par note, si vous étiez trop haut (↑) ou trop bas (↓)."],
+    ["Chansons et exercices", "18 chansons du domaine public et 12 exercices vocaux, accompagnés au piano, à la basse et à la batterie."],
+    ["Travail par passages", "choisissez une phrase ou plusieurs, répétez-les en boucle et ralentissez-les à 0,25×, 0,5× ou 0,75×."],
+    ["Mode entraîneur", "il démarre lentement et accélère chaque fois que vous réussissez 80 % des notes."],
+    ["Pour toutes les voix", "changez la tonalité par demi-tons ou laissez « Fit to my voice » centrer la chanson sur votre tessiture confortable."],
+    ["Vos propres chansons", "importez des fichiers MIDI, .kar ou UltraStar ; les accords s’affichent au-dessus des notes, pratique pour s’accompagner à la guitare."],
+    ["Privé", "le son du micro est analysé sur votre appareil et n’est jamais envoyé nulle part. Ni compte ni publicité."],
+    ["Hors ligne et installable", "une fois chargée, l’appli fonctionne sans connexion, et vous pouvez l’installer sur votre téléphone ou votre ordinateur."]
+  ],
+  "start_h": "Bien démarrer en cinq étapes",
+  "steps": [
+    ["Mettez un casque", "Avec des haut-parleurs, le micro capte l’accompagnement et la détection se trompe. Le filaire est préférable ; en Bluetooth, l’appli compense le retard après chaque prise."],
+    ["Testez le micro", "Cliquez sur « Test mic » et autorisez l’accès. Chantez une note : la barre de niveau doit atteindre la zone verte. « Calibrate automatically » règle le gain et le seuil à votre place."],
+    ["Choisissez une chanson et adaptez-la à votre voix", "Commencez par « Warm-up · 5 notes » ou « Twinkle, Twinkle, Little Star ». Cliquez sur « Fit to my voice », tenez un « aaa » confortable pendant trois secondes et la chanson se place dans votre tessiture."],
+    ["Écoutez, puis chantez", "« Listen and sing » joue le passage une fois, puis c’est à vous. Suivez les notes et les paroles pendant que le curseur avance ; votre voix se dessine en direct."],
+    ["Lisez le résultat et recommencez", "Vous obtenez le nombre de notes justes et un conseil. Reprenez le passage, ou passez au suivant quand vous atteignez 80 %."]
+  ],
+  "read_h": "Lire l’écran",
+  "read": [
+    "Les blocs bleus sont la mélodie. Les noms à gauche sont les notes et les lettres en haut, les accords.",
+    "Votre voix est la ligne fine : verte quand elle est juste, jaune quand elle est proche, rouge quand elle est loin.",
+    "Après la prise, chaque note reçoit une marque : ✓ juste, ↑ trop haute ou ↓ trop basse, avec l’écart en cents. 100 cents font un demi-ton.",
+    "Par défaut, une note est comptée juste à ±50 cents près. Vous pouvez resserrer cette marge dans « Settings » à mesure que vous progressez.",
+    "Chanter une octave plus bas ou plus haut que la partition est accepté : « Accept any octave » est activé par défaut."
+  ],
+  "sec_h": "Travaillez par passages, lentement et en boucle",
+  "sec_p": [
+    "Les passages difficiles s’apprennent par petits morceaux. Les boutons numérotés à côté de « Section » sont les phrases de la chanson : touchez-en un pour le travailler seul, utilisez − et + pour prendre plus ou moins de phrases, et « All » pour alterner entre la chanson entière et le passage en cours.",
+    "« Loop » répète le passage jusqu’à ce que vous appuyiez sur Stop. « Speed » ralentit tout sans changer la hauteur des notes, et « Trainer » augmente la vitesse pour vous au fil de vos progrès. « Progress » conserve vos prises des 14 derniers jours et votre meilleur score pour chaque passage."
+  ],
+  "ex_h": "Les exercices vocaux inclus",
+  "ex_p": "En plus des chansons, Afina propose des formules classiques de technique. Elles sont écrites en do : utilisez « Key » − / + pour les monter ou les descendre demi-ton par demi-ton, comme le ferait un professeur au piano.",
+  "ex": [
+    ["Warm-up · 5 notes (échauffement)", "cinq notes qui montent et redescendent pour mettre la voix en route."],
+    ["Long notes (notes tenues)", "tenir chaque note sans la laisser monter ni baisser."],
+    ["Intervals from the tonic (intervalles)", "des sauts de la seconde à l’octave, en revenant toujours à la même note."],
+    ["Major scale (gamme majeure)", "la précision pas à pas sur une octave."],
+    ["Thirds (tierces)", "de petits sauts alternés, en montant puis en descendant."],
+    ["Arpeggios I–IV–V (arpèges)", "les notes des trois accords de base d’une tonalité."],
+    ["Octave leap (saut d’octave)", "un grand saut et une arrivée nette."],
+    ["Pentatonic scale (gamme pentatonique)", "la gamme à cinq notes de nombreuses mélodies pop et traditionnelles."],
+    ["Minor scale (gamme mineure)", "la couleur du mode mineur, avec la septième haussée en montant."],
+    ["Semitones (chromatique)", "les plus petits pas, pour affiner l’oreille."],
+    ["Nine-note scale (agilité)", "une gamme rapide aller-retour, d’un seul souffle."],
+    ["Long arpeggio (grand arpège)", "étendue et agilité à la fois ; le plus difficile de la série."]
+  ],
+  "own_h": "Chantez vos propres chansons",
+  "own": [
+    "« Import… » ouvre des fichiers MIDI (.mid, .kar) et UltraStar (.txt). Pour un fichier MIDI, vous choisissez la piste de la mélodie à chanter et celles que vous voulez entendre en accompagnement ; si le fichier contient des paroles, elles s’affichent.",
+    "Afina déduit les accords des pistes d’accompagnement et les affiche en haut : le même fichier sert donc aussi à s’accompagner à la guitare ou au piano. Ils sont approximatifs.",
+    "Les chansons importées restent dans votre navigateur : rien n’est envoyé et personne d’autre ne les voit. N’importez que des fichiers que vous avez créés vous-même ou que vous avez le droit d’utiliser. Un éditeur de partitions gratuit comme MuseScore exporte vos propres arrangements en MIDI, et des collections comme le Mutopia Project proposent de la musique du domaine public."
+  ],
+  "tips_h": "Conseils pour chanter juste",
+  "tips": [
+    ["Écoutez d’abord", "jouez le passage avec « Listen only » et chantez-le dans votre tête avant de le chanter à voix haute."],
+    ["Ralentissez", "à 0,5×, vous avez le temps d’entendre chaque note et de la corriger. La vitesse viendra ensuite."],
+    ["Travaillez de courts passages", "une phrase répétée cinq fois apprend plus que la chanson entière une seule fois."],
+    ["Restez dans une tessiture confortable", "si les aigus sont forcés, baissez la tonalité."],
+    ["Cherchez la tendance, pas seulement le score", "si vous êtes toujours trop bas dans l’aigu ou trop haut dans le grave, vous savez quoi viser."],
+    ["Peu mais souvent", "dix minutes par jour valent mieux qu’une heure par semaine."]
+  ],
+  "faq_h": "Questions fréquentes",
+  "faq": [
+    ["Afina est-il gratuit ?", "Oui. Il est gratuit, sans compte, sans publicité et sans version payante."],
+    ["Faut-il installer quelque chose ?", "Non, il fonctionne dans le navigateur. Si vous le souhaitez, vous pouvez l’installer depuis le menu du navigateur (« Installer l’application » ou « Ajouter à l’écran d’accueil »), et il fonctionne alors aussi hors ligne."],
+    ["Sur quels appareils fonctionne-t-il ?", "Sur les ordinateurs, tablettes et téléphones équipés d’un micro et d’une version récente de Chrome, Edge, Firefox ou Safari."],
+    ["Ma voix est-elle enregistrée ou envoyée quelque part ?", "Non. Le son est analysé en temps réel sur votre appareil ; il n’est ni conservé ni envoyé. Votre progression et vos chansons importées ne sont stockées que dans votre navigateur."],
+    ["Il détecte mal ma voix. Que faire ?", "Utilisez un casque, ouvrez « Test mic » et lancez « Calibrate automatically ». Chantez sur une voyelle ouverte (« aaa » ou « la ») et vérifiez que la barre de niveau atteint la zone verte. Avec un casque Bluetooth, choisissez plutôt le micro de l’appareil."],
+    ["J’ai une voix grave et les chansons sont trop hautes pour moi.", "Chantez-les une octave plus bas : Afina accepte n’importe quelle octave par défaut. Vous pouvez aussi cliquer sur « Fit to my voice » ou baisser la tonalité."],
+    ["Peut-il remplacer un professeur de chant ?", "Non. Afina entraîne une seule chose, chanter la bonne note, et vous donne un repère objectif entre deux cours. La respiration, le timbre et la santé vocale s’apprennent mieux avec un professeur."],
+    ["En quelles langues est-il disponible ?", "L’appli existe en anglais, en espagnol et en galicien ; c’est pourquoi les noms des boutons sont donnés ici en anglais. Ce guide existe aussi en portugais, en allemand et en italien."]
+  ],
+  "toc": "Sur cette page",
+  "foot": "Afina est un entraîneur de justesse gratuit. Toutes les chansons incluses sont dans le domaine public.",
+  "langs_label": "Langue"
+}

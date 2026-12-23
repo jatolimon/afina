@@ -1,0 +1,92 @@
+{
+  "name": "Deutsch",
+  "og": "de_DE",
+  "app": "../index.en.html",
+  "shot": "en",
+  "title": "Sauber singen lernen online – Afina, kostenlose Web-App",
+  "desc": "Afina ist eine kostenlose Web-App zum Singenüben: Sieh deine Stimme in Echtzeit über den Noten, mit Liedern, Stimmübungen und Fortschritt. Ohne Anmeldung.",
+  "h1": "Sauber singen lernen, direkt im Browser",
+  "lead": "Afina ist ein kostenloser Intonationstrainer. Wähle ein Lied oder eine Stimmübung, singe ins Mikrofon und sieh deine Stimme in Echtzeit über den Noten. Am Ende zeigt die App, welche Töne gestimmt haben und welche zu hoch oder zu tief waren.",
+  "cta": "Afina öffnen",
+  "cta_note": "Kostenlos · ohne Konto · ohne Installation",
+  "alt_app": "Afina beim Singen: die Melodie als blaue Blöcke, die Stimme als grüne Linie darüber, mit Liedtext und Akkorden",
+  "alt_result": "Ergebnis eines Durchgangs in Afina: getroffene Töne und für jeden Ton, ob er zu hoch oder zu tief war und um wie viele Cent",
+  "what_h": "Was Afina kann",
+  "features": [
+    ["Deine Stimme in Echtzeit", "sie erscheint als Linie über der Melodie: grün, wenn der Ton stimmt, gelb, wenn er nah dran ist, rot, wenn er weit daneben liegt."],
+    ["Auswertung nach jedem Durchgang", "getroffene Töne, mittlere Abweichung in Cent und Ton für Ton, ob du zu hoch (↑) oder zu tief (↓) warst."],
+    ["Lieder und Übungen", "18 gemeinfreie Lieder und 12 Stimmübungen, begleitet von Klavier, Bass und Schlagzeug."],
+    ["Üben in Abschnitten", "wähle eine Phrase oder mehrere, wiederhole sie in Schleife und verlangsame sie auf 0,25×, 0,5× oder 0,75×."],
+    ["Trainer-Modus", "beginnt langsam und wird jedes Mal schneller, wenn du 80 % der Töne triffst."],
+    ["Für jede Stimme", "ändere die Tonart in Halbtonschritten oder lass „Fit to my voice“ das Lied in deine bequeme Lage legen."],
+    ["Eigene Lieder", "importiere MIDI-, .kar- oder UltraStar-Dateien; die Akkorde stehen über den Noten, sodass du dich auf der Gitarre begleiten kannst."],
+    ["Privat", "der Ton deines Mikrofons wird auf deinem Gerät ausgewertet und nirgendwohin übertragen. Kein Konto, keine Werbung."],
+    ["Offline und installierbar", "einmal geladen, läuft die App auch ohne Verbindung, und du kannst sie auf Handy oder Computer installieren."]
+  ],
+  "start_h": "In fünf Schritten loslegen",
+  "steps": [
+    ["Kopfhörer aufsetzen", "Über Lautsprecher hört das Mikrofon die Begleitung mit und die Erkennung kommt durcheinander. Am besten mit Kabel; bei Bluetooth gleicht die App die Verzögerung nach jedem Durchgang aus."],
+    ["Mikrofon testen", "Klicke auf „Test mic“ und erlaube den Zugriff. Singe einen Ton: Der Pegelbalken sollte den grünen Bereich erreichen. „Calibrate automatically“ stellt Verstärkung und Schwelle für dich ein."],
+    ["Lied wählen und an deine Stimme anpassen", "Beginne mit „Warm-up · 5 notes“ oder „Twinkle, Twinkle, Little Star“. Klicke auf „Fit to my voice“, halte drei Sekunden lang ein bequemes „aaa“, und das Lied rückt in deine Lage."],
+    ["Erst hören, dann singen", "„Listen and sing“ spielt den Abschnitt einmal vor, dann bist du dran. Folge den Noten und dem Text, während der Cursor läuft; deine Stimme wird live eingezeichnet."],
+    ["Ergebnis lesen und wiederholen", "Du siehst, wie viele Töne gestimmt haben, und bekommst einen Tipp. Wiederhole den Abschnitt oder geh zum nächsten, sobald du 80 % erreichst."]
+  ],
+  "read_h": "So liest du die Anzeige",
+  "read": [
+    "Die blauen Blöcke sind die Melodie. Links stehen die Notennamen, oben die Akkorde.",
+    "Deine Stimme ist die dünne Linie: grün heißt sauber, gelb nah dran, rot weit daneben.",
+    "Nach dem Durchgang bekommt jeder Ton ein Zeichen: ✓ sauber, ↑ zu hoch oder ↓ zu tief, mit der Abweichung in Cent. 100 Cent sind ein Halbton.",
+    "Standardmäßig gilt ein Ton innerhalb von ±50 Cent als getroffen. In „Settings“ kannst du diese Toleranz enger stellen, wenn du besser wirst.",
+    "Eine Oktave tiefer oder höher zu singen ist in Ordnung: „Accept any octave“ ist standardmäßig eingeschaltet."
+  ],
+  "sec_h": "In Abschnitten üben, langsam und in Schleife",
+  "sec_p": [
+    "Schwierige Stellen lernt man in kleinen Stücken. Die nummerierten Schaltflächen neben „Section“ sind die Phrasen des Liedes: Tippe eine an, um nur sie zu üben, nimm mit − und + mehr oder weniger Phrasen dazu, und wechsle mit „All“ zwischen dem ganzen Lied und dem Abschnitt, an dem du gerade warst.",
+    "„Loop“ wiederholt den Abschnitt, bis du auf Stop drückst. „Speed“ verlangsamt alles, ohne die Tonhöhe zu ändern, und „Trainer“ erhöht das Tempo für dich, wenn du besser wirst. „Progress“ merkt sich deine Durchgänge der letzten 14 Tage und dein bestes Ergebnis für jeden Abschnitt."
+  ],
+  "ex_h": "Enthaltene Stimmübungen",
+  "ex_p": "Neben Liedern enthält Afina klassische Technikmuster. Sie stehen in C: Mit „Key“ − / + verschiebst du sie halbtonweise nach oben oder unten, so wie es eine Lehrkraft am Klavier tun würde.",
+  "ex": [
+    ["Warm-up · 5 notes (Einsingen)", "fünf Töne auf und ab, um die Stimme in Gang zu bringen."],
+    ["Long notes (lange Töne)", "jeden Ton ruhig halten, ohne dass er steigt oder sinkt."],
+    ["Intervals from the tonic (Intervalle)", "Sprünge von der Sekunde bis zur Oktave, immer zurück zum selben Ton."],
+    ["Major scale (Durtonleiter)", "Schritt für Schritt sauber über eine Oktave."],
+    ["Thirds (Terzen)", "kleine wechselnde Sprünge, auf und ab."],
+    ["Arpeggios I–IV–V (Dreiklänge)", "die Töne der drei Grundakkorde einer Tonart."],
+    ["Octave leap (Oktavsprung)", "ein großer Sprung und eine saubere Landung."],
+    ["Pentatonic scale (Pentatonik)", "die Fünftonleiter vieler Pop- und Volksmelodien."],
+    ["Minor scale (Molltonleiter)", "die Farbe von Moll, aufwärts mit erhöhter siebter Stufe."],
+    ["Semitones (chromatisch)", "die kleinsten Schritte, für ein genaues Gehör."],
+    ["Nine-note scale (Geläufigkeit)", "eine schnelle Tonleiter hin und zurück auf einem Atem."],
+    ["Long arpeggio (großes Arpeggio)", "Umfang und Geläufigkeit zugleich; die schwierigste Übung der Reihe."]
+  ],
+  "own_h": "Eigene Lieder singen",
+  "own": [
+    "„Import…“ öffnet MIDI-Dateien (.mid, .kar) und UltraStar-Dateien (.txt). Bei einer MIDI-Datei wählst du, welche Spur die Melodie ist, die du singst, und welche Spuren du als Begleitung hören willst; enthält die Datei einen Liedtext, wird er angezeigt.",
+    "Afina leitet die Akkorde aus den Begleitspuren ab und zeigt sie oben an. So eignet sich dieselbe Datei auch, um dich auf Gitarre oder Klavier zu begleiten. Sie sind Näherungen.",
+    "Importierte Lieder bleiben in deinem Browser: Es wird nichts hochgeladen und niemand sonst sieht sie. Importiere nur Dateien, die du selbst erstellt hast oder nutzen darfst. Ein kostenloses Notensatzprogramm wie MuseScore exportiert deine eigenen Arrangements als MIDI, und Sammlungen wie das Mutopia Project bieten gemeinfreie Musik."
+  ],
+  "tips_h": "Tipps für sauberes Singen",
+  "tips": [
+    ["Erst zuhören", "spiele den Abschnitt mit „Listen only“ ab und singe ihn im Kopf, bevor du ihn laut singst."],
+    ["Langsamer werden", "bei 0,5× hast du Zeit, jeden Ton zu hören und zu korrigieren. Das Tempo kommt danach."],
+    ["Kurze Abschnitte üben", "eine Phrase fünfmal wiederholt bringt mehr als das ganze Lied einmal."],
+    ["In einer bequemen Lage bleiben", "wenn die hohen Töne gepresst klingen, wähle eine tiefere Tonart."],
+    ["Auf das Muster achten, nicht nur auf die Punktzahl", "wenn du in der Höhe immer zu tief oder in der Tiefe immer zu hoch bist, weißt du, wohin du zielen musst."],
+    ["Wenig, aber regelmäßig", "zehn Minuten am Tag bringen mehr als eine Stunde pro Woche."]
+  ],
+  "faq_h": "Häufige Fragen",
+  "faq": [
+    ["Ist Afina kostenlos?", "Ja. Afina ist kostenlos, ohne Konto, ohne Werbung und ohne Bezahlversion."],
+    ["Muss ich etwas installieren?", "Nein, die App läuft im Browser. Wenn du möchtest, kannst du sie über das Browsermenü installieren („App installieren“ oder „Zum Startbildschirm hinzufügen“); dann funktioniert sie auch offline."],
+    ["Auf welchen Geräten funktioniert es?", "Auf Computern, Tablets und Handys mit Mikrofon und einer aktuellen Version von Chrome, Edge, Firefox oder Safari."],
+    ["Wird meine Stimme aufgenommen oder irgendwohin gesendet?", "Nein. Der Ton wird in Echtzeit auf deinem Gerät ausgewertet; er wird weder gespeichert noch hochgeladen. Dein Fortschritt und deine importierten Lieder liegen nur in deinem Browser."],
+    ["Meine Stimme wird schlecht erkannt. Was kann ich tun?", "Nutze Kopfhörer, öffne „Test mic“ und starte „Calibrate automatically“. Singe auf einem offenen Vokal („aaa“ oder „la“) und prüfe, ob der Pegelbalken den grünen Bereich erreicht. Wenn du ein Bluetooth-Headset verwendest, wähle lieber das Mikrofon des Geräts."],
+    ["Ich habe eine tiefe Stimme und die Lieder sind mir zu hoch.", "Singe sie eine Oktave tiefer: Afina akzeptiert standardmäßig jede Oktave. Du kannst auch auf „Fit to my voice“ klicken oder die Tonart tiefer stellen."],
+    ["Ersetzt es Gesangsunterricht?", "Nein. Afina trainiert eine einzige Sache, den richtigen Ton zu treffen, und gibt dir zwischen den Stunden eine objektive Rückmeldung. Atmung, Klang und Stimmgesundheit lernt man am besten mit einer Lehrkraft."],
+    ["In welchen Sprachen gibt es Afina?", "Die App gibt es auf Englisch, Spanisch und Galicisch; deshalb stehen die Namen der Schaltflächen hier auf Englisch. Diese Anleitung gibt es außerdem auf Portugiesisch, Französisch und Italienisch."]
+  ],
+  "toc": "Auf dieser Seite",
+  "foot": "Afina ist ein kostenloser Intonationstrainer. Alle enthaltenen Lieder sind gemeinfrei.",
+  "langs_label": "Sprache"
+}
