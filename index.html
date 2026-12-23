@@ -68,6 +68,17 @@
   .chip { padding: 5px 11px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; cursor: pointer; }
   .chip.sel { background: var(--accent-dim); border-color: var(--accent); }
   .chip.done::after { content: " ✓"; color: var(--ok); }
+  /* modo juego */
+  body.game .nogame, body:not(.game) .gameonly { display: none !important; }
+  #gamePanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin: 10px 0; }
+  #gamePanel .row { margin: 8px 0; }
+  #gamePanel .lbl { min-width: 120px; }
+  #gHint { margin: 8px 0 0; }
+  #gHint small { display: block; color: var(--muted); margin-top: 2px; }
+  .chip.lock { opacity: .4; cursor: default; }
+  .st { color: var(--warn); letter-spacing: 1px; }
+  .st i { color: var(--line); font-style: normal; }
+  .chip .st { font-size: 11px; margin-left: 2px; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; background: var(--panel2); padding: 6px 12px; font-size: 13px; }
   .seg button.sel { background: var(--accent-dim); }
@@ -155,8 +166,9 @@
   </section>
 
   <div class="row">
-    <label>Canción <select id="song"></select></label>
-    <button id="impBtn" title="Importar unha canción desde un ficheiro MIDI (.mid, .kar) ou UltraStar (.txt)">Importar…</button>
+    <div class="seg" id="mode"><button data-m="song">Cancións</button><button data-m="game">Xogo</button></div>
+    <label class="nogame">Canción <select id="song"></select></label>
+    <button id="impBtn" class="nogame" title="Importar unha canción desde un ficheiro MIDI (.mid, .kar) ou UltraStar (.txt)">Importar…</button>
     <input type="file" id="impFile" accept=".mid,.midi,.kar,.txt,audio/midi,audio/x-midi,text/plain" hidden>
     <button id="delSong" hidden>Eliminar</button>
     <span class="lbl">Ton</span>
@@ -165,12 +177,16 @@
     <button id="fit">Axustar á miña voz</button>
   </div>
 
-  <div class="row">
+  <div class="row nogame">
     <span class="lbl">Tramo</span>
     <div class="chips" id="phrases"></div>
     <span class="lbl">Frases</span>
     <span><button class="sq" id="lenDown" title="Acurtar o tramo">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" title="Alongar o tramo">+</button></span>
     <button id="lenAll" title="Toda a canción. Se xa está toda marcada, volve ao tramo de antes (ou a unha soa frase)">Toda</button>
+  </div>
+  <div id="gamePanel" class="gameonly">
+    <div id="gLevels"></div>
+    <p id="gHint"></p>
   </div>
 
   <div class="stage">
@@ -191,9 +207,9 @@
     <button id="stop" disabled>■ Parar</button>
   </div>
   <div class="row">
-    <span class="lbl">Velocidade</span><div class="seg" id="speeds"></div>
-    <button id="loop" class="toggle" title="Repetir o tramo ata que premas Parar">∞ Bucle</button>
-    <button id="trainer" class="toggle" title="Repite o tramo comezando amodo e sobe de velocidade cada vez que acertas o 80 %">Adestrador</button>
+    <span class="lbl nogame">Velocidade</span><div class="seg nogame" id="speeds"></div>
+    <button id="loop" class="toggle nogame" title="Repetir o tramo ata que premas Parar">∞ Bucle</button>
+    <button id="trainer" class="toggle nogame" title="Repite o tramo comezando amodo e sobe de velocidade cada vez que acertas o 80 %">Adestrador</button>
     <label>Conta atrás <select id="countIn">
       <option value="always">Cada vez</option><option value="first">Só ao comezar</option><option value="never">Nunca</option></select></label>
     <label title="Volume da melodía mentres cantas. Pódese mover durante a toma.">Melodía ao cantar
@@ -454,6 +470,67 @@ function parseSong(def) {
     lo: Math.min(...notes.map(n => n.midi)), hi: Math.max(...notes.map(n => n.midi)) };
 }
 const SONGS = SONG_DEFS.map(parseSong);
+
+// ---------- Modo juego: pantallas cortas para empezar desde cero ----------
+// st: etapa (índice en GT.stages). help: la melodía suena también mientras se canta. Todo son notas sueltas, intervalos
+// y patrones genéricos; la única melodía es Twinkle, de dominio público.
+const GT = {
+   "songs": "Cancións",
+   "game": "Xogo",
+   "screen": "Pantalla",
+   "of": "de",
+   "stages": [
+    "Unha nota",
+    "Dúas notas",
+    "Intervalos",
+    "Primeiras melodías"
+   ],
+   "hints": [
+    "Escoita a nota e despois cántaa ti. Volverá soar mentres cantas, para axudarche: mantena ata que remate o bloque azul. Mellor con auriculares.",
+    "Outra nota, un pouco máis aguda. Se che queda incómoda, preme «Axustar á miña voz».",
+    "Unha máis aguda aínda. Podes cantala na oitava que che resulte cómoda.",
+    "Dúas notas seguidas, unha a carón da outra (unha segunda). Agora a melodía xa non soa mentres cantas: escóitaa ben antes.",
+    "Dúas notas cun pequeno salto (unha terceira).",
+    "Agora baixando: da nota aguda á grave.",
+    "Unha cuarta. Así comezan «Amazing Grace» e «Auld Lang Syne».",
+    "Unha quinta. Así comeza «Campanita del lugar».",
+    "Unha oitava: a mesma nota, pero máis aguda.",
+    "Tres notas subindo por pasos.",
+    "Tres notas a saltos: as dun acorde maior.",
+    "Cinco notas arriba e abaixo, coma unha escaleira.",
+    "A túa primeira melodía: o comezo de «Campanita del lugar», con acompañamento."
+   ],
+   "needAll": "Para pasar: todas as notas afinadas.",
+   "need80": "Para pasar: o 80 % das notas afinadas.",
+   "pass": "Pantalla superada!",
+   "fail": "Case. Téntao outra vez",
+   "passTip": "Segue coa seguinte, ou repite esta para gañar máis estrelas.",
+   "almost": "Moi preto: nesta pantalla hai que afinar todas as notas.",
+   "allDone": "Completaches todas as pantallas! Xa podes pasar ás cancións.",
+   "next": "Seguinte pantalla →",
+   "toSongs": "Ir ás cancións",
+   "locked": "Supera a pantalla anterior para abrir esta"
+  };
+const GAME_DEFS = [
+  { st: 0, help: 1, melody: 'C4/4' },
+  { st: 0, help: 1, melody: 'E4/4' },
+  { st: 0, help: 1, melody: 'G4/4' },
+  { st: 1, melody: 'C4/2 D4/2' },
+  { st: 1, melody: 'C4/2 E4/2' },
+  { st: 1, melody: 'G4/2 E4/2' },
+  { st: 2, melody: 'C4/2 F4/2' },
+  { st: 2, melody: 'C4/2 G4/2' },
+  { st: 2, melody: 'C4/2 C5/2' },
+  { st: 3, melody: 'C4 D4 E4/2' },
+  { st: 3, melody: 'C4 E4 G4/2' },
+  { st: 3, melody: 'C4 D4 E4 F4 G4 F4 E4 D4 C4/4' },
+  { st: 3, bpm: 88, melody: 'C4 C4 G4 G4 A4 A4 G4/2 | F4 F4 E4 E4 D4 D4 C4/2', chords: 'C/4 F/2 C/2 F/2 C/2 G/2 C/2', phrases: [14] },
+];
+const LEVELS = GAME_DEFS.map((def, i) => {
+  const n = def.melody.split(/\s+/).filter(t => t && t !== '|' && t[0] !== '-').length;
+  const lv = parseSong({ id: 'game' + (i + 1), title: GT.screen + ' ' + (i + 1), bpm: 76, bpb: 4, start: 0, chords: '', phrases: [n], ...def });
+  return Object.assign(lv, { words: true, names: true });       // names: bajo cada nota se escribe su nombre, en el tono elegido
+});
 
 // ---------- Canciones importadas (MIDI) ----------
 const FAMILIES = ['Piano', 'Percusión afinada', 'Órgano', 'Guitarra', 'Baixo', 'Cordas', 'Conxunto / coros', 'Metais',
@@ -805,8 +882,10 @@ if (!(opts.vol >= 0 && opts.vol <= 100)) opts.vol = 100;     // el volumen gener
 const save = () => store.set(opts);
 
 if (!opts.defSong) { if (opts.song === 'warm') opts.song = 'twinkle'; opts.defSong = 1; }   // la canción inicial pasó a ser Twinkle (se aplica una vez)
+if (!opts.game || !opts.game.stars) opts.game = { i: 0, stars: {} };          // modo juego: pantalla actual y estrellas ganadas
 let song = SONGS.find(s => s.id === opts.song) || SONGS[0];
 let sel = { i: 0, len: 999 };                 // por defecto, la canción entera (buildSection lo ajusta al número de frases)
+let game = null;           // modo juego activo: { i: pantalla }. La canción en curso es entonces LEVELS[i]
 let part = null;           // último tramo parcial, para volver a él al desmarcar «Toda»
 let sec = null;            // tramo actual
 let ctx = null, master = null, hp = null, analyser = null, buf = null, micStream = null, micSrc = null, micOn = false;
@@ -822,7 +901,8 @@ let clar = 0, peakHold = -60, clipUntil = 0, clipRaw = false, lastSignal = 0, la
 const db = v => 20 * Math.log10(Math.max(v, 1e-6));
 const undb = d => Math.pow(10, d / 20);
 
-const tr = () => opts.tr[song.id] || 0;
+const trKey = () => game ? 'game' : song.id;     // en el juego todas las pantallas comparten tono
+const tr = () => opts.tr[trKey()] || 0;
 const latSec = () => (opts.lat || 0) / 1000;
 
 function buildSection() {
@@ -1011,7 +1091,7 @@ async function start(mode) {
   if (mode !== 'listen') { if (!(await mic())) return; } else await audio();
   stop();
   const out = ctx.createGain(); out.connect(master);
-  const guide = ctx.createGain(); guide.gain.value = opts.guideVol / 100; guide.connect(out);
+  const guide = ctx.createGain(); guide.gain.value = (game && song.help ? Math.max(opts.guideVol, 45) : opts.guideVol) / 100; guide.connect(out);
   const back = ctx.createGain(); back.gain.value = opts.backVol / 100; back.connect(out);
   run = { mode, sec, nodes: [], out, guide, back, q: [], qi: 0, phase: '', fails: 0 };
   beginPhase(mode === 'sing' ? 'sing' : 'listen', ctx.currentTime + 0.15, opts.countIn === 'never' ? 0 : sec.cin);
@@ -1019,7 +1099,7 @@ async function start(mode) {
 }
 function beginPhase(phase, tStart, cin) {
   const s = run.sec, T = tr(), now = ctx.currentTime;
-  if (phase !== 'sing' || run.mode !== 'both' || !run.tempo) run.tempo = opts.tempo;   // la velocidad se relee en cada vuelta (escuchar y cantar van a la misma)
+  if (phase !== 'sing' || run.mode !== 'both' || !run.tempo) run.tempo = game ? 100 : opts.tempo;   // la velocidad se relee en cada vuelta (escuchar y cantar van a la misma)
   const spb = run.spb = 60 / (song.bpm * run.tempo / 100);
   run.nodes = run.nodes.filter(n => n._end > now);
   run.phase = phase; run.cin = cin; run.last = false; run.judged = false;
@@ -1080,11 +1160,11 @@ function advance(now) {
   if (!run) return;                                   // el entrenador puede haber parado
   // Normalmente la fase siguiente se encadena justo donde acaba esta. El entrenador decide la velocidad con la nota
   // de la toma, así que tras cantar espera a tenerla (medio segundo) y entra en el siguiente pulso entero.
-  const wait = opts.trainer && run.phase === 'sing';
+  const wait = !game && opts.trainer && run.phase === 'sing';
   if (!run.last && (wait ? run.judged : now >= run.tEnd - 0.1)) {
-    const again = opts.loop || opts.trainer;
+    const again = !game && (opts.loop || opts.trainer);
     const nx = run.mode === 'both' ? (run.phase === 'listen' ? 'sing' : again ? 'listen' : null) : (again ? run.phase : null);
-    let t = run.tEnd, cin = opts.countIn === 'always' ? run.sec.cin : 0;
+    let t = run.tEnd, cin = opts.countIn === 'always' || (game && opts.countIn !== 'never') ? run.sec.cin : 0;   // en el juego siempre hay claqueta antes de cantar
     while (t < now + (wait ? 0.12 : 0.03)) t += run.spb;
     if (wait && nx === 'sing' && opts.tempo !== run.tempo) cin = run.sec.cin;      // cambia la velocidad sin escucha previa: un compás de claqueta para cogerla
     if (nx) beginPhase(nx, t, cin);
@@ -1287,7 +1367,7 @@ function confirmImport() {
 // Con el 80 % de aciertos sube un escalón; con dos tomas seguidas por debajo del 50 % baja uno. A 1× superado, para.
 function trainerStep(r) {
   trainNote = '';
-  if (!opts.trainer || !run || !r) return;
+  if (!opts.trainer || game || !run || !r) return;
   const i = SPEEDS.indexOf(opts.tempo);
   if (r.pct >= 80) {
     run.fails = 0;
@@ -1407,7 +1487,7 @@ function renderResult() {
   else tip = 'Fíxate nas notas marcadas con ↑ (vas alto) ou ↓ (vas baixo), escoita o tramo outra vez e repite.';
   if (latNote) tip += ' ' + latNote;
   if (trainNote) tip = trainNote + ' ' + tip;
-  if (r.oct && opts.anyOct && r.sung) tip += ` Estás a cantar ${Math.abs(r.oct)} oitava${Math.abs(r.oct) > 1 ? 's' : ''} por ${r.oct > 0 ? 'debaixo' : 'riba'} da melodía; non pasa nada, pero podes cambiar o ton ${r.oct > 0 ? '−' : '+'}12 para vela na túa oitava real.`;
+  if (r.oct && opts.anyOct && r.sung && !game) tip += ` Estás a cantar ${Math.abs(r.oct)} oitava${Math.abs(r.oct) > 1 ? 's' : ''} por ${r.oct > 0 ? 'debaixo' : 'riba'} da melodía; non pasa nada, pero podes cambiar o ton ${r.oct > 0 ? '−' : '+'}12 para vela na túa oitava real.`;
   const chips = r.per.map(p => {
     const nm = ES[mod(p.target, 12)];
     if (p.state === 'miss') return `<span class="miss">${nm} —</span>`;
@@ -1429,6 +1509,7 @@ function renderResult() {
     stop(); buildSection(); renderChips();
   };
   renderChips();
+  if (game) gameResult(r);
 }
 
 // ---------- Ajustar a la voz ----------
@@ -1441,7 +1522,7 @@ function finishFit() {
   const v = fit.vals; fit = null;
   if (v.length < 25) { say('Non te oín ben. Comproba o micro e téntao outra vez.'); return; }
   const m = median(v);
-  opts.tr[song.id] = clamp(Math.round(m - song.mean), -24, 24); save();
+  opts.tr[trKey()] = clamp(Math.round(m - (game ? 64 : song.mean)), -24, 24); save();
   say(`A túa nota cómoda: ${noteName(m)}. Centrei a canción aí.`);
   buildSection(); renderHeader();
 }
@@ -1537,7 +1618,7 @@ function draw(now) {
     g.font = '13px system-ui, sans-serif'; g.textAlign = 'left';
     let endX = -1e9;
     for (const n of s.notes) {
-      const txt = (n.w || '').trim(); if (!txt) continue;
+      const txt = song.names ? ES[mod(n.midi + T, 12)] : (n.w || '').trim(); if (!txt) continue;
       const x = Math.max(X(n.t) + 1, endX + 4);
       if (!run && x > X(n.t) + 19) continue;             // en reposo, con la vista alejada: mejor saltarse una sílaba que descolocarlas todas
       g.fillStyle = run && pb >= n.t && pb < n.t + n.d ? '#fff' : COL.muted;
@@ -1620,6 +1701,40 @@ function selectSong(id) {
   sel = { i: 0, len: song.phrases.length }; part = null; buildSection(); renderSongs(); renderHeader(); renderChips();
   if ($('prog').open) renderProgress();
 }
+// ---------- Modo juego ----------
+function renderGame() {
+  const st = opts.game.stars, open = i => i === 0 || !!st[LEVELS[i - 1].id];
+  $('gLevels').innerHTML = GT.stages.map((name, s) => `<div class="row"><span class="lbl">${name}</span><div class="chips">` +
+    LEVELS.map((l, i) => l.st !== s ? '' : `<span class="chip ${i === game.i ? 'sel' : ''} ${open(i) ? '' : 'lock'}" data-i="${i}"${open(i) ? '' : ` title="${GT.locked}"`}>${i + 1}` +
+      (st[l.id] ? ` <span class="st">${'★'.repeat(st[l.id])}</span>` : '') + '</span>').join('') + '</div></div>').join('');
+  $('gHint').innerHTML = `<b>${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}.</b> ${esc(GT.hints[game.i])} <small>${song.notes.length <= 3 ? GT.needAll : GT.need80}</small>`;
+}
+function selectLevel(i) {
+  stop(); game = { i }; opts.game.i = i; save();
+  song = LEVELS[i]; sel = { i: 0, len: 1 }; part = null; buildSection(); renderHeader(); renderGame();
+}
+function setMode(m) {
+  opts.mode = m; save(); document.body.classList.toggle('game', m === 'game');
+  for (const b of $('mode').children) b.classList.toggle('sel', b.dataset.m === m);
+  if (m === 'game') selectLevel(clamp(opts.game.i || 0, 0, LEVELS.length - 1));
+  else { game = null; selectSong(opts.song); }
+}
+// Tras cada toma: con 3 notas o menos hay que afinarlas todas; con más, el 80 %. Las estrellas dependen de la desviación media.
+function gameResult(r) {
+  const el = $('result'), i = game.i, lastLv = i === LEVELS.length - 1;
+  const pass = r.sung > 0 && r.pct >= (song.notes.length <= 3 ? 100 : 80), stars = !pass ? 0 : r.meanAbs <= 12 ? 3 : r.meanAbs <= 25 ? 2 : 1;
+  if (stars > (opts.game.stars[song.id] || 0)) { opts.game.stars[song.id] = stars; save(); }
+  el.querySelector('h2').innerHTML = pass ? `${GT.pass} <span class="st">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>` : GT.fail;
+  const tip = el.querySelector('.tip');
+  if (pass) tip.textContent = lastLv ? GT.allDone : GT.passTip; else if (r.pct >= 80) tip.textContent = GT.almost;
+  const again = $('again').textContent, hear = $('hear').textContent;
+  el.querySelector('.row').innerHTML = `<button id="again">${again}</button><button id="hear">${hear}</button>` +
+    (pass ? `<button id="next" class="primary">${lastLv ? GT.toSongs : GT.next}</button>` : '');
+  $('again').onclick = () => start('both'); $('hear').onclick = () => start('listen');
+  if (pass) $('next').onclick = () => { if (lastLv) setMode('song'); else { selectLevel(i + 1); $('gamePanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); start('both'); } };
+  renderGame();
+  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });      // en el móvil el resultado queda fuera de la vista
+}
 function syncSettings() {
   $('speeds').innerHTML = SPEEDS.map(v => `<button class="${v === opts.tempo ? 'sel' : ''}" data-v="${v}">${v / 100}×</button>`).join('');
   $('loop').classList.toggle('sel', !!opts.loop); $('countIn').value = opts.countIn;
@@ -1637,6 +1752,8 @@ function syncSettings() {
 function init() {
   renderSongs();
   $('song').onchange = e => selectSong(e.target.value);
+  $('mode').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== opts.mode) setMode(b.dataset.m); };
+  $('gLevels').onclick = e => { const c = e.target.closest('.chip'); if (c && !c.classList.contains('lock')) selectLevel(+c.dataset.i); };
   $('impBtn').onclick = () => $('impFile').click();
   $('impFile').onchange = async e => { const f = e.target.files[0]; if (f) importFile(await f.arrayBuffer(), f.name); e.target.value = ''; };
   $('delSong').onclick = () => {          // dos pulsaciones: la primera solo avisa
@@ -1661,7 +1778,7 @@ function init() {
     opts.backVol = +e.target.value; save(); syncSettings();
     if (run) run.back.gain.setTargetAtTime(opts.backVol / 100, ctx.currentTime, 0.02);
   };
-  const shift = d => { stop(); opts.tr[song.id] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
+  const shift = d => { stop(); opts.tr[trKey()] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
   $('fit').onclick = startFit;
   $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop();
@@ -1706,6 +1823,7 @@ function init() {
   cv.onpointermove = e => { if (drag) idleScroll = clamp(drag.s - (e.clientX - drag.x), 0, view.maxScroll); };
   cv.onpointerup = cv.onpointercancel = () => { drag = null; };
   buildSection(); renderHeader(); renderChips(); syncSettings(); showBank();
+  setMode(opts.mode === 'game' ? 'game' : 'song');
   if (FAKE) say('Modo de proba: voz simulada (unha oitava abaixo e con erros a propósito).');
   setInterval(() => { if (run) advance(ctx.currentTime); }, 250);   // por si la pestaña queda en segundo plano
   (function tick() {
