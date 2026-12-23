@@ -248,7 +248,7 @@
   </div>
 
   <div class="strip nogame">
-    <span class="lbl">Qué parte cantar</span>
+    <span class="lbl">Qué frases cantar · puedes marcar varias seguidas</span>
     <div class="striprow"><div class="chips" id="phrases"></div><button id="lenAll" title="Toda la canción. Si ya está entera, vuelve a la parte de antes (o a una sola frase)">Entera</button></div>
   </div>
 
@@ -270,7 +270,6 @@
       <label class="opt">Escuchar antes de cantar <input type="checkbox" id="hearFirst"></label>
       <label class="opt">Cuenta atrás <select id="countIn">
         <option value="always">Cada vez</option><option value="first">Solo al empezar</option><option value="never">Nunca</option></select></label>
-      <div class="opt"><span>Frases seguidas</span><span class="step"><button class="sq" id="lenDown" aria-label="Menos frases">−</button><output id="lenVal">1</output><button class="sq" id="lenUp" aria-label="Más frases">+</button></span></div>
     </div>
     <h3>Sonido</h3>
     <label class="opt" title="Volumen de la melodía mientras cantas. Se puede mover durante la toma.">Guía mientras canto <span class="rng"><input type="range" id="guideVol" min="0" max="100" step="5"><span id="guideV"></span></span></label>
@@ -1795,8 +1794,6 @@ function renderChips() {
   const n = song.phrases.length;
   $('phrases').innerHTML = song.phrases.map((p, i) =>
     `<span class="chip ${i >= sel.i && i < sel.i + sel.len ? 'sel' : ''} ${(opts.best[`${song.id}:${i}:1`] || 0) >= 80 ? 'done' : ''}" data-i="${i}">${i + 1}</span>`).join('');
-  $('lenVal').textContent = sel.len;
-  $('lenDown').disabled = sel.len <= 1; $('lenUp').disabled = sel.len >= n;
   $('lenAll').classList.toggle('sel', sel.len === n);
   const c = $('phrases').querySelector('.sel'), box = $('phrases');      // con muchas frases la tira se desplaza: la elegida, a la vista
   if (c && sel.len < n) box.scrollLeft = clamp(box.scrollLeft, c.offsetLeft - box.offsetLeft + c.offsetWidth - box.clientWidth, c.offsetLeft - box.offsetLeft);
@@ -1912,11 +1909,18 @@ function init() {
   const shift = d => { stop(); opts.tr[trKey()] = clamp(tr() + d, -24, 24); save(); buildSection(); renderHeader(); };
   $('tDown').onclick = () => shift(-1); $('tUp').onclick = () => shift(1);
   $('fit').onclick = () => { sheet('more', false); startFit(); };
-  $('phrases').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; stop();
-    if (sel.len >= song.phrases.length) sel.len = 1;      // con la canción entera marcada, tocar una frase deja solo esa
-    sel.i = +c.dataset.i; buildSection(); renderChips(); };
+  $('phrases').onclick = e => {          // selección múltiple: las frases marcadas son siempre seguidas, porque se cantan de un tirón
+    const c = e.target.closest('.chip'); if (!c) return; stop();
+    const k = +c.dataset.i, a = sel.i, z = sel.i + sel.len - 1;
+    if (sel.len >= song.phrases.length) { sel.i = k; sel.len = 1; }      // con la canción entera marcada, tocar una frase deja solo esa
+    else if (k < a) { sel.i = k; sel.len = z - k + 1; }                  // fuera de lo marcado: se alarga hasta ella
+    else if (k > z) sel.len = k - a + 1;
+    else if (sel.len === 1) return;                                       // siempre queda una
+    else if (k === a) { sel.i++; sel.len--; }                             // en un extremo: se desmarca
+    else if (k === z) sel.len--;
+    else { sel.i = k; sel.len = 1; }                                      // en medio: queda solo esa
+    buildSection(); renderChips(); };
   const setLen = n => { stop(); sel.len = clamp(n, 1, song.phrases.length); buildSection(); renderChips(); };
-  $('lenDown').onclick = () => setLen(sel.len - 1); $('lenUp').onclick = () => setLen(sel.len + 1);
   $('lenAll').onclick = () => {                 // conmuta: canción entera ↔ tramo de antes (o la primera frase)
     const n = song.phrases.length;
     if (sel.len < n) { part = { ...sel }; sel.i = 0; setLen(n); }
