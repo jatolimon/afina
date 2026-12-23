@@ -60,6 +60,7 @@
   #hintLine small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
   .rollbox { flex: 1; min-height: 200px; position: relative; }
   #roll { position: absolute; inset: 0; height: 100%; touch-action: pan-y; }
+  #keys { position: absolute; left: 0; top: 0; bottom: 0; width: 52px; touch-action: none; cursor: pointer; }
   .strip { flex: none; margin-top: 10px; }
   .strip .lbl { display: block; font-size: 12px; margin-bottom: 6px; }
   .striprow { display: flex; gap: 6px; }
@@ -244,7 +245,7 @@
 
   <div class="stage">
     <div class="status"><div><span id="phase">Listo</span><small id="sub"></small></div><span id="live"></span></div>
-    <div class="rollbox"><canvas id="roll"></canvas></div>
+    <div class="rollbox"><canvas id="roll"></canvas><div id="keys" title="Piano: toca una tecla para oír la nota"></div></div>
   </div>
 
   <div class="strip nogame">
@@ -1644,7 +1645,7 @@ function draw(now) {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-  const T = tr(), GUT = 46, TOP = 24, s = run ? run.sec : sec;
+  const T = tr(), GUT = 52, TOP = 24, s = run ? run.sec : sec;
   const cin = run ? run.cin : opts.countIn === 'never' ? 0 : s.cin;
   const b0 = s.start - Math.max(cin, 0.5), b1 = s.end + 1;
   const ppb = Math.max(run ? 34 : 16, (w - GUT) / (b1 - b0));   // en reposo se aleja para ver la toma entera
@@ -1655,7 +1656,7 @@ function draw(now) {
   const lo = song.lo + T - 3, hi = song.hi + T + 3, rowH = (h - TOP - BOT) / (hi - lo + 1);
   const X = b => GUT + (b - b0) * ppb - scroll, Y = m => TOP + (hi - m + 0.5) * rowH;
   const center = (song.lo + song.hi) / 2 + T;
-  view = { maxScroll };
+  view = { maxScroll, TOP, rowH, lo, hi };
   g.font = '11px system-ui, sans-serif'; g.textBaseline = 'middle';
 
   // filas
@@ -1734,22 +1735,33 @@ function draw(now) {
   if (run) { g.fillStyle = '#fff'; g.fillRect(Math.round(X(pb)), TOP, 2, h - TOP); }
   g.restore();
 
-  // columna de nombres de nota
+  // teclado de piano a la izquierda, con los nombres de nota; se puede tocar (ver pianoNote)
+  const KW = GUT - 1, BK = Math.round(KW * 0.58);
   g.fillStyle = '#12151c'; g.fillRect(0, 0, GUT, h);
+  g.fillStyle = '#dfe3ea'; g.fillRect(0, TOP, KW, (hi - lo + 1) * rowH);
   g.textAlign = 'right';
   for (let m = lo; m <= hi; m++) {
-    const nat = ![1, 3, 6, 8, 10].includes(mod(m, 12));
-    if (!nat || (rowH < 11 && ![0, 4, 7].includes(mod(m, 12)))) continue;
-    g.fillStyle = mod(m, 12) === 0 ? COL.text : COL.muted;
-    g.fillText(ES[mod(m, 12)] + (mod(m, 12) === 0 ? Math.floor(m / 12) - 1 : ''), GUT - 7, Y(m));
+    const pc = mod(m, 12), y = Y(m) - rowH / 2;
+    if ([1, 3, 6, 8, 10].includes(pc)) {                 // tecla negra; la raya de su derecha separa las dos blancas vecinas
+      g.fillStyle = '#8d95a8'; g.fillRect(BK, Math.round(Y(m)), KW - BK, 1);
+      g.fillStyle = m === keyDown ? COL.accent : '#1b1f29'; g.fillRect(0, y + 0.5, BK, Math.max(2, rowH - 1));
+      continue;
+    }
+    if (m === keyDown) { g.fillStyle = '#a9c8ff'; g.fillRect(0, y, KW, rowH); }
+    if (pc === 4 || pc === 11) { g.fillStyle = '#8d95a8'; g.fillRect(0, Math.round(y), KW, 1); }      // mi–fa y si–do: blancas seguidas
+    if (rowH < 11 && ![0, 4, 7].includes(pc)) continue;
+    g.fillStyle = '#1b1f29'; g.font = (pc === 0 ? '700 ' : '') + '11px system-ui, sans-serif';
+    g.fillText(ES[pc] + (pc === 0 ? Math.floor(m / 12) - 1 : ''), KW - 4, Y(m));
   }
+  g.font = '11px system-ui, sans-serif';
   // tono actual
   const fresh = cur && cur.midi != null && now - cur.tc < 0.2;
   if (fresh) {
     const tg = run && run.phase === 'sing' ? targetAt(s.notes, frameBeatLive(cur), T) : null;
     const m = shown(cur.midi, tg, center), y = clamp(Y(m), TOP + 4, h - 4);
     g.fillStyle = devColor(tg == null ? null : m - tg);
-    g.beginPath(); g.moveTo(GUT - 1, y); g.lineTo(GUT - 9, y - 5); g.lineTo(GUT - 9, y + 5); g.fill();
+    g.beginPath(); g.moveTo(GUT - 1, y); g.lineTo(GUT - 10, y - 6); g.lineTo(GUT - 10, y + 6); g.closePath(); g.fill();
+    g.strokeStyle = '#0f1218'; g.lineWidth = 1.5; g.stroke();
   }
   updateStatus(now, pb, fresh);
 }
@@ -1782,6 +1794,24 @@ function updateStatus(now, pb, fresh) {
     }
   } else if (micOn) html = '—';
   if ($('live').innerHTML !== html) $('live').innerHTML = html;
+}
+
+// ---------- Piano lateral y pantalla encendida ----------
+let keyDown = null;        // tecla del piano de la izquierda que se está tocando
+const keyNodes = [];
+function pianoNote(midi) {
+  sink = keyNodes; melodyNote(midi, ctx.currentTime + 0.01, 0.9, 0.26, master); sink = null;
+  if (keyNodes.length > 60) keyNodes.splice(0, 30);
+}
+// Mientras se usa la app la pantalla no se apaga: se pide al navegador que la mantenga encendida y se suelta
+// a los cinco minutos sin tocar nada ni cantar (o al salir de la página, que lo hace el propio navegador).
+let wake = null, wakeBusy = false, wakeUntil = 0;
+async function keepAwake() {
+  wakeUntil = Date.now() + 5 * 60e3;
+  if (wake || wakeBusy || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  wakeBusy = true;
+  try { wake = await navigator.wakeLock.request('screen'); wake.onrelease = () => { wake = null; }; } catch {}
+  wakeBusy = false;
 }
 
 // ---------- Interfaz ----------
@@ -1957,10 +1987,22 @@ function init() {
   cv.onpointerdown = e => { if (!run && view && view.maxScroll > 0) { drag = { x: e.clientX, s: clamp(idleScroll, 0, view.maxScroll) }; cv.setPointerCapture(e.pointerId); } };
   cv.onpointermove = e => { if (drag) idleScroll = clamp(drag.s - (e.clientX - drag.x), 0, view.maxScroll); };
   cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  const keys = $('keys');           // el piano: se toca pulsando o deslizando el dedo por las teclas
+  const press = async e => {
+    if (!view) return;
+    const m = view.hi - Math.floor((e.clientY - keys.getBoundingClientRect().top - view.TOP) / view.rowH);
+    if (m < view.lo || m > view.hi || m === keyDown) return;
+    keyDown = m; await audio(); if (keyDown === m) pianoNote(m);
+  };
+  keys.onpointerdown = e => { keys.setPointerCapture(e.pointerId); press(e); };
+  keys.onpointermove = e => { if (keyDown != null) press(e); };
+  keys.onpointerup = keys.onpointercancel = () => { keyDown = null; };
+  addEventListener('pointerdown', keepAwake); addEventListener('keydown', keepAwake);
+  document.addEventListener('visibilitychange', () => { if (Date.now() < wakeUntil) keepAwake(); });
   buildSection(); renderHeader(); renderChips(); syncSettings(); showBank();
   setMode(opts.mode === 'game' || (!opts.mode && NEW) ? 'game' : 'song');
   if (FAKE) say('Modo de prueba: voz simulada (una octava abajo y con errores a propósito).');
-  setInterval(() => { if (run) advance(ctx.currentTime); }, 250);   // por si la pestaña queda en segundo plano
+  setInterval(() => { if (run) { advance(ctx.currentTime); keepAwake(); } else if (wake && Date.now() > wakeUntil) wake.release().catch(() => {}); }, 250);   // por si la pestaña queda en segundo plano
   (function tick() {
     requestAnimationFrame(tick);
     const now = ctx ? ctx.currentTime : 0;
