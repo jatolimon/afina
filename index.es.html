@@ -253,7 +253,7 @@
   </div>
 
   <div class="controls">
-    <button class="primary" id="go">▶ Empezar</button>
+    <button class="primary" id="go">▶ Cantar</button>
     <button id="listen">Escuchar</button>
   </div>
   <section id="result" hidden></section>
@@ -968,7 +968,7 @@ const NEW = (() => { try { return localStorage.getItem('afina') == null; } catch
 const store = { get() { try { return JSON.parse(localStorage.getItem('afina') || '{}'); } catch { return {}; } },
                 set(v) { try { localStorage.setItem('afina', JSON.stringify(v)); } catch {} } };
 const opts = Object.assign({ song: 'twinkle', tempo: 100, tol: 50, lat: null, dev: '', startNote: true, guide: false,
-  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, hearFirst: true, countIn: 'first', tr: {}, best: {} }, store.get());
+  click: false, anyOct: true, autoLat: true, latHist: [], trainer: false, sound: 'real', gain: 1, gate: 0.006, agc: false, loop: false, listenFirst: false, countIn: 'first', tr: {}, best: {} }, store.get());
 const SPEEDS = [25, 50, 75, 100];
 if (!SPEEDS.includes(opts.tempo)) opts.tempo = 100;
 if (opts.guideVol == null) opts.guideVol = opts.guide ? 25 : 0;      // antes era una casilla
@@ -1181,7 +1181,7 @@ function clickAt(t, accent, gain = 1) {
 const chordAt = b => { b = Math.max(b, 0); return song.chords.find(c => b >= c.t && b < c.t + c.d) || song.chords[song.chords.length - 1]; };
 
 // ---------- Secuencia escuchar / cantar ----------
-const first = () => game || opts.hearFirst !== false ? 'both' : 'sing';      // lo que hace el botón principal
+const first = () => game || opts.listenFirst ? 'both' : 'sing';      // «Cantar» va directo a cantar, salvo en Aprender o si se pide escuchar antes
 async function start(mode) {
   say(opts.hpSeen ? '' : 'Mejor con auriculares: si la música suena por el altavoz, el micro la capta y la detección falla.');      // el aviso de los auriculares, solo la primera vez
   if (!opts.hpSeen) { opts.hpSeen = 1; save(); }
@@ -1768,7 +1768,7 @@ function updateStatus(now, pb, fresh) {
   const st = run ? 'running' : fit ? 'fitting' : !$('result').hidden ? 'result' : 'idle';
   if (document.body.dataset.st !== st) {
     document.body.dataset.st = st;
-    $('go').textContent = run ? '■ Parar' : '▶ Empezar'; $('go').classList.toggle('primary', !run);
+    $('go').textContent = run ? '■ Parar' : '▶ Cantar'; $('go').classList.toggle('primary', !run);
   }
   let html = '';
   if (fresh) {
@@ -1831,7 +1831,7 @@ function selectLevel(i) {
   stop(); game = { i }; opts.game.i = i; save();
   song = LEVELS[i]; sel = { i: 0, len: 1 }; part = null; buildSection(); renderHeader(); renderGame();
 }
-const songHint = () => { if (!game) $('hintLine').textContent = opts.hearFirst !== false ? 'Escucha la melodía y luego cántala encima.' : 'Canta la melodía. Pulsa «Escuchar» si quieres oírla antes.'; };
+const songHint = () => { if (!game) $('hintLine').textContent = opts.listenFirst ? 'Escucha la melodía y luego cántala encima.' : 'Canta la melodía. Pulsa «Escuchar» si quieres oírla antes.'; };
 function setMode(m) {
   opts.mode = m; save(); document.body.classList.toggle('game', m === 'game');
   for (const b of $('mode').children) b.classList.toggle('sel', b.dataset.m === m);
@@ -1858,7 +1858,7 @@ function gameResult(r) {
 function syncSettings() {
   $('speeds').innerHTML = SPEEDS.map(v => `<button class="${v === opts.tempo ? 'sel' : ''}" data-v="${v}">${v / 100}×</button>`).join('');
   $('countIn').value = opts.countIn; $('sound').value = opts.sound;
-  $('loop').checked = !!opts.loop; $('trainer').checked = !!opts.trainer; $('hearFirst').checked = opts.hearFirst !== false;
+  $('loop').checked = !!opts.loop; $('trainer').checked = !!opts.trainer; $('hearFirst').checked = !!opts.listenFirst;
   const tv = [75, 50, 30].reduce((a, b) => Math.abs(b - opts.tol) < Math.abs(a - opts.tol) ? b : a);       // el escalón más cercano a la tolerancia guardada
   for (const b of $('tolSeg').children) b.classList.toggle('sel', +b.dataset.v === tv);
   $('lat').value = opts.lat || 0; $('latV').textContent = (opts.lat || 0) + ' ms';
@@ -1924,7 +1924,7 @@ function init() {
   };
   $('speeds').onclick = e => { const b = e.target.closest('button'); if (!b) return; opts.tempo = +b.dataset.v; save(); syncSettings(); };
   $('loop').onchange = e => { opts.loop = e.target.checked; save(); };
-  $('hearFirst').onchange = e => { opts.hearFirst = e.target.checked; save(); songHint(); };
+  $('hearFirst').onchange = e => { opts.listenFirst = e.target.checked; save(); songHint(); };
   $('trainer').onchange = e => {
     opts.trainer = e.target.checked; if (opts.trainer && opts.tempo === 100) opts.tempo = 50;     // el entrenador empieza despacio
     save(); syncSettings();
