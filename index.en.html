@@ -184,6 +184,7 @@
   .status > div { flex: 1; min-width: 0; }
   #phase { display: block; font-weight: 700; font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body[data-st=fitting] #phase { font-size: 15px; white-space: normal; }
+  #sub b { color: var(--text); font-weight: 600; }
   #sub { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #phase.sing { color: var(--ok); } #phase.listen { color: var(--accent); }
   #live { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; font-size: 13px; white-space: nowrap; flex: none; width: 84px; line-height: 1.2; }      /* ancho y alto fijos: lo que cambia dentro no mueve nada */
@@ -1199,9 +1200,8 @@ async function start(mode) {
   run = { mode, sec, nodes: [], out, guide, back, q: [], qi: 0, phase: '', fails: 0 };
   beginPhase(mode === 'sing' ? 'sing' : 'listen', ctx.currentTime + 0.15, opts.countIn === 'never' ? 0 : sec.cin);
   $('result').hidden = true;
-  const n = song.phrases.length;
-  $('sub').textContent = game ? `${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}` :
-    song.title + (sel.len < n ? ` · ${sel.len > 1 ? `phrases ${sel.i + 1}–${sel.i + sel.len}` : `phrase ${sel.i + 1}`} of ${n}` : '');
+  run.p0 = sel.i; run.p1 = sel.i + sel.len - 1;      // frases que abarca la toma: la barra de estado va diciendo por cuál se va
+  $('sub').textContent = game ? `${GT.screen} ${game.i + 1} ${GT.of} ${LEVELS.length}` : song.title;
 }
 function beginPhase(phase, tStart, cin) {
   const s = run.sec, T = tr(), M = mtr(), now = ctx.currentTime;
@@ -1618,7 +1618,7 @@ function renderResult() {
     stop(); buildSection(); renderChips(); start(first());
   };
   if (oct) $('octBtn').onclick = () => { stop(); opts.oct[trKey()] = clamp(moct() + (r.oct > 0 ? -1 : 1), -2, 2); save(); buildSection(); renderHeader(); };
-  if (run) $('sub').textContent = (trainNote ? trainNote + ' ' : '') + `Last take: ${r.ok} of ${r.total}.`;     // en bucle no se ve la hoja: queda el resumen arriba
+  if (run) { run.note = (trainNote ? trainNote + ' ' : '') + `Last take: ${r.ok} of ${r.total}.`; if (game) $('sub').textContent = run.note; }     // en bucle no se ve la hoja: queda el resumen arriba
   renderChips();
   if (game) gameResult(r);
 }
@@ -1685,6 +1685,19 @@ function draw(now) {
       g.fillText(String(mod(b, song.bpb) + 1), X(b + 0.5), TOP + (h - TOP) / 2);
       g.font = '11px system-ui, sans-serif'; g.textAlign = 'left';
     }
+  }
+  // comienzo de cada frase, con su número (el mismo que el de los botones de abajo)
+  if (!game && song.phrases.length > 1) {
+    const p0 = run && run.p0 != null ? run.p0 : sel.i, p1 = run && run.p0 != null ? run.p1 : sel.i + sel.len - 1;
+    g.font = '700 11px system-ui, sans-serif'; g.textAlign = 'center';
+    for (let k = p0; k <= p1; k++) {
+      const x = Math.round(X(song.phrases[k].start)); if (x < GUT - 40 || x > w) continue;
+      g.fillStyle = 'rgba(122,162,255,0.32)'; g.fillRect(x, TOP, 1, h - TOP);
+      const t = String(k + 1), bw = Math.max(18, g.measureText(t).width + 10);
+      g.fillStyle = '#2b3b63'; g.beginPath(); g.roundRect(x + 1, TOP + 3, bw, 16, 4); g.fill();
+      g.fillStyle = '#dbe6ff'; g.fillText(t, x + 1 + bw / 2, TOP + 11.5);
+    }
+    g.font = '11px system-ui, sans-serif'; g.textAlign = 'left';
   }
   // acordes
   g.fillStyle = '#12151c'; g.fillRect(GUT, 0, w - GUT, TOP);
@@ -1782,6 +1795,11 @@ function updateStatus(now, pb, fresh) {
     const left = Math.ceil(run.sec.start - pb);
     if (pb < run.sec.start && run.cin > 0) { ph.textContent = (run.phase === 'sing' ? 'Get ready… ' : 'Listen… ') + clamp(left, 1, 9); ph.className = run.phase; }
     else { ph.textContent = run.phase === 'sing' ? '● Sing' : '♪ Listen'; ph.className = run.phase; }
+    if (!game && run.p0 != null && pb != null) {      // por qué frase va: así se sabe cuál marcar luego para practicarla
+      const P = song.phrases; let k = run.p0; while (k < run.p1 && P[k + 1].start <= pb + 1e-6) k++;
+      const a = P.length > 1 ? `Phrase ${k + 1} of ${P.length}` : '', z = run.note || song.title;
+      if (run.sub !== a + '|' + z) { run.sub = a + '|' + z; const b = document.createElement('b'); b.textContent = a; $('sub').replaceChildren(b, (a ? ' · ' : '') + z); }
+    }
   } else if (!fit) { ph.textContent = result ? 'Done' : 'Ready'; ph.className = ''; }
   const st = run ? 'running' : fit ? 'fitting' : !$('result').hidden ? 'result' : 'idle';
   if (document.body.dataset.st !== st) {
